@@ -210,6 +210,8 @@ const indCls=v=>v==null?"n":v>=60?"g":v>=40?"y":v>=20?"o":"r";
 const candle=r=>r.open==null||r.price==null?0:Math.sign(r.price-r.open);
 const upDown=(r,ud)=>ud==="all"||(ud==="up"?candle(r)>0:candle(r)<0);
 const catKey=(r,gran,cls)=>gran==="sector"?(cls==="theme"?r.theme_sector:r.sector):(cls==="theme"?r.theme_industry:r.industry);
+// 業種RSは分類に連動（テーマ反映の業種RSがない古い JSON は原分類の値）
+const indRsOf=r=>S.cls==="theme"&&r.theme_ind_rs!==undefined?r.theme_ind_rs:r.ind_rs;
 const secOf=r=>S.cls==="theme"?r.theme_sector:r.sector, indOf=r=>S.cls==="theme"?r.theme_industry:r.industry;
 
 async function init(){
@@ -387,7 +389,7 @@ const COLS=[
   {k:"mcap",  h:"時価総額",          v:r=>r.mcap,              first:"desc"},
   {k:"relvol",h:"RelVol",           v:r=>r.relvol,            first:"desc"},
   {k:"rs",    h:"RS",               v:r=>r.rs,                first:"desc"},
-  {k:"ind_rs",h:"業種RS",            v:r=>r.ind_rs,            first:"desc"},
+  {k:"ind_rs",h:"業種RS",            v:r=>indRsOf(r),          first:"desc"},
   {k:"sec",   h:"Sector",           v:r=>secOf(r),            first:"asc", l:1},
   {k:"ind",   h:"Industry",         v:r=>indOf(r),            first:"asc", l:1},
 ];
@@ -437,7 +439,7 @@ function renderTable(){
     <td class="dv">${fmtB(r.dv5)}</td><td>${fmtB(dvDay(r))}</td><td>$${r.price.toFixed(2)}</td><td>${fmtN(r.volume)}</td>
     <td class="${r.chg>0?"up":r.chg<0?"down":""}">${r.chg==null?"—":(r.chg>0?"+":"")+r.chg.toFixed(2)+"%"}</td>
     <td>${fmtB(r.mcap)}</td><td>${r.relvol==null?"—":r.relvol.toFixed(1)}</td>
-    <td>${r.rs_ref?`<span class="rs ref ${rsCls(r.rs)}" title="上場1年未満のため参考値（存在する期間のリターンで計算）">${r.rs}*</span>`:`<span class="rs ${rsCls(r.rs)}">${r.rs??"—"}</span>`}</td><td><span class="rs ${indCls(r.ind_rs)}">${r.ind_rs??"—"}</span></td>
+    <td>${r.rs_ref?`<span class="rs ref ${rsCls(r.rs)}" title="上場1年未満のため参考値（存在する期間のリターンで計算）">${r.rs}*</span>`:`<span class="rs ${rsCls(r.rs)}">${r.rs??"—"}</span>`}</td><td><span class="rs ${indCls(indRsOf(r))}">${indRsOf(r)??"—"}</span></td>
     <td class="l sec" title="${esc(secOf(r))}">${esc(secOf(r))}</td>${indCell(r)}</tr>`).join("")
     ||`<tr><td colspan="${shownCols().length}" class="empty">条件に合う銘柄がありません</td></tr>`;
 }
@@ -454,7 +456,8 @@ $("#size2").onchange=e=>{S.size2=e.target.value;renderTable();};
 $("#topn").onchange=e=>{S.topn=+e.target.value;renderTable();};
 $("#q").oninput=e=>{S.q=e.target.value;renderTable();};
 $("#copy").onclick=async()=>{
-  const rows=visible(), list=rows.map(r=>r.ticker.replace(".","-")).join(",");
+  // TradingView はクラス株をドット表記（BRK.B）で受け付けるので、そのまま出す（Finviz のリンクだけハイフン）
+  const rows=visible(), list=rows.map(r=>r.ticker).join(",");
   try{await navigator.clipboard.writeText(list);toast(`${rows.length}銘柄をコピーしました`);}catch{prompt("コピーしてください",list);}
 };
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800);}

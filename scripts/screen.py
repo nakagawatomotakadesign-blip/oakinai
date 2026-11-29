@@ -47,10 +47,14 @@ MAX_LOOKUP = 5                 # 一覧にない新規上場の候補を銘柄�
 NEW_LOOKBACK = 20              # 初出が直近この営業日数以内なら補完の候補（Nasdaq 一覧への登録遅れに備える）
 NEW_WARN_DAYS = 10             # 補完がこの営業日数を超えて続いたら（一覧に載らないままなら）警告
 RS_WEIGHTS = {63: 0.4, 126: 0.2, 189: 0.2, 252: 0.2}  # 3/6/9/12ヶ月リターンの重み
-# ティッカー変更（新: 旧）。新ティッカーの初出より前を旧ティッカーの終値でつなぎ、RS を12ヶ月で計算する
+# ティッカー変更（新: (旧, 変更日)）。計算の前にキャッシュ全体で、変更日より前の旧ティッカーの行を新ティッカーに
+# 書き換えてつなぐ（RS・売買代金・前日比・RelVol・取引日数が連続する）。変更日以降の旧ティッカーは別銘柄として残す
 TICKER_CHANGES = {
-    "P": "PSTG",  # Pure Storage → Everpure（2026-04-17 から P）
+    "P": ("PSTG", "2026-04-17"),  # Pure Storage → Everpure
 }
+PRICE_FILL_DAYS = 5            # 終値の欠け（売買代金 $1M 未満でキャッシュにない日など）を補う最大営業日数
+IND_RS_MIN_N = 3               # 業種RSを出す最低構成銘柄数
+ADD_TYPES = {"CS", "ADRC"}     # 補完で受け入れる Polygon の type（普通株・ADR の普通株）
 
 
 # ---------------------------------------------------------------- Nasdaq ----
@@ -74,9 +78,14 @@ def fetch_universe() -> pd.DataFrame:
     df = df.dropna(subset=["mcap"])
     df = df[df["mcap"] > 0]
 
-    # 普通株以外（ワラント・ユニット・優先株・権利・受益証券など）を除外
-    bad = r"(?i)\b(warrant|warrants|unit|units|preferred|pref\b|depositary|right|rights|notes|debenture|trust units|\bETF\b|fund\b)"
+    # 普通株以外（ワラント・ユニット・優先株・権利・社債・ETF など）を除外。
+    # ADR（American Depositary Shares）は普通株相当として残す。優先株の預託証券は "Preferred" などで落ちる
+    bad = r"(?i)\b(?:warrant|warrants|unit|units|preferred|pref\b|right|rights|notes|debenture|trust units|\bETF\b|fund\b)"
     df = df[~df["name"].astype(str).str.contains(bad, regex=True)]
+    # 社名が "... Depositary Shares" だけの銘柄は優先株の預託証券（FCNCP・WAFDP など。"Preferred" を含まない）。
+    # ADR は "American Depositary Shares" / "Global Depositary Shares" と書かれるので残る
+    df = df[~df["name"].astype(str).str.contains(
+        r"(?i)(?<!american )(?<!global )\bdepositary shares?\b", regex=True)]
     df = df[~df["symbol"].str.contains(r"[\^\+\=]", regex=True)]
     df = df[~df["symbol"].str.contains(r"/W$|/U$|/R$|/P|\.W$|\.U$|\.R$", regex=True)]
     df["symbol"] = df["symbol"].str.strip().str.replace("/", ".", regex=False)  # BRK/B -> BRK.B
@@ -220,7 +229,7 @@ def add_new_listings(universe: pd.DataFrame, first: pd.Series, dv5: pd.Series,
                      dates: list, day_n: pd.Series) -> pd.DataFrame:
     """Nasdaq 一覧にまだ載っていない上場直後の銘柄を補う。
     キャッシュに直近 NEW_LOOKBACK 営業日以内に初めて出てきて、売買代金5日平均が上位150の境目以上のものを候補にし、
-    Polygon の銘柄情報で普通株（type CS）と確かめられたものだけ加える。
+    Polygon の銘柄情報で普通株（type CS）か ADR（ADRC）と確かめられたものだけ加える。
     セクター・業種は未分類（必要なら theme_overrides で上書き）。時価総額が取れなければ NaN（規模は「新規」）。"""
     have = set(universe["symbol"])
     recent = first[first >= dates[-NEW_LOOKBACK]].index
@@ -237,7 +246,7 @@ def add_new_listings(universe: pd.DataFrame, first: pd.Series, dv5: pd.Series,
         mc = info.get("market_cap")
         print(f"[polygon] 銘柄情報 {s}: type={info.get('type')} name={info.get('name')!r} "
               f"market_cap={mc} list_date={info.get('list_date')}", flush=True)
-        if info.get("type") != "CS":
+        if info.get("type") not in ADD_TYPES:
             continue
         added.append({"symbol": s, "name": info.get("name") or s,
                       "mcap": float(mc) if mc else np.nan,
@@ -254,7 +263,20 @@ def add_new_listings(universe: pd.DataFrame, first: pd.Series, dv5: pd.Series,
     return universe
 
 
+def apply_ticker_changes(cache: pd.DataFrame) -> pd.DataFrame:
+    """変更日より前の旧ティッカーの行を新ティッカーに書き換える。
+    変更日より前に新ティッカー名で残っている行（同じ記号の別銘柄など）は落として重複させない。"""
+    cache = cache.reset_index(drop=True)
+    for new, (old, since) in TICKER_CHANGES.items():
+        before = pd.to_datetime(cache["date"]) < pd.Timestamp(since)
+        cache = cache[~((cache["symbol"] == new) & before)].reset_index(drop=True)
+        before = pd.to_datetime(cache["date"]) < pd.Timestamp(since)
+        cache.loc[(cache["symbol"] == old) & before, "symbol"] = new
+    return cache
+
+
 def compute(universe: pd.DataFrame, cache: pd.DataFrame) -> dict:
+    cache = apply_ticker_changes(cache)
     dates = sorted(cache["date"].unique())
     if len(dates) < 6:
         sys.exit("日足キャッシュが不足しています。BACKFILL_DAYS を指定して初回取得してください。")
@@ -272,17 +294,22 @@ def compute(universe: pd.DataFrame, cache: pd.DataFrame) -> dict:
     # 上場N日目: キャッシュの初日より後に初めて出てきた銘柄の、初出からの営業日数（初出日=1日目）
     date_pos = {d: i for i, d in enumerate(close.index)}
     day_n = first.map(lambda d: len(close.index) - date_pos[d] if d in date_pos else np.nan)
-    day_n = day_n.where((first > close.index[0]) & ~first.index.isin(list(TICKER_CHANGES)))
+    day_n = day_n.where(first > close.index[0])
 
     universe = add_new_listings(universe, first, dv5, list(close.index), day_n)
+
+    # 終値の欠けは直近 PRICE_FILL_DAYS 営業日以内の終値で補う（初出より前は補わない）。
+    # RS のリターンと前日終値はこの補った終値で計算する
+    px = close.ffill(limit=PRICE_FILL_DAYS)
 
     last = pd.DataFrame({
         "close": close.loc[asof],
         "open": opn.loc[asof],
-        "prev_close": close.loc[prev],
+        "prev_close": px.loc[prev],
         "volume": vol.loc[asof],
         "dv5": dv5,
-        "vol63": vol.tail(63).mean(),
+        # RelVol の分母は当日を含まない直前63営業日の平均出来高
+        "vol63": vol.iloc[-64:-1].mean(),
         "ntrade": ntrade,
         "day_n": day_n,
     })
@@ -290,11 +317,6 @@ def compute(universe: pd.DataFrame, cache: pd.DataFrame) -> dict:
     last = last.reset_index()
 
     # RS Rating（IBD近似: 3ヶ月に2倍の重み）
-    px = close.copy()
-    for new, old in TICKER_CHANGES.items():
-        if new in px and old in px and px[new].notna().any():
-            px[new] = px[new].fillna(px[old].where(px.index < px[new].first_valid_index()))
-
     def ret(n):
         if len(px) > n:
             return px.iloc[-1] / px.iloc[-1 - n] - 1
@@ -332,16 +354,6 @@ def compute(universe: pd.DataFrame, cache: pd.DataFrame) -> dict:
     df["size"] = np.select([mcap_rank.isna(), mcap_rank <= LARGE_CUT, mcap_rank <= MID_CUT],
                            ["ipo", "large", "mid"], "small")
 
-    # 業種RS = 業種内の中央値RSを業種間でパーセンタイル化
-    if rs_ok:
-        ind_med = df.groupby("industry")["rs_raw"].median()
-        ind_rs = percentile_rank(ind_med)
-        df["ind_rs"] = df["industry"].map(ind_rs)
-        if "added" in df:  # 補った銘柄の業種は仮の「未分類」なので業種RSは出さない
-            df.loc[df["added"].eq(True), "ind_rs"] = np.nan
-    else:
-        df["ind_rs"] = np.nan
-
     df["chg"] = (df["close"] / df["prev_close"] - 1) * 100
     df["relvol"] = (df["volume"] / df["vol63"]).where(df["ntrade"] >= RELVOL_MIN_DAYS)
 
@@ -359,7 +371,19 @@ def compute(universe: pd.DataFrame, cache: pd.DataFrame) -> dict:
     df["theme_sector_ja"] = df.apply(
         lambda r: THEME.get(r["symbol"], {}).get("sector", r["sector_ja"]), axis=1)
 
-    top = df.sort_values("dv5", ascending=False).head(TOP_N).reset_index(drop=True)
+    # 業種RS = 業種内の中央値RSを業種間でパーセンタイル化。Nasdaq 原分類（ind_rs）とテーマ反映（theme_ind_rs）の2通り。
+    # 未分類は母集団から外し、RS のある構成銘柄が IND_RS_MIN_N 未満の業種は出さない
+    unclassified = {"Unclassified", MAP_JA["industry"].get("Unclassified", "Unclassified")}
+
+    def group_rs(col: str) -> pd.Series:
+        base = df[df["rs_raw"].notna() & ~df[col].isin(unclassified)]
+        g = base.groupby(col)["rs_raw"]
+        med = g.median()[g.size() >= IND_RS_MIN_N]
+        return df[col].map(percentile_rank(med))
+    df["ind_rs"] = group_rs("industry") if rs_ok else np.nan
+    df["theme_ind_rs"] = group_rs("theme_ja") if rs_ok else np.nan
+
+    top =df.sort_values("dv5", ascending=False).head(TOP_N).reset_index(drop=True)
 
     def f(x, nd=2):
         return None if pd.isna(x) else round(float(x), nd)
@@ -375,6 +399,7 @@ def compute(universe: pd.DataFrame, cache: pd.DataFrame) -> dict:
             **({"rs_ref": True} if r["rs_ref"] else {}),
             **({"day": int(r["day_n"])} if r["day_n"] < NEW_DAYS else {}),
             "ind_rs": None if pd.isna(r["ind_rs"]) else int(r["ind_rs"]),
+            "theme_ind_rs": None if pd.isna(r["theme_ind_rs"]) else int(r["theme_ind_rs"]),
             "sector": r["sector_ja"], "industry": r["industry_ja"],
             "theme_sector": r["theme_sector_ja"], "theme_industry": r["theme_ja"],
             "sector_en": r["sector"], "industry_en": r["industry"],
