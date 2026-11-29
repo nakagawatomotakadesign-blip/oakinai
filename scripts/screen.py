@@ -237,7 +237,8 @@ def _fetch_et(entry: dict) -> date:
 
 def adjust_splits(cache: pd.DataFrame, splits: list[dict], log: dict, asof: pd.Timestamp,
                   watch: set | None = None) -> tuple[pd.DataFrame, dict]:
-    """分割をメモリ上で調整する（実施日が asof 以前の分割だけ）。
+    """分割をメモリ上で調整する。当てるのは実施日が asof 以前の分割と、asof の日のファイルがすでに反映している
+    分割（adjusted=true の旧ファイルでは、実施日前日のセッションが取得時点で調整済みのことがある）。
     実施日より前の行のうち、その分割がまだ反映されていない行だけ価格を分割比で割り、出来高を掛ける。
       - adjusted=false で取ったファイル: 常に未反映
       - adjusted=true で取ったファイル: 取得日（米東部）が実施日より前なら未反映、後なら反映済み。
@@ -255,11 +256,12 @@ def adjust_splits(cache: pd.DataFrame, splits: list[dict], log: dict, asof: pd.T
         else:
             info[pd.Timestamp(d)] = (bool(e["adjusted"]), _fetch_et(e), e["fetched_at"])
     syms = set(cache["symbol"])
+    pos = {d: i for i, d in enumerate(sorted(cache["date"].unique()))}
     rep = {"applied": [], "boundary": [], "warnings": []}
     for sp in splits:
         t, S = sp["ticker"], pd.Timestamp(sp["execution_date"])
         k = sp["split_to"] / sp["split_from"]
-        if S > asof or t not in syms or k <= 0 or abs(np.log(k)) < 1e-9:
+        if t not in syms or k <= 0 or abs(np.log(k)) < 1e-9:
             continue
         m = (cache["symbol"] == t) & (cache["date"] < S)
         if not m.any():
@@ -281,11 +283,17 @@ def adjust_splits(cache: pd.DataFrame, splits: list[dict], log: dict, asof: pd.T
             else:
                 st, detail = _judge_boundary(cache, t, S, k, max(amb), status)
                 d0 = pd.Timestamp(max(amb)).strftime("%Y-%m-%d")
-                boundary[key] = {"status": st, "by": "price", "file": d0,
-                                 "fetched_at": info[pd.Timestamp(max(amb))][2], **detail}
-                rep["boundary"].append((key, boundary[key]))
+                b = {"status": st, "by": "price", "file": d0, "fetched_at": info[pd.Timestamp(max(amb))][2], **detail}
+                if st is None:  # 比べる終値がない（実施日前後の行がない）。記録せず、今回は未反映として扱う
+                    st = "unreflected"
+                else:
+                    boundary[key] = b
+                rep["boundary"].append((key, b | {"status": st}))
             for d in amb:
                 status[d] = st
+        # 実施日が asof より後の分割は、asof の日のファイルが反映済みのときだけ当てる（それ以外は将来の分割）
+        if S > asof and status.get(asof) != "reflected":
+            continue
         need = cache["date"].isin([d for d, v in status.items() if v == "unreflected"]) & m
         if need.any():
             cache.loc[need, ["close", "open"]] = cache.loc[need, ["close", "open"]] / k
@@ -293,9 +301,9 @@ def adjust_splits(cache: pd.DataFrame, splits: list[dict], log: dict, asof: pd.T
             rep["applied"].append({"ticker": t, "date": str(S.date()), "ratio": k, "rows": int(need.sum()),
                                    "from": str(cache.loc[need, "date"].min().date()),
                                    "to": str(cache.loc[need, "date"].max().date())})
-        # 安全装置: 調整後の実施日前後の段差を見る
-        if watch is None or t in watch:
-            w = _check_step(cache, t, S, k)
+        # 安全装置: 調整した・境目を判定した分割について、調整後の実施日前後の段差を見る
+        if (need.any() or amb) and (watch is None or t in watch):
+            w = _check_step(cache, t, S, k, pos)
             if w:
                 rep["warnings"].append(w)
                 print(f"::warning::{w}", flush=True)
@@ -311,13 +319,13 @@ def _judge_boundary(cache, t, S, k, d0, status) -> tuple[str, dict]:
     d0 = pd.Timestamp(d0)
     c0 = s.get(d0)
     after, prior = s[s.index >= S], s[s.index < d0]
-    if c0 is None or after.empty:
-        return "unreflected", {"note": "比較できる終値がないため未反映とみなした"}
-    c1 = float(after.iloc[0])
+    if c0 is None or (after.empty and prior.empty):
+        return None, {"note": "比べる終値がないため判定せず（今回は未反映として扱い、記録しない）"}
+    c1 = None if after.empty else float(after.iloc[0])
 
     def gap(x: str) -> float:
         c0x = c0 / k if x == "unreflected" else c0
-        g = abs(np.log(c1 / c0x))
+        g = 0.0 if c1 is None else abs(np.log(c1 / c0x))
         if not prior.empty:
             ps = status.get(prior.index[-1])
             cp = prior.iloc[-1] / k if (ps == "unreflected" or (ps is None and x == "unreflected")) else prior.iloc[-1]
@@ -325,7 +333,7 @@ def _judge_boundary(cache, t, S, k, d0, status) -> tuple[str, dict]:
         return float(g)
     g_un, g_re = gap("unreflected"), gap("reflected")
     detail = {"close_prev": None if prior.empty else round(float(prior.iloc[-1]), 4),
-              "close_boundary": round(float(c0), 4), "close_after": round(c1, 4), "ratio": k,
+              "close_boundary": round(float(c0), 4), "close_after": None if c1 is None else round(c1, 4), "ratio": k,
               "gap_if_unreflected": round(g_un, 4), "gap_if_reflected": round(g_re, 4)}
     if abs(np.log(k)) < np.log(1.15) or abs(g_un - g_re) < 0.5 * abs(np.log(k)):
         print(f"::warning::{t} の {S.date()} の分割（比 {k:g}）は境目の判定ができないため未反映とみなしました", flush=True)
@@ -333,7 +341,7 @@ def _judge_boundary(cache, t, S, k, d0, status) -> tuple[str, dict]:
     return ("unreflected" if g_un < g_re else "reflected"), detail
 
 
-def _check_step(cache, t, S, k) -> str | None:
+def _check_step(cache, t, S, k, pos) -> str | None:
     """調整後の終値で、実施日の前後（実施日前の数日と実施日）に分割比に近い段差（調整漏れ）や
     逆向きの段差（二重調整）が残っていないか。"""
     if abs(np.log(k)) < np.log(1.25):
@@ -342,8 +350,13 @@ def _check_step(cache, t, S, k) -> str | None:
     w = pd.concat([s[s.index < S].tail(6), s[s.index >= S].head(1)])
     if len(w) < 2:
         return None
+    # 売買の少ない銘柄はキャッシュの日付が飛ぶ。間が空いた2日の比較は値動きと区別できないので、隣り合う営業日だけ見る
     tol = 0.25 * abs(np.log(k))
-    for d, r in (w / w.shift(1)).dropna().items():
+    for i in range(1, len(w)):
+        d_prev, d = w.index[i - 1], w.index[i]
+        if pos[d] - pos[d_prev] != 1:
+            continue
+        r = float(w.iloc[i] / w.iloc[i - 1])
         if abs(np.log(r) + np.log(k)) < tol:
             return (f"{t} の {S.date()} の分割（比 {k:g}）: 調整後も {d.date()} に分割比に近い段差が残っています"
                     f"（{r - 1:+.1%}）。調整漏れの疑い")
