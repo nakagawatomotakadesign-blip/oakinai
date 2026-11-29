@@ -18,6 +18,10 @@ on:
       backfill_days:
         description: "初回のみ: 過去何営業日分の日足をキャッシュするか（RS計算に270推奨）"
         default: "0"
+      dry_run:
+        description: "確認用: 分割一覧・調整対象・調整前後の値をログに出すだけで、JSON・キャッシュは書き換えない"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -43,8 +47,11 @@ jobs:
         env:
           POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
           BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '0' }}
+          DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: python scripts/screen.py
+      # dry_run のときは以降（コミット・公開）を飛ばす。schedule では inputs が空なので通常どおり動く
       - name: Commit results
+        if: ${{ github.event.inputs.dry_run != 'true' }}
         run: |
           git config user.name "screen-bot"
           git config user.email "screen-bot@users.noreply.github.com"
@@ -55,11 +62,15 @@ jobs:
           git diff --cached --quiet || git commit -m "screen: ${ASOF}"
           git push
       - uses: actions/configure-pages@v6
+        if: ${{ github.event.inputs.dry_run != 'true' }}
       - uses: actions/upload-pages-artifact@v5
+        if: ${{ github.event.inputs.dry_run != 'true' }}
         with:
           path: docs
       # アップロード直後は artifact が API にまだ見えず、deploy-pages が
       # "Found 0 artifact(s)" で失敗することがある（10-14・11-17 に発生）。反映を待ってから公開する
       - name: Wait for Pages artifact to become visible
+        if: ${{ github.event.inputs.dry_run != 'true' }}
         run: sleep 10
       - uses: actions/deploy-pages@v5
+        if: ${{ github.event.inputs.dry_run != 'true' }}

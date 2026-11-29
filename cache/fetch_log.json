@@ -1,0 +1,1506 @@
+{
+ "note": "日足ファイルごとの取得日時と adjusted。adjusted=true のファイルは取得時点までの分割が反映済み。source=git は最初のコミット日時から推定",
+ "files": {
+  "2025-09-19": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-09-22": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-09-23": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-09-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-09-25": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-09-26": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-09-29": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-09-30": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-01": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-02": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-03": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-06": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-07": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-08": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-09": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-13": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-14": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-15": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-16": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-17": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-20": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-21": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-22": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-23": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-27": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-28": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-29": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-30": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-10-31": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-03": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-04": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-05": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-06": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-07": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-11": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-12": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-13": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-14": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-17": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-18": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-19": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-20": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-21": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-25": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-26": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-11-28": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-01": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-02": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-03": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-04": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-05": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-08": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-09": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-11": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-12": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-15": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-16": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-17": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-18": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-19": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-22": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-23": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-26": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-29": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-30": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2025-12-31": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-02": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-05": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-06": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-07": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-08": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-09": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-12": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-13": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-14": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-15": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-16": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-20": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-21": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-22": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-23": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-26": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-27": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-28": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-29": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-01-30": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-02": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-03": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-04": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-05": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-06": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-09": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-11": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-12": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-13": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-17": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-18": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-19": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-20": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-23": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-25": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-26": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-02-27": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-02": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-03": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-04": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-05": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-06": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-09": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-11": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-12": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-13": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-16": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-17": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-18": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-19": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-20": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-23": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-25": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-26": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-27": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-30": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-03-31": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-01": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-02": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-06": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-07": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-08": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-09": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-13": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-14": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-15": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-16": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-17": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-20": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-21": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-22": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-23": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-27": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-28": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-29": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-04-30": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-01": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-04": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-05": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-06": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-07": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-08": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-11": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-12": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-13": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-14": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-15": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-18": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-19": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-20": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-21": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-22": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-26": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-27": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-28": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-05-29": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-01": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-02": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-03": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-04": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-05": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-08": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-09": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-11": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-12": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-15": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-16": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-17": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-18": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-22": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-23": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-25": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-26": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-29": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-06-30": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-01": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-02": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-06": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-07": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-08": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-09": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-13": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-14": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-15": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-16": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-17": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-20": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-21": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-22": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-23": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-27": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-28": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-29": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-30": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-07-31": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-03": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-04": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-05": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-06": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-07": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-11": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-12": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-13": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-14": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-17": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-18": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-19": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-20": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-21": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-24": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-25": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-26": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-27": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-28": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-08-31": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-01": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-02": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-03": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-04": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-08": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-09": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-10": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-11": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-14": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-15": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-16": {
+   "fetched_at": "2026-09-17T15:27:59Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-17": {
+   "fetched_at": "2026-09-18T04:26:03Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-18": {
+   "fetched_at": "2026-09-19T13:07:05Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-21": {
+   "fetched_at": "2026-09-22T10:23:06Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-22": {
+   "fetched_at": "2026-09-23T11:35:56Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-23": {
+   "fetched_at": "2026-09-24T08:46:58Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-24": {
+   "fetched_at": "2026-09-25T06:01:11Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-25": {
+   "fetched_at": "2026-09-26T06:01:15Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-28": {
+   "fetched_at": "2026-09-29T06:01:06Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-29": {
+   "fetched_at": "2026-09-30T06:01:04Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-09-30": {
+   "fetched_at": "2026-10-01T06:01:15Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-01": {
+   "fetched_at": "2026-10-02T06:01:05Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-02": {
+   "fetched_at": "2026-10-03T06:01:03Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-05": {
+   "fetched_at": "2026-10-06T06:01:13Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-06": {
+   "fetched_at": "2026-10-07T06:01:09Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-07": {
+   "fetched_at": "2026-10-08T06:01:04Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-08": {
+   "fetched_at": "2026-10-09T06:01:10Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-09": {
+   "fetched_at": "2026-10-10T06:01:11Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-12": {
+   "fetched_at": "2026-10-13T06:01:09Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-13": {
+   "fetched_at": "2026-10-14T06:01:11Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-14": {
+   "fetched_at": "2026-10-15T06:01:18Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-15": {
+   "fetched_at": "2026-10-16T06:01:15Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-16": {
+   "fetched_at": "2026-10-17T06:01:09Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-19": {
+   "fetched_at": "2026-10-20T06:01:13Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-20": {
+   "fetched_at": "2026-10-21T06:01:12Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-21": {
+   "fetched_at": "2026-10-22T06:01:11Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-22": {
+   "fetched_at": "2026-10-23T06:01:19Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-23": {
+   "fetched_at": "2026-10-24T06:01:11Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-26": {
+   "fetched_at": "2026-10-27T06:01:12Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-27": {
+   "fetched_at": "2026-10-28T06:01:11Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-28": {
+   "fetched_at": "2026-10-29T06:01:16Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-29": {
+   "fetched_at": "2026-10-30T06:01:03Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-10-30": {
+   "fetched_at": "2026-10-31T06:01:08Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-02": {
+   "fetched_at": "2026-11-03T06:01:14Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-03": {
+   "fetched_at": "2026-11-04T06:01:01Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-04": {
+   "fetched_at": "2026-11-05T06:01:37Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-05": {
+   "fetched_at": "2026-11-06T06:01:10Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-06": {
+   "fetched_at": "2026-11-07T06:01:05Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-09": {
+   "fetched_at": "2026-11-10T06:01:09Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-10": {
+   "fetched_at": "2026-11-11T06:01:12Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-11": {
+   "fetched_at": "2026-11-12T06:01:11Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-12": {
+   "fetched_at": "2026-11-13T06:01:06Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-13": {
+   "fetched_at": "2026-11-14T06:01:06Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-16": {
+   "fetched_at": "2026-11-17T06:01:06Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-17": {
+   "fetched_at": "2026-11-18T06:01:09Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-18": {
+   "fetched_at": "2026-11-19T06:01:14Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-19": {
+   "fetched_at": "2026-11-20T06:01:08Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-20": {
+   "fetched_at": "2026-11-21T06:01:03Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-23": {
+   "fetched_at": "2026-11-24T06:01:03Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-24": {
+   "fetched_at": "2026-11-25T06:01:19Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-25": {
+   "fetched_at": "2026-11-26T06:01:10Z",
+   "adjusted": true,
+   "source": "git"
+  },
+  "2026-11-27": {
+   "fetched_at": "2026-11-28T06:01:28Z",
+   "adjusted": true,
+   "source": "git"
+  }
+ },
+ "boundary": {}
+}

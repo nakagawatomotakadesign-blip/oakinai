@@ -3,7 +3,8 @@
 
 流れ:
   1. Nasdaq screener から全米上場「普通株」の一覧（時価総額・セクター・業種）を取得
-  2. Polygon grouped daily で日足（終値・出来高）を取得し、cache/daily.parquet に差分追記
+  2. Polygon grouped daily で日足（終値・出来高）を取得し、cache/daily/ に日付ごとに追記（取得記録は cache/fetch_log.json）
+     株式分割は Polygon の分割一覧（cache/splits.json）を使い、計算の直前にメモリ上で調整する（ファイルは書き換えない）
   3. 売買代金5日平均・規模区分・騰落・RelVol・RS Rating・業種RS を計算
      （Nasdaq 一覧にまだ載っていない上場直後の大商い銘柄は、Polygon の銘柄情報で普通株と確かめて補う）
   4. docs/data/YYYY-MM-DD.json と docs/data/index.json を書き出す
@@ -12,6 +13,7 @@
   POLYGON_API_KEY   必須
   BACKFILL_DAYS     初回のみ。過去N営業日をまとめて取得（RS計算には約270日必要）
                     無料枠は5リクエスト/分なので270日で約55分かかる
+  DRY_RUN           "true" なら日足を取得せず、分割一覧・調整内容・調整前後の値をログに出すだけ（何も書き換えない）
 """
 from __future__ import annotations
 
@@ -22,6 +24,7 @@ import sys
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -29,12 +32,16 @@ import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / "cache" / "daily"   # 日付ごとに1ファイル（追記のみ・上書きしない）
+FETCH_LOG = ROOT / "cache" / "fetch_log.json"  # 日足ファイルごとの取得日時と adjusted（分割の二重調整を防ぐ）
+SPLITS_FILE = ROOT / "cache" / "splits.json"   # Polygon の分割一覧（キャッシュ期間内）
+ET = ZoneInfo("America/New_York")
 OUT_DIR = ROOT / "docs" / "data"
 MAP_JA = json.loads((ROOT / "scripts" / "industry_ja.json").read_text(encoding="utf-8"))
 THEME = json.loads((ROOT / "scripts" / "theme_overrides.json").read_text(encoding="utf-8"))
 
 POLYGON_KEY = os.environ.get("POLYGON_API_KEY", "")
 BACKFILL_DAYS = int(os.environ.get("BACKFILL_DAYS", "0") or 0)
+DRY_RUN = os.environ.get("DRY_RUN", "").lower() == "true"
 TOP_N = 150
 LARGE_CUT, MID_CUT = 150, 750  # 時価総額順位の区切り
 RS_LOOKBACK = 252              # 12ヶ月
@@ -55,6 +62,7 @@ TICKER_CHANGES = {
 PRICE_FILL_DAYS = 5            # 終値の欠け（売買代金 $1M 未満でキャッシュにない日など）を補う最大営業日数
 IND_RS_MIN_N = 3               # 業種RSを出す最低構成銘柄数
 ADD_TYPES = {"CS", "ADRC"}     # 補完で受け入れる Polygon の type（普通株・ADR の普通株）
+SPLIT_REFRESH_DAYS = 30        # 分割一覧は毎回、直近この日数分を取り直して足す
 
 
 # ---------------------------------------------------------------- Nasdaq ----
@@ -101,10 +109,24 @@ class NotYetPublished(Exception):
     """無料枠ではまだ配信されていない日（直近営業日は確定が遅れる）。"""
 
 
+_last_call = 0.0
+
+
+def _throttle() -> None:
+    """Polygon 無料枠（5回/分）に収まるよう、すべての呼び出しの間を POLYGON_SLEEP 秒空ける。"""
+    global _last_call
+    wait = POLYGON_SLEEP - (time.monotonic() - _last_call)
+    if _last_call and wait > 0:
+        time.sleep(wait)
+    _last_call = time.monotonic()
+
+
 def polygon_grouped(day: date) -> pd.DataFrame | None:
+    """1営業日分の日足。分割の調整は計算時に自前で行うので、未調整（adjusted=false）で取る。"""
     url = f"https://api.polygon.io/v2/aggs/grouped/locale/us/market/stocks/{day.isoformat()}"
     for attempt in range(4):
-        r = requests.get(url, params={"adjusted": "true", "apiKey": POLYGON_KEY}, timeout=60)
+        _throttle()
+        r = requests.get(url, params={"adjusted": "false", "apiKey": POLYGON_KEY}, timeout=60)
         if r.status_code == 429:
             time.sleep(60)
             continue
@@ -125,6 +147,7 @@ def polygon_ticker(symbol: str) -> dict | None:
     """銘柄情報（type・社名・時価総額など）。取れなければ None（候補を見送るだけで処理は続ける）。"""
     url = f"https://api.polygon.io/v3/reference/tickers/{symbol}"
     for attempt in range(3):
+        _throttle()
         try:
             r = requests.get(url, params={"apiKey": POLYGON_KEY}, timeout=30)
         except requests.RequestException as e:
@@ -141,6 +164,195 @@ def polygon_ticker(symbol: str) -> dict | None:
     return None
 
 
+def polygon_splits(since: date) -> list | None:
+    """実施日が since 以降の分割一覧（全銘柄）。取れなければ None。"""
+    url = "https://api.polygon.io/v3/reference/splits"
+    params = {"execution_date.gte": since.isoformat(), "limit": 1000, "order": "asc",
+              "sort": "execution_date", "apiKey": POLYGON_KEY}
+    out = []
+    while url:
+        for attempt in range(3):
+            _throttle()
+            try:
+                r = requests.get(url, params=params, timeout=60)
+            except requests.RequestException as e:
+                print(f"[polygon] 分割一覧: 通信エラー {e}", flush=True)
+                return None
+            if r.status_code != 429:
+                break
+            time.sleep(60)
+        if r.status_code != 200:
+            print(f"[polygon] 分割一覧: HTTP {r.status_code} {r.text[:200]}", flush=True)
+            return None
+        js = r.json()
+        out += js.get("results", [])
+        url = js.get("next_url")
+        params = {"apiKey": POLYGON_KEY}  # next_url にはカーソルなどが入っている
+    return out
+
+
+# ---------------------------------------------------------------- 取得記録・分割 ---
+def load_fetch_log() -> dict:
+    if FETCH_LOG.exists():
+        return json.loads(FETCH_LOG.read_text(encoding="utf-8"))
+    return {"files": {}, "boundary": {}}
+
+
+def save_fetch_log(log: dict) -> None:
+    FETCH_LOG.write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def load_splits(cache_start: date, persist: bool) -> list[dict]:
+    """保存済みの分割一覧を読み、API で直近分（初回はキャッシュ期間全体）を取り直して足す。
+    API が失敗しても保存済みの一覧で続ける（調整漏れは安全装置の警告で気づける）。"""
+    stored = (json.loads(SPLITS_FILE.read_text(encoding="utf-8")) if SPLITS_FILE.exists()
+              else {"covered_from": None, "splits": []})
+    covered = stored.get("covered_from")
+    since = (cache_start if not covered or covered > cache_start.isoformat()
+             else datetime.now(timezone.utc).date() - timedelta(days=SPLIT_REFRESH_DAYS))
+    got = polygon_splits(since)
+    splits = {(x["ticker"], x["execution_date"]): x for x in stored["splits"]}
+    if got is None:
+        print("::warning::Polygon の分割一覧を更新できませんでした。保存済みの一覧で調整します", flush=True)
+    else:
+        print(f"[split] 分割一覧 {since} 以降 {len(got)}件を取得", flush=True)
+        for x in got:
+            if x.get("split_from") and x.get("split_to"):
+                splits[(x["ticker"], x["execution_date"])] = {
+                    "ticker": x["ticker"], "execution_date": x["execution_date"],
+                    "split_from": x["split_from"], "split_to": x["split_to"]}
+        covered = min(covered or since.isoformat(), since.isoformat())
+    out = sorted((v for v in splits.values() if v["execution_date"] >= cache_start.isoformat()),
+                 key=lambda x: (x["execution_date"], x["ticker"]))
+    if persist and got is not None:
+        # 1件1行で書く（差分が追記だけになるように）
+        body = ",\n".join(" " + json.dumps(x, ensure_ascii=False) for x in out)
+        SPLITS_FILE.write_text(f'{{"covered_from": "{covered}", "splits": [\n{body}\n]}}\n', encoding="utf-8")
+    return out
+
+
+def _fetch_et(entry: dict) -> date:
+    return datetime.fromisoformat(entry["fetched_at"].replace("Z", "+00:00")).astimezone(ET).date()
+
+
+def adjust_splits(cache: pd.DataFrame, splits: list[dict], log: dict, asof: pd.Timestamp,
+                  watch: set | None = None) -> tuple[pd.DataFrame, dict]:
+    """分割をメモリ上で調整する（実施日が asof 以前の分割だけ）。
+    実施日より前の行のうち、その分割がまだ反映されていない行だけ価格を分割比で割り、出来高を掛ける。
+      - adjusted=false で取ったファイル: 常に未反映
+      - adjusted=true で取ったファイル: 取得日（米東部）が実施日より前なら未反映、後なら反映済み。
+        取得日が実施日と同じ日は境目があいまいなので、値動きで判定して log["boundary"] に記録する
+    1つの行に1つの分割を当てるのは最大1回なので二重調整は起きない。"""
+    cache = cache.copy()
+    cache["date"] = pd.to_datetime(cache["date"])
+    files = log.get("files", {})
+    boundary = log.setdefault("boundary", {})
+    info = {}
+    for d in cache["date"].unique():
+        e = files.get(pd.Timestamp(d).strftime("%Y-%m-%d"))
+        if e is None:  # 記録がない日は翌日に adjusted=true で取ったものとみなす
+            info[pd.Timestamp(d)] = (True, (pd.Timestamp(d) + pd.Timedelta(days=1)).date(), None)
+        else:
+            info[pd.Timestamp(d)] = (bool(e["adjusted"]), _fetch_et(e), e["fetched_at"])
+    syms = set(cache["symbol"])
+    rep = {"applied": [], "boundary": [], "warnings": []}
+    for sp in splits:
+        t, S = sp["ticker"], pd.Timestamp(sp["execution_date"])
+        k = sp["split_to"] / sp["split_from"]
+        if S > asof or t not in syms or k <= 0 or abs(np.log(k)) < 1e-9:
+            continue
+        m = (cache["symbol"] == t) & (cache["date"] < S)
+        if not m.any():
+            continue
+        status = {}
+        for d in cache.loc[m, "date"].unique():
+            adj, fet, _ = info[pd.Timestamp(d)]
+            if not adj or fet < S.date():
+                status[d] = "unreflected"
+            elif fet > S.date():
+                status[d] = "reflected"
+            else:
+                status[d] = None  # 境目
+        amb = [d for d, v in status.items() if v is None]
+        if amb:
+            key = f"{t}@{S.date()}"
+            if key in boundary:
+                st = boundary[key]["status"]
+            else:
+                st, detail = _judge_boundary(cache, t, S, k, max(amb), status)
+                d0 = pd.Timestamp(max(amb)).strftime("%Y-%m-%d")
+                boundary[key] = {"status": st, "by": "price", "file": d0,
+                                 "fetched_at": info[pd.Timestamp(max(amb))][2], **detail}
+                rep["boundary"].append((key, boundary[key]))
+            for d in amb:
+                status[d] = st
+        need = cache["date"].isin([d for d, v in status.items() if v == "unreflected"]) & m
+        if need.any():
+            cache.loc[need, ["close", "open"]] = cache.loc[need, ["close", "open"]] / k
+            cache.loc[need, "volume"] = cache.loc[need, "volume"] * k
+            rep["applied"].append({"ticker": t, "date": str(S.date()), "ratio": k, "rows": int(need.sum()),
+                                   "from": str(cache.loc[need, "date"].min().date()),
+                                   "to": str(cache.loc[need, "date"].max().date())})
+        # 安全装置: 調整後の実施日前後の段差を見る
+        if watch is None or t in watch:
+            w = _check_step(cache, t, S, k)
+            if w:
+                rep["warnings"].append(w)
+                print(f"::warning::{w}", flush=True)
+    return cache, rep
+
+
+def _judge_boundary(cache, t, S, k, d0, status) -> tuple[str, dict]:
+    """境目のファイル（実施日当日に adjusted=true で取得）が分割を反映済みかを値動きで判定する。
+    境目の日の終値 c0 を「未反映（c0/k）」「反映済み（c0）」の2通りに読み、前の日の終値 cp と
+    実施日以降の最初の終値 c1 につながるほう（前後の段差の合計が小さいほう）を採る。
+    見分けがつかないとき（分割比が小さい・差が小さい）は未反映とし、警告を出す。"""
+    s = cache[cache["symbol"] == t].set_index("date")["close"].sort_index()
+    d0 = pd.Timestamp(d0)
+    c0 = s.get(d0)
+    after, prior = s[s.index >= S], s[s.index < d0]
+    if c0 is None or after.empty:
+        return "unreflected", {"note": "比較できる終値がないため未反映とみなした"}
+    c1 = float(after.iloc[0])
+
+    def gap(x: str) -> float:
+        c0x = c0 / k if x == "unreflected" else c0
+        g = abs(np.log(c1 / c0x))
+        if not prior.empty:
+            ps = status.get(prior.index[-1])
+            cp = prior.iloc[-1] / k if (ps == "unreflected" or (ps is None and x == "unreflected")) else prior.iloc[-1]
+            g += abs(np.log(c0x / cp))
+        return float(g)
+    g_un, g_re = gap("unreflected"), gap("reflected")
+    detail = {"close_prev": None if prior.empty else round(float(prior.iloc[-1]), 4),
+              "close_boundary": round(float(c0), 4), "close_after": round(c1, 4), "ratio": k,
+              "gap_if_unreflected": round(g_un, 4), "gap_if_reflected": round(g_re, 4)}
+    if abs(np.log(k)) < np.log(1.15) or abs(g_un - g_re) < 0.5 * abs(np.log(k)):
+        print(f"::warning::{t} の {S.date()} の分割（比 {k:g}）は境目の判定ができないため未反映とみなしました", flush=True)
+        return "unreflected", detail | {"note": "判定不能のため未反映とみなした"}
+    return ("unreflected" if g_un < g_re else "reflected"), detail
+
+
+def _check_step(cache, t, S, k) -> str | None:
+    """調整後の終値で、実施日の前後（実施日前の数日と実施日）に分割比に近い段差（調整漏れ）や
+    逆向きの段差（二重調整）が残っていないか。"""
+    if abs(np.log(k)) < np.log(1.25):
+        return None
+    s = cache[cache["symbol"] == t].set_index("date")["close"].sort_index()
+    w = pd.concat([s[s.index < S].tail(6), s[s.index >= S].head(1)])
+    if len(w) < 2:
+        return None
+    tol = 0.25 * abs(np.log(k))
+    for d, r in (w / w.shift(1)).dropna().items():
+        if abs(np.log(r) + np.log(k)) < tol:
+            return (f"{t} の {S.date()} の分割（比 {k:g}）: 調整後も {d.date()} に分割比に近い段差が残っています"
+                    f"（{r - 1:+.1%}）。調整漏れの疑い")
+        if abs(np.log(r) - np.log(k)) < tol:
+            return (f"{t} の {S.date()} の分割（比 {k:g}）: 調整後の {d.date()} に逆向きの段差があります"
+                    f"（{r - 1:+.1%}）。二重調整の疑い")
+    return None
+
+
 def load_cache() -> pd.DataFrame:
     files = sorted(CACHE_DIR.glob("????-??-??.parquet"))[-CACHE_KEEP:]
     if not files:
@@ -148,20 +360,25 @@ def load_cache() -> pd.DataFrame:
     return pd.concat([pd.read_parquet(f) for f in files], ignore_index=True)
 
 
-def save_day(df: pd.DataFrame, d: date) -> None:
-    """1営業日分を1ファイルに保存。既存ファイルは書き換えないので Git 履歴が膨らまない。"""
+def save_day(df: pd.DataFrame, d: date, log: dict) -> None:
+    """1営業日分を1ファイルに保存。既存ファイルは書き換えないので Git 履歴が膨らまない。
+    取得日時と adjusted=false を取得記録に残す（分割の調整で使う）。"""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     df = df[df["close"] * df["volume"] >= MIN_DV]          # 低流動性を捨てて容量削減
     df.to_parquet(CACHE_DIR / f"{d.isoformat()}.parquet", index=False, compression="zstd")
+    log.setdefault("files", {})[d.isoformat()] = {
+        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
+        "adjusted": False}
 
 
-def prune_cache() -> None:
-    """保持期間を超えた古いファイルを削除（Git からも消える）。"""
+def prune_cache(log: dict) -> None:
+    """保持期間を超えた古いファイルを削除（Git からも消える）。取得記録からも外す。"""
     for f in sorted(CACHE_DIR.glob("????-??-??.parquet"))[:-CACHE_KEEP]:
         f.unlink()
+        log.get("files", {}).pop(f.stem, None)
 
 
-def update_cache(cache: pd.DataFrame) -> pd.DataFrame:
+def update_cache(cache: pd.DataFrame, log: dict) -> pd.DataFrame:
     """今日から遡って未取得の日を取りに行く。初回は BACKFILL_DAYS 分。"""
     have = set(pd.to_datetime(cache["date"]).dt.date) if len(cache) else set()
     now = datetime.now(timezone.utc)
@@ -191,11 +408,9 @@ def update_cache(cache: pd.DataFrame) -> pd.DataFrame:
             print(f"[polygon] {d} は未配信のためスキップ", flush=True)
             continue
         if df is not None:
-            save_day(df, d)
+            save_day(df, d, log)
             frames.append(df[df["close"] * df["volume"] >= MIN_DV])
-        if i < len(want) - 1:
-            time.sleep(POLYGON_SLEEP)
-    prune_cache()
+    prune_cache(log)
     if not frames:
         return cache
     cache = pd.concat(frames, ignore_index=True)
@@ -237,9 +452,7 @@ def add_new_listings(universe: pd.DataFrame, first: pd.Series, dv5: pd.Series,
     cutoff = dv5.reindex(universe["symbol"]).dropna().nlargest(TOP_N).min()
     cand = [s for s, v in cand.items() if v >= cutoff][:MAX_LOOKUP]
     added = []
-    for i, s in enumerate(cand):
-        if i:
-            time.sleep(POLYGON_SLEEP)
+    for s in cand:
         info = polygon_ticker(s)
         if info is None:
             continue
@@ -416,15 +629,63 @@ def compute(universe: pd.DataFrame, cache: pd.DataFrame) -> dict:
 
 
 # ---------------------------------------------------------------- Main ------
+def dry_run_report(universe, cache, adj, splits, rep, watch) -> None:
+    """dry_run 用: 分割一覧・調整対象・調整前後の値（前日比・RS・RelVol）をログに出す。"""
+    start = cache["date"].min().date().isoformat()
+    print(f"[dry_run] 分割一覧（キャッシュ期間 {start} 以降）全 {len(splits)}件", flush=True)
+    for x in [x for x in splits if x["ticker"] == "SNDK"] or [{"ticker": "SNDK", "execution_date": "なし"}]:
+        print(f"[dry_run] SNDK の分割: {json.dumps(x, ensure_ascii=False)}", flush=True)
+    cached = set(cache["symbol"])
+    print("[dry_run] 母集団の銘柄の分割（実施日・銘柄・比 split_to/split_from・キャッシュにあるか）:", flush=True)
+    for x in splits:
+        if x["ticker"] in watch:
+            print(f"  {x['execution_date']}  {x['ticker']:6s} {x['split_to']}/{x['split_from']}"
+                  f"  {'キャッシュあり' if x['ticker'] in cached else 'キャッシュなし'}", flush=True)
+    before = compute(universe, cache)
+    after = compute(universe, adj)
+    b = {r["ticker"]: r for r in before["rows"]}
+    a = {r["ticker"]: r for r in after["rows"]}
+    touched = {x["ticker"] for x in rep["applied"]}
+    print(f"[dry_run] {after['date']} の上位150で、調整の対象になった銘柄の調整前 → 調整後:", flush=True)
+    for t in sorted(touched & (set(a) | set(b))):
+        o, n = b.get(t, {}), a.get(t, {})
+        print(f"  {t:6s} 順位 {o.get('rank')}→{n.get('rank')}  前日比 {o.get('chg')}→{n.get('chg')}  "
+              f"RS {o.get('rs')}→{n.get('rs')}  RelVol {o.get('relvol')}→{n.get('relvol')}", flush=True)
+    moved = [t for t in set(a) & set(b) if t not in touched and a[t]["rs"] != b[t]["rs"]]
+    print(f"[dry_run] 上位150の入れ替わり: 入 {sorted(set(a) - set(b))} 出 {sorted(set(b) - set(a))}  "
+          f"調整対象外で RS が変わった銘柄 {len(moved)}件（母集団の分布が変わるため）", flush=True)
+    print(f"[dry_run] 安全装置の警告 {len(rep['warnings'])}件。JSON・キャッシュ・取得記録・分割一覧は書き換えていません", flush=True)
+
+
 def main():
     if not POLYGON_KEY:
         sys.exit("POLYGON_API_KEY が未設定です")
     print("[nasdaq] fetching universe", flush=True)
     universe = fetch_universe()
     print(f"[nasdaq] {len(universe)} common stocks", flush=True)
-    cache = update_cache(load_cache())
+    log = load_fetch_log()
+    # dry_run では日足を取りに行かない（キャッシュも取得記録も書き換えない）
+    cache = load_cache() if DRY_RUN else update_cache(load_cache(), log)
+    cache["date"] = pd.to_datetime(cache["date"])
     print(f"[cache] {cache['date'].nunique()} trading days cached", flush=True)
-    result = compute(universe, cache)
+
+    asof = cache["date"].max()
+    splits = load_splits(cache["date"].min().date(), persist=not DRY_RUN)
+    watch = set(universe["symbol"]) | {old for old, _ in TICKER_CHANGES.values()}
+    adj, rep = adjust_splits(cache, splits, log, asof, watch)
+    in_univ = [a for a in rep["applied"] if a["ticker"] in watch]
+    print(f"[split] 調整した分割 {len(rep['applied'])}件（うち母集団の銘柄 {len(in_univ)}件）", flush=True)
+    for a in in_univ:
+        print(f"  {a['ticker']:6s} 実施日 {a['date']}  比 {a['ratio']:g}  "
+              f"調整した行 {a['rows']}（{a['from']}〜{a['to']}）", flush=True)
+    for key, b in rep["boundary"]:
+        print(f"[split] 境目の判定 {key}: {b['status']}  {json.dumps(b, ensure_ascii=False)}", flush=True)
+
+    if DRY_RUN:
+        dry_run_report(universe, cache, adj, splits, rep, watch)
+        return
+    save_fetch_log(log)  # 新しく取ったファイルの記録と、境目の判定結果を残す
+    result = compute(universe, adj)
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / f"{result['date']}.json").write_text(
