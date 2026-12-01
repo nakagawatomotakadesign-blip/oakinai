@@ -2184,6 +2184,7 @@
  {"ticker": "PASG", "execution_date": "2026-11-25", "split_from": 6, "split_to": 1},
  {"ticker": "PDRDF", "execution_date": "2026-11-25", "split_from": 1, "split_to": 1.038632253822127},
  {"ticker": "VSCFF", "execution_date": "2026-11-25", "split_from": 38, "split_to": 39},
+ {"ticker": "APYLF", "execution_date": "2026-11-27", "split_from": 10, "split_to": 1},
  {"ticker": "DAFVF", "execution_date": "2026-11-27", "split_from": 1, "split_to": 4},
  {"ticker": "GMEX", "execution_date": "2026-11-27", "split_from": 19, "split_to": 1},
  {"ticker": "HUDI", "execution_date": "2026-11-27", "split_from": 8, "split_to": 1},
