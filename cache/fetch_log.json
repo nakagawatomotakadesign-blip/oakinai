@@ -2136,6 +2136,19 @@
    "ratio": 0.2,
    "gap_if_unreflected": 1.6287,
    "gap_if_reflected": 0.0193
+  },
+  "FER@2026-11-06": {
+   "status": "unreflected",
+   "by": "price",
+   "file": "2026-11-05",
+   "fetched_at": "2026-11-06T06:01:10Z",
+   "close_prev": 58.95,
+   "close_boundary": 59.23,
+   "close_after": 58.71,
+   "ratio": 1.0153693170029217,
+   "gap_if_unreflected": 0.0112,
+   "gap_if_reflected": 0.0288,
+   "note": "判定不能のため未反映とみなした"
   }
  }
 }
