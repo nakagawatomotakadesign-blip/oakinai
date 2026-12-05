@@ -1,6 +1,4 @@
 {"covered_from": "2025-09-19", "splits": [
- {"ticker": "MNDR", "execution_date": "2025-09-25", "split_from": 5, "split_to": 1},
- {"ticker": "PTOP", "execution_date": "2025-09-25", "split_from": 400, "split_to": 1},
  {"ticker": "BHIC", "execution_date": "2025-09-26", "split_from": 4, "split_to": 1},
  {"ticker": "CNDCF", "execution_date": "2025-09-26", "split_from": 1, "split_to": 1.1},
  {"ticker": "FNNCF", "execution_date": "2025-09-26", "split_from": 1, "split_to": 1.1},
