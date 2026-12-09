@@ -1,11 +1,6 @@
 {
  "note": "日足ファイルごとの取得日時と adjusted。adjusted=true のファイルは取得時点までの分割が反映済み。source=git は最初のコミット日時から推定",
  "files": {
-  "2025-09-29": {
-   "fetched_at": "2026-09-17T15:27:59Z",
-   "adjusted": true,
-   "source": "git"
-  },
   "2025-09-30": {
    "fetched_at": "2026-09-17T15:27:59Z",
    "adjusted": true,
@@ -1494,6 +1489,10 @@
   "2026-12-07": {
    "fetched_at": "2026-12-08T06:01:14Z",
    "adjusted": false
+  },
+  "2026-12-08": {
+   "fetched_at": "2026-12-09T06:01:21Z",
+   "adjusted": false
   }
  },
  "boundary": {
@@ -2159,6 +2158,42 @@
    "ratio": 0.2,
    "gap_if_unreflected": 1.7968,
    "gap_if_reflected": 0.1874
+  },
+  "POAI@2025-09-30": {
+   "status": "reflected",
+   "by": "price",
+   "file": "2025-09-29",
+   "fetched_at": null,
+   "close_prev": null,
+   "close_boundary": 18.0,
+   "close_after": 14.22,
+   "ratio": 0.06666666666666667,
+   "gap_if_unreflected": 2.9438,
+   "gap_if_reflected": 0.2357
+  },
+  "RAYA@2025-09-30": {
+   "status": "reflected",
+   "by": "price",
+   "file": "2025-09-29",
+   "fetched_at": null,
+   "close_prev": null,
+   "close_boundary": 86.02,
+   "close_after": 40.9,
+   "ratio": 0.004545454545454545,
+   "gap_if_unreflected": 6.1371,
+   "gap_if_reflected": 0.7434
+  },
+  "YAAS@2025-09-30": {
+   "status": "reflected",
+   "by": "price",
+   "file": "2025-09-29",
+   "fetched_at": null,
+   "close_prev": null,
+   "close_boundary": 18.04,
+   "close_after": 15.75,
+   "ratio": 0.0125,
+   "gap_if_unreflected": 4.5178,
+   "gap_if_reflected": 0.1358
   }
  }
 }
