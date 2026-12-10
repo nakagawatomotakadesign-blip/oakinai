@@ -1,11 +1,6 @@
 {
  "note": "日足ファイルごとの取得日時と adjusted。adjusted=true のファイルは取得時点までの分割が反映済み。source=git は最初のコミット日時から推定",
  "files": {
-  "2025-09-30": {
-   "fetched_at": "2026-09-17T15:27:59Z",
-   "adjusted": true,
-   "source": "git"
-  },
   "2025-10-01": {
    "fetched_at": "2026-09-17T15:27:59Z",
    "adjusted": true,
@@ -1492,6 +1487,10 @@
   },
   "2026-12-08": {
    "fetched_at": "2026-12-09T06:01:21Z",
+   "adjusted": false
+  },
+  "2026-12-09": {
+   "fetched_at": "2026-12-10T06:01:22Z",
    "adjusted": false
   }
  },
