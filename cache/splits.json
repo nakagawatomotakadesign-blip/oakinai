@@ -1,8 +1,4 @@
 {"covered_from": "2025-09-19", "splits": [
- {"ticker": "NAPRF", "execution_date": "2025-10-01", "split_from": 1, "split_to": 5},
- {"ticker": "TKRFF", "execution_date": "2025-10-01", "split_from": 5, "split_to": 1},
- {"ticker": "TNYZD", "execution_date": "2025-10-01", "split_from": 8, "split_to": 1},
- {"ticker": "YHGJ", "execution_date": "2025-10-01", "split_from": 10, "split_to": 1},
  {"ticker": "CSGYY", "execution_date": "2025-10-02", "split_from": 1, "split_to": 4},
  {"ticker": "DIFTY", "execution_date": "2025-10-02", "split_from": 1, "split_to": 5},
  {"ticker": "DQJCY", "execution_date": "2025-10-02", "split_from": 1, "split_to": 2.5},
