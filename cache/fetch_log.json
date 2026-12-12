@@ -1,11 +1,6 @@
 {
  "note": "日足ファイルごとの取得日時と adjusted。adjusted=true のファイルは取得時点までの分割が反映済み。source=git は最初のコミット日時から推定",
  "files": {
-  "2025-10-02": {
-   "fetched_at": "2026-09-17T15:27:59Z",
-   "adjusted": true,
-   "source": "git"
-  },
   "2025-10-03": {
    "fetched_at": "2026-09-17T15:27:59Z",
    "adjusted": true,
@@ -1491,6 +1486,10 @@
   "2026-12-10": {
    "fetched_at": "2026-12-11T02:34:06Z",
    "adjusted": false
+  },
+  "2026-12-11": {
+   "fetched_at": "2026-12-12T02:25:09Z",
+   "adjusted": false
   }
  },
  "boundary": {
@@ -2192,6 +2191,18 @@
    "ratio": 0.0125,
    "gap_if_unreflected": 4.5178,
    "gap_if_reflected": 0.1358
+  },
+  "AREB@2025-10-03": {
+   "status": "reflected",
+   "by": "price",
+   "file": "2025-10-02",
+   "fetched_at": null,
+   "close_prev": null,
+   "close_boundary": 37208.0,
+   "close_after": 20940.0,
+   "ratio": 0.05,
+   "gap_if_unreflected": 3.5706,
+   "gap_if_reflected": 0.5749
   }
  }
 }
