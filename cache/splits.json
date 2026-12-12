@@ -1,10 +1,4 @@
 {"covered_from": "2025-09-19", "splits": [
- {"ticker": "CSGYY", "execution_date": "2025-10-02", "split_from": 1, "split_to": 4},
- {"ticker": "DIFTY", "execution_date": "2025-10-02", "split_from": 1, "split_to": 5},
- {"ticker": "DQJCY", "execution_date": "2025-10-02", "split_from": 1, "split_to": 2.5},
- {"ticker": "IHICY", "execution_date": "2025-10-02", "split_from": 1, "split_to": 1.75},
- {"ticker": "NPSCY", "execution_date": "2025-10-02", "split_from": 1, "split_to": 1.66666666},
- {"ticker": "SCLTF", "execution_date": "2025-10-02", "split_from": 5, "split_to": 1},
  {"ticker": "ARBFF", "execution_date": "2025-10-03", "split_from": 1, "split_to": 1.0091702976678623},
  {"ticker": "AREB", "execution_date": "2025-10-03", "split_from": 20, "split_to": 1},
  {"ticker": "PRSNF", "execution_date": "2025-10-03", "split_from": 50, "split_to": 1},
