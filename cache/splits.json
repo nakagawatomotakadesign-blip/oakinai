@@ -1,12 +1,4 @@
 {"covered_from": "2025-09-19", "splits": [
- {"ticker": "ADKT", "execution_date": "2025-10-06", "split_from": 1, "split_to": 2},
- {"ticker": "CETY", "execution_date": "2025-10-06", "split_from": 15, "split_to": 1},
- {"ticker": "CYKLF", "execution_date": "2025-10-06", "split_from": 100, "split_to": 1},
- {"ticker": "EWPMF", "execution_date": "2025-10-06", "split_from": 10, "split_to": 1},
- {"ticker": "GGR", "execution_date": "2025-10-06", "split_from": 20, "split_to": 1},
- {"ticker": "NFTN", "execution_date": "2025-10-06", "split_from": 500, "split_to": 1},
- {"ticker": "NVNI", "execution_date": "2025-10-06", "split_from": 10, "split_to": 1},
- {"ticker": "PMAX", "execution_date": "2025-10-06", "split_from": 8, "split_to": 1},
  {"ticker": "DOWAY", "execution_date": "2025-10-07", "split_from": 1, "split_to": 50},
  {"ticker": "NXSGF", "execution_date": "2025-10-07", "split_from": 25, "split_to": 1},
  {"ticker": "SYTA", "execution_date": "2025-10-07", "split_from": 4, "split_to": 1},
