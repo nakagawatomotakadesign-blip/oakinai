@@ -2262,6 +2262,8 @@
  {"ticker": "FBYDP", "execution_date": "2026-12-18", "split_from": 1, "split_to": 1.027726},
  {"ticker": "MLGF", "execution_date": "2026-12-18", "split_from": 1, "split_to": 1.05},
  {"ticker": "PRWDF", "execution_date": "2026-12-18", "split_from": 1, "split_to": 5},
+ {"ticker": "WFF", "execution_date": "2026-12-18", "split_from": 10, "split_to": 1},
+ {"ticker": "ZYN", "execution_date": "2026-12-18", "split_from": 12, "split_to": 1},
  {"ticker": "BOLD", "execution_date": "2026-12-21", "split_from": 30, "split_to": 1},
  {"ticker": "GLTR", "execution_date": "2026-12-21", "split_from": 1, "split_to": 10},
  {"ticker": "KAPA", "execution_date": "2026-12-21", "split_from": 10, "split_to": 1},
@@ -2280,5 +2282,6 @@
  {"ticker": "HTCMY", "execution_date": "2027-01-05", "split_from": 1, "split_to": 3},
  {"ticker": "MSLOY", "execution_date": "2027-01-05", "split_from": 1, "split_to": 1.5},
  {"ticker": "IBDSF", "execution_date": "2027-01-13", "split_from": 1, "split_to": 2},
+ {"ticker": "IQ", "execution_date": "2027-01-20", "split_from": 20, "split_to": 1},
  {"ticker": "FFLX", "execution_date": "2027-02-08", "split_from": 2, "split_to": 1}
 ]}
