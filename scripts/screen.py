@@ -71,7 +71,8 @@ IND_RS_MIN_N = 3               # 業種RSを出す最低構成銘柄数
 ADD_TYPES = {"CS", "ADRC"}     # 補完で受け入れる Polygon の type（普通株・ADR の普通株）
 SPLIT_REFRESH_DAYS = 30        # 分割一覧は毎回、直近この日数分を取り直して足す
 SPLIT_DUP_DAYS = 5             # 同じ銘柄・同じ比率の分割がこの日数以内に重複していたら1件にまとめる
-UNIVERSE_MAX_AGE = 14          # 代用する銘柄一覧の許容日数
+UNIVERSE_MAX_AGE = 14          # 代用する銘柄一覧・控え（SEC の一覧、Polygon の型一覧）の許容日数
+SEC_DOWN_AFTER = 5             # SEC へのアクセスがこの回数続けて失敗したら、その回はもう SEC に行かず控えで進める
 SEC_UA = os.environ.get("SEC_USER_AGENT", "").strip()  # GitHub Secrets。SEC は連絡先入りの User-Agent を求める
 SEC_INTERVAL = 0.11            # SEC は1秒10回まで
 SEC_EXCHANGES = {"Nasdaq", "NYSE", "CBOE", "TXSE"}
@@ -98,20 +99,21 @@ def fetch_universe(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
     try:
         df = build_universe_sec(cache, splits)
         if not DRY_RUN:
-            df.assign(fetched_date=datetime.now(timezone.utc).date().isoformat()).to_parquet(
+            # 日付は元にした SEC の一覧の日付（控えで代用した日は控えの日付。代用の期限が延びないように）
+            df.assign(fetched_date=df.attrs.get("listing_at") or datetime.now(timezone.utc).date().isoformat()).to_parquet(
                 UNIVERSE_FILE, index=False, compression="zstd")
         return df
     except (requests.RequestException, ValueError, KeyError, RuntimeError) as e:
         err = e
         print(f"[sec] 銘柄一覧を作れませんでした: {type(e).__name__}: {str(e)[:200]}", flush=True)
     if not UNIVERSE_FILE.exists():
-        raise RuntimeError(f"SEC の銘柄一覧を取得できず、保存済みの一覧もありません: {err}")
+        raise RuntimeError(f"銘柄一覧を作れず、保存済みの一覧（cache/universe.parquet）もありません: {err}")
     saved = pd.read_parquet(UNIVERSE_FILE)
     fetched = date.fromisoformat(str(saved["fetched_date"].iloc[0]))
     age = (datetime.now(timezone.utc).date() - fetched).days
     if age > UNIVERSE_MAX_AGE:
-        raise RuntimeError(f"SEC の銘柄一覧を取得できず、保存済みの一覧は {fetched}（{age}日前）で古すぎます: {err}")
-    print(f"::warning::SEC の銘柄一覧を取得できず、{fetched} の一覧で代用", flush=True)
+        raise RuntimeError(f"銘柄一覧を作れず、保存済みの一覧は {fetched}（{age}日前）で古すぎます: {err}")
+    print(f"::warning::銘柄一覧を作れず、{fetched} 時点の一覧（cache/universe.parquet）で代用", flush=True)
     return saved.drop(columns=["fetched_date"])
 
 
@@ -141,6 +143,36 @@ def sec_get(url: str) -> requests.Response:
     return r
 
 
+_sec_fail_streak = 0
+_sec_failures = 0
+_sec_down = False
+
+
+def sec_try(url: str) -> requests.Response | None:
+    """SEC へのアクセス。届かない・200/404 以外のときは None（呼び出し側は控えのまま進める）。
+    続けて SEC_DOWN_AFTER 回失敗したら SEC が止まっているとみなし、その回はもうアクセスしない。"""
+    global _sec_fail_streak, _sec_failures, _sec_down
+    if _sec_down:
+        _sec_failures += 1
+        return None
+    try:
+        r = sec_get(url)
+    except requests.RequestException as e:
+        r, err = None, f"{type(e).__name__}"
+    else:
+        err = None if r.status_code in (200, 404) else f"HTTP {r.status_code}"
+    if err is None:
+        _sec_fail_streak = 0
+        return r
+    _sec_failures += 1
+    _sec_fail_streak += 1
+    if _sec_fail_streak >= SEC_DOWN_AFTER:
+        _sec_down = True
+        print(f"[sec] {SEC_DOWN_AFTER}回続けて届かないため、この回は SEC へのアクセスをやめて控えで進めます（最後: {err}）",
+              flush=True)
+    return None
+
+
 def load_sec_ref() -> dict:
     ref = json.loads(SEC_REF.read_text(encoding="utf-8")) if SEC_REF.exists() else {}
     for k in ("companies", "types", "polygon"):
@@ -151,7 +183,7 @@ def load_sec_ref() -> dict:
 def save_sec_ref(ref: dict) -> None:
     """1件1行で書く（毎日の差分が更新した行だけになるように）。"""
     parts = []
-    for k in ("meta", "companies", "types", "polygon"):
+    for k in ("meta", "listing", "companies", "types", "polygon"):
         v = ref.get(k, {})
         if k == "meta":
             parts.append(f'"meta": {json.dumps(v, ensure_ascii=False)}')
@@ -170,6 +202,17 @@ def _refresh_polygon_types(ref: dict, today: date) -> None:
     meta = ref.setdefault("meta", {})
     if _days_since(meta.get("types_at"), today) < TYPES_REFRESH_DAYS:
         return
+    try:
+        _fetch_polygon_types(ref, today)
+    except (requests.RequestException, ValueError, RuntimeError) as e:
+        age = _days_since(meta.get("types_at"), today)
+        if not ref["types"] or age > UNIVERSE_MAX_AGE:
+            raise RuntimeError(f"Polygon の型一覧を取得できず、控えも使えません（{meta.get('types_at')}）: {e}")
+        print(f"::warning::Polygon の型一覧を取得できず、{meta['types_at']} の控えで代用（{str(e)[:120]}）", flush=True)
+
+
+def _fetch_polygon_types(ref: dict, today: date) -> None:
+    meta = ref["meta"]
     got = {}
     for typ in sorted(ADD_TYPES):
         url = (f"https://api.polygon.io/v3/reference/tickers?market=stocks&active=true&type={typ}"
@@ -227,19 +270,21 @@ def _refresh_companies(ref: dict, ciks: list[int], today: date) -> None:
         e = comp.setdefault(str(c), {})
         if e.get("sub_at") and (n_sub >= sub_quota or _days_since(e["sub_at"], today) < SUB_REFRESH_DAYS):
             continue
-        r = sec_get(f"https://data.sec.gov/submissions/CIK{c:010d}.json")
-        if r.status_code == 200:
+        r = sec_try(f"https://data.sec.gov/submissions/CIK{c:010d}.json")
+        if r is not None and r.status_code == 200:
             j = r.json()
             e.update(sic=j.get("sic") or "", sec_name=j.get("name"), sub_at=today.isoformat())
-        n_sub += 1
+            n_sub += 1
     for c in by_cf:
         e = comp.setdefault(str(c), {})
         if e.get("cf_at") and (n_cf >= cf_quota or _days_since(e["cf_at"], today) < CF_REFRESH_DAYS):
             continue
-        r = sec_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json")
+        r = sec_try(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json")
+        if r is None:  # 届かなかった: 控えのまま、次の回に取り直す
+            continue
         if r.status_code == 200:
             e["shares"] = _pick_shares(r.json().get("facts", {}), today)
-        elif r.status_code == 404:  # XBRL の開示がまだない（上場直後・銀行など）
+        else:  # 404: XBRL の開示がまだない（上場直後・銀行など）
             e["shares"] = {}
         e["cf_at"] = today.isoformat()
         n_cf += 1
@@ -252,8 +297,8 @@ def _refresh_frames(ref: dict, today: date) -> None:
     periods = [(today.year, q), (today.year - (q == 1), 4 if q == 1 else q - 1)]
     n = 0
     for y, qq in periods:
-        r = sec_get(f"https://data.sec.gov/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/CY{y}Q{qq}I.json")
-        if r.status_code != 200:
+        r = sec_try(f"https://data.sec.gov/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/CY{y}Q{qq}I.json")
+        if r is None or r.status_code != 200:
             continue
         for x in r.json().get("data", []):
             e = ref["companies"].get(str(x["cik"]))
@@ -272,8 +317,8 @@ def _frames_latest() -> dict:
     y, q = today.year, (today.month - 1) // 3 + 1
     out = {}
     for _ in range(6):
-        r = sec_get(f"https://data.sec.gov/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/CY{y}Q{q}I.json")
-        if r.status_code == 200:
+        r = sec_try(f"https://data.sec.gov/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/CY{y}Q{q}I.json")
+        if r is not None and r.status_code == 200:
             for x in r.json().get("data", []):
                 out.setdefault(x["cik"], x["val"])
         y, q = (y - 1, 4) if q == 1 else (y, q - 1)
@@ -283,7 +328,9 @@ def _frames_latest() -> dict:
 def _fill_polygon(ref: dict, tk: str, px, today: date):
     """Polygon の銘柄情報から株式数を取って ref["polygon"] に残す。weighted_shares_outstanding（全クラス合計・
     ADR は ADR 1株あたり）を使い、なければ market_cap ÷ 終値。"""
-    info = polygon_ticker(tk) or {}
+    info = polygon_ticker(tk)
+    if not info:  # 取れなかった: 記録せず次の回に取り直す
+        return None
     mc, w = info.get("market_cap"), info.get("weighted_shares_outstanding")
     shares = w or (mc / px if mc and px is not None and pd.notna(px) and px > 0 else None)
     ref["polygon"][tk] = {"shares": shares, "market_cap": mc, "at": today.isoformat()}
@@ -302,11 +349,24 @@ def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
     """symbol, name, mcap, sector, industry を返す（Nasdaq 版と同じ形）。"""
     today = datetime.now(timezone.utc).date()
     ref = load_sec_ref()
-    r = sec_get("https://www.sec.gov/files/company_tickers_exchange.json")
-    r.raise_for_status()
-    rows = [x for x in r.json()["data"] if x[3] in SEC_EXCHANGES]
-    if len(rows) < 5000:
-        raise RuntimeError(f"SEC の上場銘柄一覧が少なすぎます（{len(rows)}件）")
+    meta = ref.setdefault("meta", {})
+    # SEC の上場銘柄一覧。取れたら控え（ref["listing"]）を更新し、取れなければ控えで代用する（14日まで）
+    r = sec_try("https://www.sec.gov/files/company_tickers_exchange.json")
+    rows = None
+    if r is not None and r.status_code == 200:
+        got = [x for x in r.json()["data"] if x[3] in SEC_EXCHANGES]
+        if len(got) >= 5000:
+            rows = got
+            ref["listing"] = {x[2]: [x[0], x[3]] for x in rows}
+            meta["listing_at"] = today.isoformat()
+        else:
+            print(f"[sec] 上場銘柄一覧が少なすぎます（{len(got)}件）", flush=True)
+    if rows is None:
+        age = _days_since(meta.get("listing_at"), today)
+        if not ref.get("listing") or age > UNIVERSE_MAX_AGE:
+            raise RuntimeError(f"SEC の上場銘柄一覧を取得できず、控えも使えません（{meta.get('listing_at')}）")
+        rows = [[cik, None, tk, exch] for tk, (cik, exch) in ref["listing"].items()]
+        print(f"::warning::SEC の上場銘柄一覧を取得できず、{meta['listing_at']} の控えで代用", flush=True)
     _refresh_polygon_types(ref, today)
     types = ref["types"]
     # 型一覧にない銘柄は、直近の売買代金が大きいものから個別に確かめる（型一覧は週1回なので、その間の新規上場など）
@@ -408,9 +468,13 @@ def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
     if filled:
         print(f"[polygon] 時価総額で株式数を補完 {len(filled)}件（残り {max(0, len(need_poly) - len(filled))}件）: "
               f"{', '.join(filled)}", flush=True)
+    if _sec_failures:
+        print(f"::warning::SEC に届かなかったリクエストが {_sec_failures}件。届かなかった会社の業種・株式数は控え"
+              f"（cache/sec_ref.json）のまま使い、次の回に取り直します", flush=True)
     if not DRY_RUN:
         save_sec_ref(ref)
     df = pd.DataFrame(out).drop_duplicates("symbol")
+    df.attrs["listing_at"] = meta.get("listing_at")
     src = df["shares_src"].fillna("なし").value_counts().to_dict()
     print(f"[sec] 母集団 {len(df)}銘柄。株式数の出どころ {src}", flush=True)
     return df
