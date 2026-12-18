@@ -331,10 +331,10 @@ def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
             elif s.get("wavg") and tk not in force_poly and not is_adr:
                 sh, src = s["wavg"][0] * _split_factor(tk, s["wavg"][1], asof_s, splits), "wavg"
             if tk in dv5.index and (p is None or _days_since(p.get("at"), today) >= POLY_MCAP_REFRESH_DAYS):
-                # ADR を先に。表に出る売買代金上位150の ADR、残りは SEC の値（普通株ベース）で大きい順。
-                # そのあとほかの銘柄を売買代金の多い順に
+                # 順番: 表に出る売買代金上位150の銘柄（ADR・Class A/B の会社など）→ 残りの ADR を SEC の値
+                # （普通株ベースなので大きめ）で大きい順 → ほかの銘柄を売買代金の多い順
                 sec_est = (s.get("dei") or s.get("common") or s.get("wavg") or [0])[0] * (close.get(tk) or 0)
-                key = ((0, tk not in top_dv, -sec_est) if is_adr else (1, 0, -dv5.get(tk, 0)))
+                key = ((0, -dv5.get(tk, 0)) if tk in top_dv else (1, -sec_est) if is_adr else (2, -dv5.get(tk, 0)))
                 need_poly.append((key, tk))
         px = close.get(tk)
         out.append({"symbol": tk, "name": types[tk].get("name") or e.get("sec_name") or tk,
