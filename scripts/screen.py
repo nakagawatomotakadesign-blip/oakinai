@@ -34,6 +34,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = ROOT / "cache" / "daily"   # 日付ごとに1ファイル（追記のみ・上書きしない）
 FETCH_LOG = ROOT / "cache" / "fetch_log.json"  # 日足ファイルごとの取得日時と adjusted（分割の二重調整を防ぐ）
 SPLITS_FILE = ROOT / "cache" / "splits.json"   # Polygon の分割一覧（キャッシュ期間内）
+SPLITS_IGNORE = ROOT / "cache" / "splits_ignore.json"  # 人が判断して無視させる分割（誤った記録など）
+UNIVERSE_FILE = ROOT / "cache" / "universe.parquet"    # 最後に取得できた Nasdaq 一覧（取得できない日の代用）
 ET = ZoneInfo("America/New_York")
 OUT_DIR = ROOT / "docs" / "data"
 MAP_JA = json.loads((ROOT / "scripts" / "industry_ja.json").read_text(encoding="utf-8"))
@@ -63,10 +65,38 @@ PRICE_FILL_DAYS = 5            # 終値の欠け（売買代金 $1M 未満でキ
 IND_RS_MIN_N = 3               # 業種RSを出す最低構成銘柄数
 ADD_TYPES = {"CS", "ADRC"}     # 補完で受け入れる Polygon の type（普通株・ADR の普通株）
 SPLIT_REFRESH_DAYS = 30        # 分割一覧は毎回、直近この日数分を取り直して足す
+SPLIT_DUP_DAYS = 5             # 同じ銘柄・同じ比率の分割がこの日数以内に重複していたら1件にまとめる
+NASDAQ_TIMEOUT, NASDAQ_TRIES = 30, 2
+UNIVERSE_MAX_AGE = 14          # 代用する Nasdaq 一覧の許容日数
 
 
 # ---------------------------------------------------------------- Nasdaq ----
 def fetch_universe() -> pd.DataFrame:
+    """Nasdaq 一覧を取得する（タイムアウト30秒で2回まで）。取得できたら cache/universe.parquet に保存し、
+    取得できなければ保存済みの一覧で代用する（14日より古い・存在しない場合は失敗させる）。"""
+    err = None
+    for attempt in range(NASDAQ_TRIES):
+        try:
+            df = _fetch_universe_nasdaq()
+            if not DRY_RUN:
+                df.assign(fetched_date=datetime.now(timezone.utc).date().isoformat()).to_parquet(
+                    UNIVERSE_FILE, index=False, compression="zstd")
+            return df
+        except (requests.RequestException, ValueError, KeyError) as e:
+            err = e
+            print(f"[nasdaq] 取得失敗（{attempt + 1}/{NASDAQ_TRIES}）: {type(e).__name__}: {str(e)[:150]}", flush=True)
+    if not UNIVERSE_FILE.exists():
+        raise RuntimeError(f"Nasdaq 一覧を取得できず、保存済みの一覧もありません: {err}")
+    saved = pd.read_parquet(UNIVERSE_FILE)
+    fetched = date.fromisoformat(str(saved["fetched_date"].iloc[0]))
+    age = (datetime.now(timezone.utc).date() - fetched).days
+    if age > UNIVERSE_MAX_AGE:
+        raise RuntimeError(f"Nasdaq 一覧を取得できず、保存済みの一覧は {fetched}（{age}日前）で古すぎます: {err}")
+    print(f"::warning::Nasdaq 一覧を取得できず、{fetched} の一覧で代用", flush=True)
+    return saved.drop(columns=["fetched_date"])
+
+
+def _fetch_universe_nasdaq() -> pd.DataFrame:
     """全米上場株（普通株のみ）: symbol, name, mcap, sector, industry"""
     url = "https://api.nasdaq.com/api/screener/stocks"
     params = {"tableonly": "false", "limit": "25000", "download": "true"}
@@ -76,7 +106,7 @@ def fetch_universe() -> pd.DataFrame:
         "Accept-Language": "en-US,en;q=0.9",
         "Referer": "https://www.nasdaq.com/market-activity/stocks/screener",
     }
-    r = requests.get(url, params=params, headers=headers, timeout=60)
+    r = requests.get(url, params=params, headers=headers, timeout=NASDAQ_TIMEOUT)
     r.raise_for_status()
     rows = r.json()["data"]["rows"]
     df = pd.DataFrame(rows)
@@ -257,11 +287,23 @@ def adjust_splits(cache: pd.DataFrame, splits: list[dict], log: dict, asof: pd.T
             info[pd.Timestamp(d)] = (bool(e["adjusted"]), _fetch_et(e), e["fetched_at"])
     syms = set(cache["symbol"])
     pos = {d: i for i, d in enumerate(sorted(cache["date"].unique()))}
-    rep = {"applied": [], "boundary": [], "warnings": []}
+    rep = {"applied": [], "boundary": [], "warnings": [], "ignored": []}
+    ignored_log = log.setdefault("ignored_splits", {})
+    manual = _load_ignore()
+    splits = _dedupe_splits(splits, cache, info, rep)
     for sp in splits:
         t, S = sp["ticker"], pd.Timestamp(sp["execution_date"])
         k = sp["split_to"] / sp["split_from"]
         if t not in syms or k <= 0 or abs(np.log(k)) < 1e-9:
+            continue
+        key = f"{t}@{S.date()}"
+        # 無視する分割: 人が指定したもの、または生の終値に段差がないもの。警告は分割ごとに一度だけ
+        why = manual.get(key) or ("生の終値に分割比の段差がない" if _raw_step(cache, info, pos, t, S, k) is False else None)
+        if why:
+            rep["ignored"].append((key, why))
+            if key not in ignored_log:
+                ignored_log[key] = {"reason": why, "ratio": k, "first_seen": str(asof.date())}
+                print(f"::warning::{t} の {S.date()} の分割（比 {k:g}）を無視しました: {why}", flush=True)
             continue
         m = (cache["symbol"] == t) & (cache["date"] < S)
         if not m.any():
@@ -308,6 +350,55 @@ def adjust_splits(cache: pd.DataFrame, splits: list[dict], log: dict, asof: pd.T
                 rep["warnings"].append(w)
                 print(f"::warning::{w}", flush=True)
     return cache, rep
+
+
+def _load_ignore() -> dict:
+    """cache/splits_ignore.json: [{"ticker", "execution_date", "reason"}]"""
+    if not SPLITS_IGNORE.exists():
+        return {}
+    return {f"{x['ticker']}@{x['execution_date']}": f"手動で無視（{x.get('reason', '')}）"
+            for x in json.loads(SPLITS_IGNORE.read_text(encoding="utf-8"))}
+
+
+def _raw_step(cache, info, pos, t, S, k) -> bool | None:
+    """実施日の前後がどちらも adjusted=false のファイルで、隣り合う営業日の終値があるとき、
+    分割比に見合う段差があるか（True/False）。確かめられないとき（旧ファイル・行がない・比が小さい）は None。"""
+    if abs(np.log(k)) < np.log(1.25):
+        return None
+    s = cache[cache["symbol"] == t].set_index("date")["close"].sort_index()
+    before, after = s[s.index < S], s[s.index >= S]
+    if before.empty or after.empty:
+        return None
+    d0, d1 = before.index[-1], after.index[0]
+    if info[d0][0] or info[d1][0] or pos[d1] - pos[d0] != 1:
+        return None
+    r = float(after.iloc[0] / before.iloc[-1])
+    return abs(np.log(r) + np.log(k)) < abs(np.log(r))  # 「段差なし」より「分割比の段差」に近い
+
+
+def _dedupe_splits(splits, cache, info, rep) -> list[dict]:
+    """同じ銘柄・同じ比率の分割が SPLIT_DUP_DAYS 日以内に重複していたら1件にまとめる。
+    生の終値で段差が確かめられた日を優先し、次に段差がないと分かっている日を除いた中で遅いもの、なければ遅いほうを残す。"""
+    pos = {d: i for i, d in enumerate(sorted(cache["date"].unique()))}
+    out, groups = [], {}
+    for x in sorted(splits, key=lambda x: (x["ticker"], x["execution_date"])):
+        g = groups.setdefault((x["ticker"], x["split_from"], x["split_to"]), [])
+        if g and (pd.Timestamp(x["execution_date"]) - pd.Timestamp(g[-1][-1]["execution_date"])).days <= SPLIT_DUP_DAYS:
+            g[-1].append(x)
+        else:
+            g.append([x])
+    syms = set(cache["symbol"])
+    for (t, f, to), clusters in groups.items():
+        for c in clusters:
+            keep = c[-1]
+            if len(c) > 1:
+                if t in syms:
+                    chk = [(x, _raw_step(cache, info, pos, t, pd.Timestamp(x["execution_date"]), to / f)) for x in c]
+                    ok = [x for x, v in chk if v is True] or [x for x, v in chk if v is not False] or c
+                    keep = ok[-1]
+                rep.setdefault("deduped", []).append((t, [x["execution_date"] for x in c], keep["execution_date"]))
+            out.append(keep)
+    return sorted(out, key=lambda x: (x["execution_date"], x["ticker"]))
 
 
 def _judge_boundary(cache, t, S, k, d0, status) -> tuple[str, dict]:
@@ -429,7 +520,10 @@ def update_cache(cache: pd.DataFrame, log: dict) -> pd.DataFrame:
     cache = pd.concat(frames, ignore_index=True)
     cache["date"] = pd.to_datetime(cache["date"])
     cache = cache.drop_duplicates(["symbol", "date"]).sort_values(["symbol", "date"])
-    return cache
+    # 保持期間から外れた日（prune でファイルと取得記録から消えた日）はメモリ上からも外す。
+    # 取得記録がない日を分割の調整や安全装置の対象にしないため
+    keep = sorted(cache["date"].unique())[-CACHE_KEEP:]
+    return cache[cache["date"].isin(keep)]
 
 
 # ---------------------------------------------------------------- Compute ---
@@ -693,6 +787,10 @@ def main():
               f"調整した行 {a['rows']}（{a['from']}〜{a['to']}）", flush=True)
     for key, b in rep["boundary"]:
         print(f"[split] 境目の判定 {key}: {b['status']}  {json.dumps(b, ensure_ascii=False)}", flush=True)
+    for t, ds, keep in rep.get("deduped", []):
+        print(f"[split] 重複をまとめた {t}: {', '.join(ds)} → {keep}", flush=True)
+    for key, why in rep["ignored"]:
+        print(f"[split] 無視 {key}: {why}", flush=True)
 
     if DRY_RUN:
         dry_run_report(universe, cache, adj, splits, rep, watch)
