@@ -306,6 +306,7 @@ def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
     ov = json.loads((ROOT / "scripts" / "sec_overrides.json").read_text(encoding="utf-8"))
     adr_ratio, force_poly = ov.get("adr_ratio", {}), set(ov.get("use_polygon", {}))
     asof_s = asof.date().isoformat()
+    top_dv = set(dv5.nlargest(TOP_N).index)
     out, need_poly = [], []
     for cik, tk, exch in ((x[0], sym[x[2]], x[3]) for x in rows):
         e = ref["companies"].get(str(cik), {})
@@ -330,9 +331,11 @@ def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
             elif s.get("wavg") and tk not in force_poly and not is_adr:
                 sh, src = s["wavg"][0] * _split_factor(tk, s["wavg"][1], asof_s, splits), "wavg"
             if tk in dv5.index and (p is None or _days_since(p.get("at"), today) >= POLY_MCAP_REFRESH_DAYS):
-                # ADR を先に（SEC の値で大きい順）、そのあとほかの銘柄を売買代金の多い順に
+                # ADR を先に。表に出る売買代金上位150の ADR、残りは SEC の値（普通株ベース）で大きい順。
+                # そのあとほかの銘柄を売買代金の多い順に
                 sec_est = (s.get("dei") or s.get("common") or s.get("wavg") or [0])[0] * (close.get(tk) or 0)
-                need_poly.append(((0, -sec_est) if is_adr else (1, -dv5.get(tk, 0)), tk))
+                key = ((0, tk not in top_dv, -sec_est) if is_adr else (1, 0, -dv5.get(tk, 0)))
+                need_poly.append((key, tk))
         px = close.get(tk)
         out.append({"symbol": tk, "name": types[tk].get("name") or e.get("sec_name") or tk,
                     "mcap": sh * px if sh and pd.notna(px) else np.nan,
