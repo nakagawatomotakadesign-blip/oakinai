@@ -767,17 +767,28 @@ def dry_run_report(universe, cache, adj, splits, rep, watch) -> None:
 def main():
     if not POLYGON_KEY:
         sys.exit("POLYGON_API_KEY が未設定です")
-    print("[nasdaq] fetching universe", flush=True)
-    universe = fetch_universe()
-    print(f"[nasdaq] {len(universe)} common stocks", flush=True)
+    # 日足の取得・保存は Nasdaq 一覧より先に行う。Nasdaq が止まっていても日足だけは毎日キャッシュに残す
     log = load_fetch_log()
     # dry_run では日足を取りに行かない（キャッシュも取得記録も書き換えない）
     cache = load_cache() if DRY_RUN else update_cache(load_cache(), log)
+    if not DRY_RUN:
+        save_fetch_log(log)  # 新しく保存した日足の取得記録を、一覧の取得より前に残す
     cache["date"] = pd.to_datetime(cache["date"])
     print(f"[cache] {cache['date'].nunique()} trading days cached", flush=True)
-
     asof = cache["date"].max()
     splits = load_splits(cache["date"].min().date(), persist=not DRY_RUN)
+
+    print("[nasdaq] fetching universe", flush=True)
+    try:
+        universe = fetch_universe()
+    except RuntimeError as e:
+        # 一覧も代用の一覧もない: 日足は保存済みなのでキャッシュだけコミットさせ、JSON の生成と公開はしない
+        print(f"::error::{e}  日足のキャッシュだけ保存して終了します（JSON の生成と公開はしません）", flush=True)
+        if os.environ.get("GITHUB_OUTPUT") and not DRY_RUN:
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write("cache_only=true\n")
+        sys.exit(1)
+    print(f"[nasdaq] {len(universe)} common stocks", flush=True)
     watch = set(universe["symbol"]) | {old for old, _ in TICKER_CHANGES.values()}
     adj, rep = adjust_splits(cache, splits, log, asof, watch)
     in_univ = [a for a in rep["applied"] if a["ticker"] in watch]

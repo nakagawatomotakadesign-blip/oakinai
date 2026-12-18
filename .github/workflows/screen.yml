@@ -44,22 +44,33 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Run screen
+        id: screen
         env:
           POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
           BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '0' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
         run: python scripts/screen.py
-      # dry_run のときは以降（コミット・公開）を飛ばす。schedule では inputs が空なので通常どおり動く
+      # dry_run のときは以降（コミット・公開）を飛ばす。schedule では inputs が空なので通常どおり動く。
+      # Nasdaq 一覧が取れず screen が失敗した回（cache_only=true）は、保存した日足のキャッシュだけコミットする。
+      # 公開の各ステップは失敗時には動かない
       - name: Commit results
-        if: ${{ github.event.inputs.dry_run != 'true' }}
+        if: ${{ github.event.inputs.dry_run != 'true' && (success() || (failure() && steps.screen.outputs.cache_only == 'true')) }}
+        env:
+          CACHE_ONLY: ${{ steps.screen.outputs.cache_only }}
         run: |
           git config user.name "screen-bot"
           git config user.email "screen-bot@users.noreply.github.com"
-          git add docs/data cache
+          if [ "$CACHE_ONLY" = "true" ]; then
+            git add cache
+            LAST=$(ls cache/daily/????-??-??.parquet | tail -1 | xargs basename | cut -c1-10)
+            MSG="screen: cache only ${LAST}（Nasdaq 一覧なし）"
+          else
+            git add docs/data cache
+            # コミット名は実行日ではなく生成データの最新営業日（index.json の先頭）。読めなければ実行日
+            MSG="screen: $(python -c 'import json; print(json.load(open("docs/data/index.json"))["dates"][0])' 2>/dev/null || date -u +%F)"
+          fi
           git rm -r --cached --ignore-unmatch cache/daily.parquet > /dev/null 2>&1 || true
-          # コミット名は実行日ではなく生成データの最新営業日（index.json の先頭）。読めなければ実行日
-          ASOF=$(python -c 'import json; print(json.load(open("docs/data/index.json"))["dates"][0])' 2>/dev/null || date -u +%F)
-          git diff --cached --quiet || git commit -m "screen: ${ASOF}"
+          git diff --cached --quiet || git commit -m "$MSG"
           git push
       - uses: actions/configure-pages@v6
         if: ${{ github.event.inputs.dry_run != 'true' }}
