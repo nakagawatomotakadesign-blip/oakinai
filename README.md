@@ -6,12 +6,15 @@
 ```
 .github/workflows/screen.yml   火〜土 06:00 UTC（=15:00 JST）に cron-job.org から起動（保険で 09:17 UTC の schedule も）
 scripts/screen.py              データ取得・計算・JSON出力
-scripts/industry_ja.json       Nasdaq 業種 → 日本語 の対応表
+scripts/industry_ja.json       業種（Nasdaq 式の英語名）→ 日本語 の対応表
+scripts/sic_map.json           SEC の SIC コード → 業種・セクター（過去の上位150はティッカーで固定）
+scripts/sec_overrides.json     時価総額の手直し（ADR の比率、Polygon の値を使う銘柄）
 scripts/theme_overrides.json   ティッカー単位の「テーマ反映」上書き（ASML→半導体製造装置 など）
 scripts/schedule_report.py     schedule 起動の遅れを集計（手元で実行: python scripts/schedule_report.py --since YYYY-MM-DD）
 docs/index.html                フロントエンド（静的・JSONを読むだけ）
 docs/data/YYYY-MM-DD.json      日次結果（履歴として蓄積）
 cache/daily/YYYY-MM-DD.parquet 日足キャッシュ（1日1ファイル・RS計算用）
+cache/sec_ref.json             SEC の SIC・株式数、Polygon の型・時価総額の控え（少しずつ更新）
 ```
 
 ## セットアップ（初回のみ・10分）
@@ -19,6 +22,7 @@ cache/daily/YYYY-MM-DD.parquet 日足キャッシュ（1日1ファイル・RS計
 2. https://polygon.io で無料アカウントを作り、API キーを取得
 3. リポジトリの Settings → Secrets and variables → Actions → New repository secret
    `POLYGON_API_KEY` = 取得したキー
+   `SEC_USER_AGENT` = SEC へのアクセスに使う User-Agent（例: `アプリ名 連絡先メール`。SEC は連絡先入りを求める）
 4. Settings → Pages → Source を **GitHub Actions** にする
 5. Actions タブ → `daily-screen` → Run workflow → `backfill_days` に **270** を入れて実行
    （無料枠は 5 リクエスト/分のため約 55 分かかります。1回だけ）
@@ -60,6 +64,7 @@ cd docs && python -m http.server 8000                             # http://local
 - Polygon 無料枠: 5リクエスト/分。月間の回数制限はなし
 
 ## 注意
-- Nasdaq screener API は非公式のため、仕様変更時は `fetch_universe()` の調整が必要です
+- 銘柄一覧は SEC EDGAR（`company_tickers_exchange.json`・submissions・XBRL）と Polygon の型一覧から作ります。SEC は1秒10回まで・連絡先入りの User-Agent が必要です
+- 初回は全社分の SIC・株式数を取るため約40分かかります。以後は submissions を28日、companyfacts を7日で一巡させます（毎日数分）
 - Polygon 無料枠は前営業日の終値まで（当日リアルタイムは不可）。前営業日分の配信は米東部の日付が変わる頃（夏時間で 04:00 UTC 前後）に始まるため、15:00 JST 実行で前夜の米国セッションが反映されます
 - 市場データの正確性は保証されません。投資助言ではありません

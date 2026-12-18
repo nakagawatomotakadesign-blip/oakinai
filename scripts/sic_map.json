@@ -1,5 +1,5 @@
 {
- "_note": "SEC の SIC コード → Nasdaq 式の業種名（英語）・セクター。observed=過去の上位150で Nasdaq が付けていた業種の多数派、meaning=業種名の意味から割り当て。review=要確認",
+ "_note": "SEC の SIC コード → Nasdaq 式の業種名（英語）・セクター。observed=過去の上位150で Nasdaq が付けていた業種の多数派、meaning=業種名の意味から割り当て、reviewed=確認で直したもの（2026-12-18 確認済み）",
  "sic": {
   "0000": {
    "industry": "Unclassified",
@@ -182,11 +182,10 @@
    "basis": "meaning"
   },
   "2040": {
-   "industry": "Farming/Seeds/Milling",
+   "industry": "Packaged Foods",
    "sector": "Consumer Staples",
    "desc": "Grain Mill Products",
-   "basis": "meaning",
-   "review": true
+   "basis": "reviewed"
   },
   "2052": {
    "industry": "Packaged Foods",
@@ -204,8 +203,7 @@
    "industry": "Farming/Seeds/Milling",
    "sector": "Consumer Staples",
    "desc": "Fats & Oils",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "2080": {
    "industry": "Beverages (Production/Distribution)",
@@ -235,8 +233,7 @@
    "industry": "Tobacco",
    "sector": "Consumer Staples",
    "desc": "Tobacco Products",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "2111": {
    "industry": "Medicinal Chemicals and Botanical Products",
@@ -302,8 +299,7 @@
    "industry": "Forest Products",
    "sector": "Basic Materials",
    "desc": "Millwood, Veneer, Plywood, & Structural Wood Members",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "2451": {
    "industry": "Homebuilding",
@@ -405,8 +401,7 @@
    "industry": "Publishing",
    "sector": "Consumer Discretionary",
    "desc": "Commercial Printing",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "2761": {
    "industry": "Office Equipment/Supplies/Services",
@@ -436,15 +431,13 @@
    "industry": "Major Chemicals",
    "sector": "Basic Materials",
    "desc": "Plastic Material, Synth Resin/Rubber, Cellulos (No Glass)",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "2821": {
    "industry": "Major Chemicals",
    "sector": "Basic Materials",
    "desc": "Plastic Materials, Synth Resins & Nonvulcan Elastomers",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "2833": {
    "industry": "Medicinal Chemicals and Botanical Products",
@@ -546,43 +539,37 @@
    "industry": "Industrial Specialties",
    "sector": "Industrials",
    "desc": "Gaskets, Packg & Sealg Devices & Rubber & Plastics Hose",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3060": {
    "industry": "Industrial Specialties",
    "sector": "Industrials",
    "desc": "Fabricated Rubber Products, NEC",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3080": {
    "industry": "Plastic Products",
    "sector": "Basic Materials",
    "desc": "Miscellaneous Plastics Products",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3086": {
    "industry": "Plastic Products",
    "sector": "Basic Materials",
    "desc": "Plastics Foam Products",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3089": {
    "industry": "Plastic Products",
    "sector": "Basic Materials",
    "desc": "Plastics Products, NEC",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3100": {
    "industry": "Apparel",
    "sector": "Consumer Discretionary",
    "desc": "Leather & Leather Products",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3140": {
    "industry": "Shoe Manufacturing",
@@ -606,8 +593,7 @@
    "industry": "Building Materials",
    "sector": "Industrials",
    "desc": "Glass Products, Made of  Purchased Glass",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3241": {
    "industry": "Building Materials",
@@ -619,8 +605,7 @@
    "industry": "Building Materials",
    "sector": "Industrials",
    "desc": "Pottery & Related Products",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3272": {
    "industry": "Building Materials",
@@ -635,11 +620,10 @@
    "basis": "meaning"
   },
   "3290": {
-   "industry": "Industrial Specialties",
+   "industry": "Building Materials",
    "sector": "Industrials",
    "desc": "Abrasive, Asbestos & Misc Nonmetallic Mineral Prods",
-   "basis": "meaning",
-   "review": true
+   "basis": "reviewed"
   },
   "3310": {
    "industry": "Steel/Iron Ore",
@@ -795,8 +779,7 @@
    "industry": "Industrial Machinery/Components",
    "sector": "Industrials",
    "desc": "Lawn & Garden Tractors & Home Lawn & Gardens Equip",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3530": {
    "industry": "Construction/Ag Equipment/Trucks",
@@ -814,8 +797,7 @@
    "industry": "Oil and Gas Field Machinery",
    "sector": "Energy",
    "desc": "Oil & Gas Field Machinery & Equipment",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3537": {
    "industry": "Construction/Ag Equipment/Trucks",
@@ -887,8 +869,7 @@
    "industry": "Computer Manufacturing",
    "sector": "Technology",
    "desc": "Computer & office Equipment",
-   "basis": "observed",
-   "review": true
+   "basis": "observed"
   },
   "3571": {
    "industry": "Computer Manufacturing",
@@ -918,8 +899,7 @@
    "industry": "Computer peripheral equipment",
    "sector": "Technology",
    "desc": "Calculating & Accounting Machines (No Electronic Computers)",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3579": {
    "industry": "Office Equipment/Supplies/Services",
@@ -937,8 +917,7 @@
    "industry": "Industrial Machinery/Components",
    "sector": "Industrials",
    "desc": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
-   "basis": "observed",
-   "review": true
+   "basis": "observed"
   },
   "3590": {
    "industry": "Industrial Machinery/Components",
@@ -956,8 +935,7 @@
    "industry": "Electrical Products",
    "sector": "Industrials",
    "desc": "Switchgear & Switchboard Apparatus",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3620": {
    "industry": "Industrial Machinery/Components",
@@ -1053,8 +1031,7 @@
    "industry": "Electrical Products",
    "sector": "Industrials",
    "desc": "Miscellaneous Electrical Machinery, Equipment & Supplies",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3711": {
    "industry": "Auto Manufacturing",
@@ -1084,8 +1061,7 @@
    "industry": "Recreational Products/Toys",
    "sector": "Consumer Discretionary",
    "desc": "Motor Homes",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3720": {
    "industry": "Aerospace",
@@ -1115,8 +1091,7 @@
    "industry": "Military/Government/Technical",
    "sector": "Industrials",
    "desc": "Ship & Boat Building & Repairing",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3743": {
    "industry": "Railroads",
@@ -1140,8 +1115,7 @@
    "industry": "Recreational Products/Toys",
    "sector": "Consumer Discretionary",
    "desc": "Miscellaneous Transportation Equipment",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "3812": {
    "industry": "Military/Government/Technical",
@@ -1234,11 +1208,10 @@
    "basis": "meaning"
   },
   "3861": {
-   "industry": "Electronic Components",
+   "industry": "Consumer Electronics/Appliances",
    "sector": "Technology",
    "desc": "Photographic Equipment & Supplies",
-   "basis": "meaning",
-   "review": true
+   "basis": "reviewed"
   },
   "3873": {
    "industry": "Consumer Specialties",
@@ -1316,8 +1289,7 @@
    "industry": "Marine Transportation",
    "sector": "Consumer Discretionary",
    "desc": "Deep Sea Foreign Transportation of  Freight",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "4512": {
    "industry": "Air Freight/Delivery Services",
@@ -1329,8 +1301,7 @@
    "industry": "Air Freight/Delivery Services",
    "sector": "Consumer Discretionary",
    "desc": "Air Courier Services",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "4522": {
    "industry": "Air Freight/Delivery Services",
@@ -1348,8 +1319,7 @@
    "industry": "Oil/Gas Transmission",
    "sector": "Utilities",
    "desc": "Pipe Lines (No Natural Gas)",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "4700": {
    "industry": "Transportation Services",
@@ -1457,22 +1427,19 @@
    "industry": "Environmental Services",
    "sector": "Utilities",
    "desc": "Sanitary Services",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "4953": {
    "industry": "Environmental Services",
    "sector": "Utilities",
    "desc": "Refuse Systems",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "4955": {
    "industry": "Environmental Services",
    "sector": "Utilities",
    "desc": "Hazardous Waste Management",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "5000": {
    "industry": "Wholesale Distributors",
@@ -1490,8 +1457,7 @@
    "industry": "Automotive Aftermarket",
    "sector": "Consumer Discretionary",
    "desc": "Wholesale-Motor Vehicle Supplies & New Parts",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "5030": {
    "industry": "Wholesale Distributors",
@@ -1515,8 +1481,7 @@
    "industry": "Retail: Computer Software & Peripheral Equipment",
    "sector": "Technology",
    "desc": "Wholesale-Computers & Peripheral Equipment & Software",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "5047": {
    "industry": "Medical Specialities",
@@ -1534,8 +1499,7 @@
    "industry": "Steel/Iron Ore",
    "sector": "Basic Materials",
    "desc": "Wholesale-Metals Service Centers & of fices",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "5063": {
    "industry": "Wholesale Distributors",
@@ -1586,11 +1550,10 @@
    "basis": "meaning"
   },
   "5094": {
-   "industry": "Consumer Specialties",
-   "sector": "Consumer Discretionary",
+   "industry": "Precious Metals",
+   "sector": "Basic Materials",
    "desc": "Wholesale-Jewelry, Watches, Precious Stones & Metals",
-   "basis": "meaning",
-   "review": true
+   "basis": "reviewed"
   },
   "5099": {
    "industry": "Wholesale Distributors",
@@ -1854,8 +1817,7 @@
    "industry": "Finance: Consumer Services",
    "sector": "Finance",
    "desc": "Functions Related To Depository Banking, NEC",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "6111": {
    "industry": "Finance: Consumer Services",
@@ -1903,8 +1865,7 @@
    "industry": "Finance: Consumer Services",
    "sector": "Finance",
    "desc": "Finance Services",
-   "basis": "observed",
-   "review": true
+   "basis": "observed"
   },
   "6200": {
    "industry": "Investment Bankers/Brokers/Service",
@@ -1952,8 +1913,7 @@
    "industry": "Property-Casualty Insurers",
    "sector": "Finance",
    "desc": "Fire, Marine & Casualty Insurance",
-   "basis": "observed",
-   "review": true
+   "basis": "observed"
   },
   "6351": {
    "industry": "Specialty Insurers",
@@ -1971,8 +1931,7 @@
    "industry": "Specialty Insurers",
    "sector": "Finance",
    "desc": "Insurance Carriers, NEC",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "6411": {
    "industry": "Specialty Insurers",
@@ -2035,18 +1994,16 @@
    "basis": "meaning"
   },
   "6794": {
-   "industry": "Multi-Sector Companies",
-   "sector": "Miscellaneous",
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology",
    "desc": "Patent Owners & Lessors",
-   "basis": "meaning",
-   "review": true
+   "basis": "reviewed"
   },
   "6795": {
    "industry": "Other Metals and Minerals",
    "sector": "Basic Materials",
    "desc": "Mineral Royalty Traders",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "6798": {
    "industry": "Real Estate Investment Trusts",
@@ -2118,15 +2075,13 @@
    "industry": "Rental/Leasing Companies",
    "sector": "Industrials",
    "desc": "Services-Miscellaneous Equipment Rental & Leasing",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "7359": {
    "industry": "Rental/Leasing Companies",
    "sector": "Industrials",
    "desc": "Services-Equipment Rental & Leasing, NEC",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "7361": {
    "industry": "Professional Services",
@@ -2174,8 +2129,7 @@
    "industry": "Rental/Leasing Companies",
    "sector": "Industrials",
    "desc": "Services-Computer Rental & Leasing",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "7380": {
    "industry": "Other Consumer Services",
@@ -2193,8 +2147,7 @@
    "industry": "Business Services",
    "sector": "Consumer Discretionary",
    "desc": "Services-Business Services, NEC",
-   "basis": "observed",
-   "review": true
+   "basis": "observed"
   },
   "7500": {
    "industry": "Automotive Aftermarket",
@@ -2347,11 +2300,10 @@
    "basis": "meaning"
   },
   "8711": {
-   "industry": "Military/Government/Technical",
+   "industry": "Engineering & Construction",
    "sector": "Industrials",
    "desc": "Services-Engineering Services",
-   "basis": "meaning",
-   "review": true
+   "basis": "reviewed"
   },
   "8731": {
    "industry": "Biotechnology: Commercial Physical & Biological Resarch",
@@ -2363,8 +2315,7 @@
    "industry": "Professional Services",
    "sector": "Consumer Discretionary",
    "desc": "Services-Testing Laboratories",
-   "basis": "meaning",
-   "review": true
+   "basis": "meaning"
   },
   "8741": {
    "industry": "Professional Services",
