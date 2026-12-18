@@ -78,7 +78,7 @@ TYPES_REFRESH_DAYS = 7         # Polygon の型一覧（CS・ADRC）を取り直
 SUB_REFRESH_DAYS = 28          # submissions（SIC）を全社一巡させる日数
 CF_REFRESH_DAYS = 7            # companyfacts（株式数）を全社一巡させる日数
 SHARES_MAX_AGE = 400           # 株式数は提出からこの日数以内のものだけ使う
-POLY_MCAP_PER_RUN = 20         # SEC から株式数が取れない銘柄を Polygon の market_cap で埋める1回あたりの件数
+POLY_MCAP_PER_RUN = 40         # SEC から株式数が取れない銘柄（と ADR）を Polygon で埋める1回あたりの件数
 POLY_MCAP_REFRESH_DAYS = 30    # Polygon で埋めた値を取り直す間隔
 DRY_ASOF = os.environ.get("DRY_ASOF", "").strip()      # dry_run 用: この日までの日足で計算し、その日の JSON と突き合わせる
 
@@ -313,7 +313,10 @@ def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
         m = pin or sic_map["sic"].get(e.get("sic") or "", {})
         sh, src = None, None
         s = e.get("shares", {})
-        if tk not in force_poly:
+        # ADR の SEC の株式数は普通株の数で、ADR 1株あたりの比率が分からない。比率を上書き表に書いた銘柄以外は
+        # Polygon の値だけを使い、まだ取れていなければ時価総額は空（規模は「—」、順位にも入れない）
+        is_adr = types[tk].get("type") == "ADRC" and tk not in adr_ratio
+        if tk not in force_poly and not is_adr:
             for key in ("dei", "common"):
                 if s.get(key):
                     sh, src = s[key][0] * _split_factor(tk, s[key][1], asof_s, splits), key
@@ -324,29 +327,32 @@ def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
             p = ref["polygon"].get(tk)
             if p and p.get("shares"):
                 sh, src = p["shares"] * _split_factor(tk, p["at"], asof_s, splits), "polygon"
-            elif s.get("wavg") and tk not in force_poly:
+            elif s.get("wavg") and tk not in force_poly and not is_adr:
                 sh, src = s["wavg"][0] * _split_factor(tk, s["wavg"][1], asof_s, splits), "wavg"
             if tk in dv5.index and (p is None or _days_since(p.get("at"), today) >= POLY_MCAP_REFRESH_DAYS):
-                need_poly.append(tk)
+                # ADR を先に（SEC の値で大きい順）、そのあとほかの銘柄を売買代金の多い順に
+                sec_est = (s.get("dei") or s.get("common") or s.get("wavg") or [0])[0] * (close.get(tk) or 0)
+                need_poly.append(((0, -sec_est) if is_adr else (1, -dv5.get(tk, 0)), tk))
         px = close.get(tk)
         out.append({"symbol": tk, "name": types[tk].get("name") or e.get("sec_name") or tk,
                     "mcap": sh * px if sh and pd.notna(px) else np.nan,
                     "sector": m.get("sector", "Unclassified"), "industry": m.get("industry", "Unclassified"),
-                    "cik": cik, "shares_src": src})
-    # 株式数が SEC から取れない銘柄は Polygon の market_cap で埋める（売買代金の多い順に1日 POLY_MCAP_PER_RUN 件）。
-    # 価格で割って株式数相当にして残し、日々の終値を掛け直す
-    need_poly.sort(key=lambda t: -dv5.get(t, 0))
+                    "cik": cik, "shares_src": src, "mcap_pending": is_adr and sh is None})
+    # SEC から株式数が取れない銘柄と ADR は Polygon の銘柄情報で埋める（1回 POLY_MCAP_PER_RUN 件）。
+    # 株式数は weighted_shares_outstanding（全クラス合計。Class A/B の会社も Nasdaq の時価総額と一致した）。
+    # なければ market_cap ÷ 終値。株式数として残し、日々の終値を掛け直す
+    need_poly = [tk for _, tk in sorted(need_poly)]
     filled = []
     for tk in need_poly[:POLY_MCAP_PER_RUN]:
-        info = polygon_ticker(tk)
-        mc, px = (info or {}).get("market_cap"), close.get(tk)
-        ref["polygon"][tk] = {"shares": mc / px if mc and pd.notna(px) and px > 0 else None,
-                              "market_cap": mc, "at": today.isoformat()}
+        info = polygon_ticker(tk) or {}
+        mc, w, px = info.get("market_cap"), info.get("weighted_shares_outstanding"), close.get(tk)
+        shares = w or (mc / px if mc and pd.notna(px) and px > 0 else None)
+        ref["polygon"][tk] = {"shares": shares, "market_cap": mc, "at": today.isoformat()}
         filled.append(tk)
-        if mc and pd.notna(px):
+        if shares and pd.notna(px):
             for o in out:
                 if o["symbol"] == tk:
-                    o["mcap"], o["shares_src"] = mc, "polygon"
+                    o["mcap"], o["shares_src"], o["mcap_pending"] = shares * px, "polygon", False
     if filled:
         print(f"[polygon] 時価総額で株式数を補完 {len(filled)}件（残り {max(0, len(need_poly) - len(filled))}件）: "
               f"{', '.join(filled)}", flush=True)
@@ -911,8 +917,10 @@ def compute(universe: pd.DataFrame, cache: pd.DataFrame) -> dict:
     # 規模 = 時価総額順位
     # 時価総額が取れない新規上場は「新規」(ipo)
     mcap_rank = df["mcap"].rank(ascending=False, method="first")
-    df["size"] = np.select([mcap_rank.isna(), mcap_rank <= LARGE_CUT, mcap_rank <= MID_CUT],
-                           ["ipo", "large", "mid"], "small")
+    # ADR で Polygon の値がまだ取れていない銘柄は「—」(na)。新規上場ではないので ipo と分ける
+    pending = df["mcap_pending"].fillna(False).astype(bool) if "mcap_pending" in df else False
+    df["size"] = np.select([mcap_rank.isna() & pending, mcap_rank.isna(), mcap_rank <= LARGE_CUT, mcap_rank <= MID_CUT],
+                           ["na", "ipo", "large", "mid"], "small")
 
     df["chg"] = (df["close"] / df["prev_close"] - 1) * 100
     df["relvol"] = (df["volume"] / df["vol63"]).where(df["ntrade"] >= RELVOL_MIN_DAYS)

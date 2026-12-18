@@ -39,6 +39,7 @@ header .right{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-it
 .tag.mid{color:#8fe3ff;background:#123945;border-color:#1f6478}
 .tag.small{color:#ffe08a;background:#43370f;border-color:#7b6414}
 .tag.ipo{color:#f5d0fe;background:#3f1d4a;border-color:#7e3a93}
+.tag.na{color:#9ca3af;background:transparent;border-color:#4b5563}
 .dayn{display:inline-block;margin-right:6px;padding:0 5px;border-radius:4px;font-size:10px;font-weight:700;color:#f5d0fe;border:1px solid #7e3a93;vertical-align:1px}
 .donut{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start}
 .donut svg{width:230px;height:230px;display:block}
@@ -202,8 +203,9 @@ const fmtJST=iso=>{const d=new Date(iso); if(!iso||isNaN(d)) return iso||"—";
   const j=new Date(d.getTime()+9*3600e3);
   return `${j.getUTCFullYear()}-${pad(j.getUTCMonth()+1)}-${pad(j.getUTCDate())} ${pad(j.getUTCHours())}:${pad(j.getUTCMinutes())} JST`;};
 // ipo = 時価総額が取れない銘柄（上場直後で株式数の開示がまだないなど）
-const SZ={large:"大型",mid:"中型",small:"小型",ipo:"新規"};
-const SIZES=()=>["large","mid","small",...(DATA.rows.some(r=>r.size==="ipo")?["ipo"]:[])];
+// na = 時価総額をまだ取れていない ADR（Polygon の値で順に埋まる）
+const SZ={large:"大型",mid:"中型",small:"小型",ipo:"新規",na:"—"};
+const SIZES=()=>["large","mid","small",...(DATA.rows.some(r=>r.size==="ipo")?["ipo"]:[]),...(DATA.rows.some(r=>r.size==="na")?["na"]:[])];
 const rsCls=v=>v==null?"n":v>=70?"g":v>=50?"y":v>=30?"o":"r";
 const indCls=v=>v==null?"n":v>=60?"g":v>=40?"y":v>=20?"o":"r";
 // ローソク足: 1=陽線(終値>始値) / -1=陰線(終値<始値) / 0=同値・始値なし
@@ -234,7 +236,7 @@ async function load(d){
   document.querySelector('#size2 option[value="ipo"]').hidden=!hasIpo;
   if(!hasIpo&&S.size1==="ipo"){S.size1="all"; document.querySelectorAll('.seg[data-key="size1"] button').forEach(x=>x.classList.toggle("on",x.dataset.v==="all"));}
   if(!hasIpo&&S.size2==="ipo"){S.size2="all"; $("#size2").value="all";}
-  $("#cond").textContent=`条件: 売買代金（株価×出来高）5日移動平均の全体上位150｜普通株のみ（ETF除外）｜規模は時価総額の順位（大型=上位${DATA.cuts.large}位 / 中型=${DATA.cuts.large+1}〜${DATA.cuts.mid}位 / 小型=${DATA.cuts.mid+1}位以下${SIZES().includes("ipo")?" / 新規=時価総額未取得の上場直後":""}）｜母集団 ${DATA.universe_count.toLocaleString()} 銘柄　生成: ${fmtJST(DATA.generated)}`;
+  $("#cond").textContent=`条件: 売買代金（株価×出来高）5日移動平均の全体上位150｜普通株のみ（ETF除外）｜規模は時価総額の順位（大型=上位${DATA.cuts.large}位 / 中型=${DATA.cuts.large+1}〜${DATA.cuts.mid}位 / 小型=${DATA.cuts.mid+1}位以下${SIZES().includes("ipo")?" / 新規=時価総額未取得の上場直後":""}${SIZES().includes("na")?" / —=時価総額を取得中の ADR":""}）｜母集団 ${DATA.universe_count.toLocaleString()} 銘柄　生成: ${fmtJST(DATA.generated)}`;
   $("#sub1").textContent=`${DATA.date}・上位150銘柄が母集団`;
   $("#sub2").textContent=`${DATA.date}・全体上位（売買代金5日平均）`;
   render();
@@ -279,7 +281,7 @@ function isSel(it){ return !!S.ind && (it.other ? S.ind.other : !S.ind.other && 
 const holdsSel=it=>isSel(it)||(it.other&&!!S.ind&&!S.ind.other&&it.names.includes(S.ind.label));
 function renderDonut(){
   const rows=DATA.rows.filter(r=>upDown(r,S.ud1));
-  const cnt={large:0,mid:0,small:0,ipo:0}; rows.forEach(r=>cnt[r.size]++);
+  const cnt={large:0,mid:0,small:0,ipo:0,na:0}; rows.forEach(r=>cnt[r.size]++);
   const tot=rows.length||1;
   const udLbl={all:"上位150銘柄",up:`上位150中の陽線${rows.length}銘柄`,down:`上位150中の陰線${rows.length}銘柄`}[S.ud1];
   $("#sizes").innerHTML=`<span>${udLbl}の規模内訳</span>`+SIZES().map(k=>`<span><span class="tag ${k}">${SZ[k]}</span><b>${cnt[k]}</b>(${Math.round(cnt[k]/tot*100)}%)</span>`).join("");
@@ -373,7 +375,7 @@ $("#indClear").onclick=()=>{S.ind=null;render();};
 
 // ---------------------------------------------------------------- ランキング表
 // # は常に売買代金順位（並べ替えても振り直さない）。数値列は初回クリックで降順、文字列列は昇順
-const SIZE_ORDER={large:0,mid:1,small:2,ipo:3};
+const SIZE_ORDER={large:0,mid:1,small:2,ipo:3,na:4};
 const COLS=[
   {k:"rank",  h:"#",                 v:r=>r.rank,              first:"asc"},
   // NEW は降順（上昇順）で先頭に来るよう最大値扱い
