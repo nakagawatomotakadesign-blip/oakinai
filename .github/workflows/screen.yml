@@ -41,7 +41,7 @@ concurrency:
 jobs:
   screen:
     runs-on: ubuntu-latest
-    timeout-minutes: 75   # 暴走時に分数を食い潰さないための保険（通常運転は3分）
+    timeout-minutes: 100  # 暴走時に分数を食い潰さないための保険（通常運転は数分。SEC 版の初回は約60分）
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
