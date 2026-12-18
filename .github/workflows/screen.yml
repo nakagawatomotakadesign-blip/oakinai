@@ -22,6 +22,9 @@ on:
         description: "確認用: 分割一覧・調整対象・調整前後の値をログに出すだけで、JSON・キャッシュは書き換えない"
         type: boolean
         default: false
+      fill_limit:
+        description: "Polygon で時価総額を埋める件数の上限（空なら既定の40）。切り替え直後の初回は200など。1分5回の制限内で順に取る"
+        default: ""
       asof:
         description: "dry_run 用: この日（YYYY-MM-DD）までの日足で計算し、公開済みのその日の JSON と上位150を突き合わせる"
         default: ""
@@ -54,6 +57,7 @@ jobs:
           BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '0' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           DRY_ASOF: ${{ github.event.inputs.asof || '' }}
+          POLY_FILL_LIMIT: ${{ github.event.inputs.fill_limit || '' }}
         run: python scripts/screen.py
       # dry_run のときは以降（コミット・公開）を飛ばす。schedule では inputs が空なので通常どおり動く。
       # 銘柄一覧が作れず screen が失敗した回（cache_only=true）は、保存した日足のキャッシュだけコミットする。

@@ -24,6 +24,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -80,6 +81,9 @@ CF_REFRESH_DAYS = 7            # companyfacts（株式数）を全社一巡さ�
 SHARES_MAX_AGE = 400           # 株式数は提出からこの日数以内のものだけ使う
 POLY_MCAP_PER_RUN = 40         # SEC から株式数が取れない銘柄（と ADR）を Polygon で埋める1回あたりの件数
 POLY_MCAP_REFRESH_DAYS = 30    # Polygon で埋めた値を取り直す間隔
+# 1回あたりの補完件数の上書き（ワークフローの手動実行の fill_limit）。切り替え直後の初回に ADR をまとめて埋める用
+POLY_FILL_LIMIT = int(os.environ.get("POLY_FILL_LIMIT", "") or POLY_MCAP_PER_RUN)
+POLY_FILL_RESERVE = 25         # SEC の取得と並行して ADR を埋めるとき、取得後に回す分として残す件数
 DRY_ASOF = os.environ.get("DRY_ASOF", "").strip()      # dry_run 用: この日までの日足で計算し、その日の JSON と突き合わせる
 
 
@@ -262,6 +266,30 @@ def _refresh_frames(ref: dict, today: date) -> None:
     print(f"[sec] frames で表紙の株式数を {n}社更新", flush=True)
 
 
+def _frames_latest() -> dict:
+    """直近6四半期の frames から、会社ごとの最新の表紙の発行済株式数（ADR の補完の順番づけ用）。"""
+    today = datetime.now(timezone.utc).date()
+    y, q = today.year, (today.month - 1) // 3 + 1
+    out = {}
+    for _ in range(6):
+        r = sec_get(f"https://data.sec.gov/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/CY{y}Q{q}I.json")
+        if r.status_code == 200:
+            for x in r.json().get("data", []):
+                out.setdefault(x["cik"], x["val"])
+        y, q = (y - 1, 4) if q == 1 else (y, q - 1)
+    return out
+
+
+def _fill_polygon(ref: dict, tk: str, px, today: date):
+    """Polygon の銘柄情報から株式数を取って ref["polygon"] に残す。weighted_shares_outstanding（全クラス合計・
+    ADR は ADR 1株あたり）を使い、なければ market_cap ÷ 終値。"""
+    info = polygon_ticker(tk) or {}
+    mc, w = info.get("market_cap"), info.get("weighted_shares_outstanding")
+    shares = w or (mc / px if mc and px is not None and pd.notna(px) and px > 0 else None)
+    ref["polygon"][tk] = {"shares": shares, "market_cap": mc, "at": today.isoformat()}
+    return shares
+
+
 def _split_factor(ticker: str, since: str, asof: str, splits: list[dict]) -> float:
     k = 1.0
     for s in splits:
@@ -299,14 +327,37 @@ def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
     rows = [x for x in rows if types.get(sym[x[2]], {}).get("type") in ADD_TYPES]
     ciks = sorted({x[0] for x in rows})
     print(f"[sec] 上場銘柄 {len(rows)}（{len(ciks)}社）が普通株・ADR", flush=True)
-    _refresh_companies(ref, ciks, today)
-    _refresh_frames(ref, today)
-
-    sic_map = json.loads((ROOT / "scripts" / "sic_map.json").read_text(encoding="utf-8"))
     ov = json.loads((ROOT / "scripts" / "sec_overrides.json").read_text(encoding="utf-8"))
     adr_ratio, force_poly = ov.get("adr_ratio", {}), set(ov.get("use_polygon", {}))
+    # 表に出る売買代金上位150（ETF などを除いた母集団の中で）
+    top_dv = set(dv5.reindex(list({sym[x[2]] for x in rows})).dropna().nlargest(TOP_N).index)
+
+    # ADR は SEC の取得と並行して Polygon で埋める（SEC は1秒10回、Polygon は1分5回で、制限は別々）。
+    # 並べる順は、表に出る売買代金上位150 → SEC の表紙の株式数（frames、普通株ベース）× 終値 の大きい順
+    used = []
+    due = lambda t: t in dv5.index and _days_since(ref["polygon"].get(t, {}).get("at"), today) >= POLY_MCAP_REFRESH_DAYS
+    est = _frames_latest()
+    cik_of = {sym[x[2]]: x[0] for x in rows}
+    adr_q = sorted((t for t in cik_of if types[t].get("type") == "ADRC" and t not in adr_ratio and due(t)),
+                   key=lambda t: (t not in top_dv, -est.get(cik_of[t], 0) * (close.get(t) or 0)))
+    budget = max(0, POLY_FILL_LIMIT - min(POLY_FILL_RESERVE, POLY_FILL_LIMIT // 2))
+
+    def fill_adrs():
+        for t in adr_q[:budget]:
+            _fill_polygon(ref, t, close.get(t), today)
+            used.append(t)
+
+    th = threading.Thread(target=fill_adrs, daemon=True)
+    th.start()
+    _refresh_companies(ref, ciks, today)
+    _refresh_frames(ref, today)
+    th.join()
+    if used:
+        print(f"[polygon] SEC の取得と並行して ADR を {len(used)}件補完（ADR の残り {max(0, len(adr_q) - len(used))}件）",
+              flush=True)
+
+    sic_map = json.loads((ROOT / "scripts" / "sic_map.json").read_text(encoding="utf-8"))
     asof_s = asof.date().isoformat()
-    top_dv = set(dv5.nlargest(TOP_N).index)
     out, need_poly = [], []
     for cik, tk, exch in ((x[0], sym[x[2]], x[3]) for x in rows):
         e = ref["companies"].get(str(cik), {})
@@ -346,11 +397,9 @@ def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
     # なければ market_cap ÷ 終値。株式数として残し、日々の終値を掛け直す
     need_poly = [tk for _, tk in sorted(need_poly)]
     filled = []
-    for tk in need_poly[:POLY_MCAP_PER_RUN]:
-        info = polygon_ticker(tk) or {}
-        mc, w, px = info.get("market_cap"), info.get("weighted_shares_outstanding"), close.get(tk)
-        shares = w or (mc / px if mc and pd.notna(px) and px > 0 else None)
-        ref["polygon"][tk] = {"shares": shares, "market_cap": mc, "at": today.isoformat()}
+    for tk in need_poly[:max(0, POLY_FILL_LIMIT - len(used))]:
+        px = close.get(tk)
+        shares = _fill_polygon(ref, tk, px, today)
         filled.append(tk)
         if shares and pd.notna(px):
             for o in out:
