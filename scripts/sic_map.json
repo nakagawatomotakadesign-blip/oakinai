@@ -1,0 +1,3527 @@
+{
+ "_note": "SEC の SIC コード → Nasdaq 式の業種名（英語）・セクター。observed=過去の上位150で Nasdaq が付けていた業種の多数派、meaning=業種名の意味から割り当て。review=要確認",
+ "sic": {
+  "0000": {
+   "industry": "Unclassified",
+   "sector": "Unclassified",
+   "desc": "",
+   "basis": "meaning"
+  },
+  "0100": {
+   "industry": "Farming/Seeds/Milling",
+   "sector": "Consumer Staples",
+   "desc": "Agricultural Production-Crops",
+   "basis": "observed"
+  },
+  "0200": {
+   "industry": "Farming/Seeds/Milling",
+   "sector": "Consumer Staples",
+   "desc": "Agricultural Prod-Livestock & Animal Specialties",
+   "basis": "meaning"
+  },
+  "0700": {
+   "industry": "Farming/Seeds/Milling",
+   "sector": "Consumer Staples",
+   "desc": "Agricultural Services",
+   "basis": "meaning"
+  },
+  "0900": {
+   "industry": "Meat/Poultry/Fish",
+   "sector": "Consumer Staples",
+   "desc": "Fishing, Hunting and Trapping",
+   "basis": "meaning"
+  },
+  "1000": {
+   "industry": "Metal Mining",
+   "sector": "Basic Materials",
+   "desc": "Metal Mining",
+   "basis": "observed"
+  },
+  "1040": {
+   "industry": "Precious Metals",
+   "sector": "Basic Materials",
+   "desc": "Gold and Silver Ores",
+   "basis": "observed"
+  },
+  "1090": {
+   "industry": "Metal Mining",
+   "sector": "Basic Materials",
+   "desc": "Miscellaneous Metal Ores",
+   "basis": "meaning"
+  },
+  "1220": {
+   "industry": "Precious Metals",
+   "sector": "Basic Materials",
+   "desc": "Silver Ores",
+   "basis": "meaning"
+  },
+  "1221": {
+   "industry": "Coal Mining",
+   "sector": "Energy",
+   "desc": "Bituminous Coal & Lignite Surface Mining",
+   "basis": "meaning"
+  },
+  "1311": {
+   "industry": "Oil & Gas Production",
+   "sector": "Energy",
+   "desc": "Crude Petroleum & Natural Gas",
+   "basis": "observed"
+  },
+  "1381": {
+   "industry": "Oilfield Services/Equipment",
+   "sector": "Energy",
+   "desc": "Drilling Oil & Gas Wells",
+   "basis": "meaning"
+  },
+  "1382": {
+   "industry": "Oilfield Services/Equipment",
+   "sector": "Energy",
+   "desc": "Oil & Gas Field Exploration Services",
+   "basis": "meaning"
+  },
+  "1389": {
+   "industry": "Oilfield Services/Equipment",
+   "sector": "Energy",
+   "desc": "Oil & Gas Field Services, NEC",
+   "basis": "observed"
+  },
+  "1400": {
+   "industry": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
+   "sector": "Industrials",
+   "desc": "Mining & Quarrying of  Nonmetallic Minerals (No Fuels)",
+   "basis": "observed"
+  },
+  "1520": {
+   "industry": "Homebuilding",
+   "sector": "Consumer Discretionary",
+   "desc": "General Bldg Contractors - Residential Bldgs",
+   "basis": "meaning"
+  },
+  "1531": {
+   "industry": "Homebuilding",
+   "sector": "Consumer Discretionary",
+   "desc": "Operative Builders",
+   "basis": "meaning"
+  },
+  "1540": {
+   "industry": "General Bldg Contractors - Nonresidential Bldgs",
+   "sector": "Industrials",
+   "desc": "General Bldg Contractors - Nonresidential Bldgs",
+   "basis": "meaning"
+  },
+  "1600": {
+   "industry": "Engineering & Construction",
+   "sector": "Industrials",
+   "desc": "Heavy Construction Other Than Bldg Const - Contractors",
+   "basis": "meaning"
+  },
+  "1623": {
+   "industry": "Water Sewer Pipeline Comm & Power Line Construction",
+   "sector": "Industrials",
+   "desc": "Water, Sewer, Pipeline, Comm & Power Line Construction",
+   "basis": "meaning"
+  },
+  "1700": {
+   "industry": "Engineering & Construction",
+   "sector": "Industrials",
+   "desc": "Construction - Special Trade Contractors",
+   "basis": "meaning"
+  },
+  "1731": {
+   "industry": "Engineering & Construction",
+   "sector": "Industrials",
+   "desc": "Electrical Work",
+   "basis": "observed"
+  },
+  "2000": {
+   "industry": "Packaged Foods",
+   "sector": "Consumer Staples",
+   "desc": "Food and Kindred Products",
+   "basis": "meaning"
+  },
+  "2011": {
+   "industry": "Meat/Poultry/Fish",
+   "sector": "Consumer Staples",
+   "desc": "Meat Packing Plants",
+   "basis": "meaning"
+  },
+  "2013": {
+   "industry": "Meat/Poultry/Fish",
+   "sector": "Consumer Staples",
+   "desc": "Sausages & Other Prepared Meat Products",
+   "basis": "meaning"
+  },
+  "2015": {
+   "industry": "Meat/Poultry/Fish",
+   "sector": "Consumer Staples",
+   "desc": "Poultry Slaughtering and Processing",
+   "basis": "meaning"
+  },
+  "2020": {
+   "industry": "Packaged Foods",
+   "sector": "Consumer Staples",
+   "desc": "Dairy Products",
+   "basis": "meaning"
+  },
+  "2024": {
+   "industry": "Packaged Foods",
+   "sector": "Consumer Staples",
+   "desc": "Ice Cream & Frozen Desserts",
+   "basis": "meaning"
+  },
+  "2030": {
+   "industry": "Packaged Foods",
+   "sector": "Consumer Staples",
+   "desc": "Canned, Frozen & Preservd Fruit, Veg & Food Specialties",
+   "basis": "observed"
+  },
+  "2033": {
+   "industry": "Packaged Foods",
+   "sector": "Consumer Staples",
+   "desc": "Canned, Fruits, Veg, Preserves, Jams & Jellies",
+   "basis": "meaning"
+  },
+  "2040": {
+   "industry": "Farming/Seeds/Milling",
+   "sector": "Consumer Staples",
+   "desc": "Grain Mill Products",
+   "basis": "meaning",
+   "review": true
+  },
+  "2052": {
+   "industry": "Packaged Foods",
+   "sector": "Consumer Staples",
+   "desc": "Cookies & Crackers",
+   "basis": "meaning"
+  },
+  "2060": {
+   "industry": "Specialty Foods",
+   "sector": "Consumer Staples",
+   "desc": "Sugar & Confectionery Products",
+   "basis": "meaning"
+  },
+  "2070": {
+   "industry": "Farming/Seeds/Milling",
+   "sector": "Consumer Staples",
+   "desc": "Fats & Oils",
+   "basis": "meaning",
+   "review": true
+  },
+  "2080": {
+   "industry": "Beverages (Production/Distribution)",
+   "sector": "Consumer Staples",
+   "desc": "Beverages",
+   "basis": "observed"
+  },
+  "2082": {
+   "industry": "Beverages (Production/Distribution)",
+   "sector": "Consumer Staples",
+   "desc": "Malt Beverages",
+   "basis": "meaning"
+  },
+  "2086": {
+   "industry": "Beverages (Production/Distribution)",
+   "sector": "Consumer Staples",
+   "desc": "Bottled & Canned Soft Drinks & Carbonated Waters",
+   "basis": "meaning"
+  },
+  "2090": {
+   "industry": "Packaged Foods",
+   "sector": "Consumer Staples",
+   "desc": "Miscellaneous Food Preparations & Kindred Products",
+   "basis": "meaning"
+  },
+  "2100": {
+   "industry": "Tobacco",
+   "sector": "Consumer Staples",
+   "desc": "Tobacco Products",
+   "basis": "meaning",
+   "review": true
+  },
+  "2111": {
+   "industry": "Medicinal Chemicals and Botanical Products",
+   "sector": "Health Care",
+   "desc": "Cigarettes",
+   "basis": "observed"
+  },
+  "2200": {
+   "industry": "Textiles",
+   "sector": "Consumer Discretionary",
+   "desc": "Textile Mill Products",
+   "basis": "meaning"
+  },
+  "2211": {
+   "industry": "Textiles",
+   "sector": "Consumer Discretionary",
+   "desc": "Broadwoven Fabric Mills, Cotton",
+   "basis": "meaning"
+  },
+  "2221": {
+   "industry": "Textiles",
+   "sector": "Consumer Discretionary",
+   "desc": "Broadwoven Fabric Mills, Man Made Fiber & Silk",
+   "basis": "meaning"
+  },
+  "2273": {
+   "industry": "Home Furnishings",
+   "sector": "Consumer Discretionary",
+   "desc": "Carpets & Rugs",
+   "basis": "meaning"
+  },
+  "2300": {
+   "industry": "Apparel",
+   "sector": "Consumer Discretionary",
+   "desc": "Apparel & Other Finishd Prods of  Fabrics & Similar Matl",
+   "basis": "meaning"
+  },
+  "2320": {
+   "industry": "Apparel",
+   "sector": "Consumer Discretionary",
+   "desc": "Men's & Boys' Furnishgs, Work Clothg, & Allied Garments",
+   "basis": "meaning"
+  },
+  "2330": {
+   "industry": "Apparel",
+   "sector": "Consumer Discretionary",
+   "desc": "Women's, Misses':  and Juniors Outerwear",
+   "basis": "meaning"
+  },
+  "2400": {
+   "industry": "Forest Products",
+   "sector": "Basic Materials",
+   "desc": "Lumber & Wood Products (No Furniture)",
+   "basis": "meaning"
+  },
+  "2421": {
+   "industry": "Forest Products",
+   "sector": "Basic Materials",
+   "desc": "Sawmills & Planting Mills, General",
+   "basis": "meaning"
+  },
+  "2430": {
+   "industry": "Forest Products",
+   "sector": "Basic Materials",
+   "desc": "Millwood, Veneer, Plywood, & Structural Wood Members",
+   "basis": "meaning",
+   "review": true
+  },
+  "2451": {
+   "industry": "Homebuilding",
+   "sector": "Consumer Discretionary",
+   "desc": "Mobile Homes",
+   "basis": "meaning"
+  },
+  "2510": {
+   "industry": "Home Furnishings",
+   "sector": "Consumer Discretionary",
+   "desc": "Household Furniture",
+   "basis": "meaning"
+  },
+  "2511": {
+   "industry": "Home Furnishings",
+   "sector": "Consumer Discretionary",
+   "desc": "Wood Household Furniture, (No Upholstered)",
+   "basis": "meaning"
+  },
+  "2520": {
+   "industry": "Office Equipment/Supplies/Services",
+   "sector": "Industrials",
+   "desc": "Office Furniture",
+   "basis": "meaning"
+  },
+  "2522": {
+   "industry": "Office Equipment/Supplies/Services",
+   "sector": "Industrials",
+   "desc": "Office Furniture (No Wood)",
+   "basis": "meaning"
+  },
+  "2531": {
+   "industry": "Office Equipment/Supplies/Services",
+   "sector": "Industrials",
+   "desc": "Public Bldg & Related Furniture",
+   "basis": "meaning"
+  },
+  "2540": {
+   "industry": "Office Equipment/Supplies/Services",
+   "sector": "Industrials",
+   "desc": "Partitions, Shelvg, Lockers, & of fice & Store Fixtures",
+   "basis": "meaning"
+  },
+  "2611": {
+   "industry": "Paper",
+   "sector": "Basic Materials",
+   "desc": "Pulp Mills",
+   "basis": "meaning"
+  },
+  "2621": {
+   "industry": "Paper",
+   "sector": "Basic Materials",
+   "desc": "Paper Mills",
+   "basis": "meaning"
+  },
+  "2631": {
+   "industry": "Paper",
+   "sector": "Basic Materials",
+   "desc": "Paperboard Mills",
+   "basis": "meaning"
+  },
+  "2650": {
+   "industry": "Containers/Packaging",
+   "sector": "Consumer Discretionary",
+   "desc": "Paperboard Containers & Boxes",
+   "basis": "meaning"
+  },
+  "2670": {
+   "industry": "Containers/Packaging",
+   "sector": "Consumer Discretionary",
+   "desc": "Converted Paper & Paperboard Prods (No Contaners/Boxes)",
+   "basis": "observed"
+  },
+  "2673": {
+   "industry": "Containers/Packaging",
+   "sector": "Consumer Discretionary",
+   "desc": "Plastics, Foil & Coated Paper Bags",
+   "basis": "meaning"
+  },
+  "2711": {
+   "industry": "Newspapers/Magazines",
+   "sector": "Consumer Discretionary",
+   "desc": "Newspapers: Publishing or  Publishing & Printing",
+   "basis": "meaning"
+  },
+  "2731": {
+   "industry": "Books",
+   "sector": "Consumer Discretionary",
+   "desc": "Books: Publishing or  Publishing & Printing",
+   "basis": "meaning"
+  },
+  "2741": {
+   "industry": "Publishing",
+   "sector": "Consumer Discretionary",
+   "desc": "Miscellaneous Publishing",
+   "basis": "meaning"
+  },
+  "2750": {
+   "industry": "Publishing",
+   "sector": "Consumer Discretionary",
+   "desc": "Commercial Printing",
+   "basis": "meaning",
+   "review": true
+  },
+  "2761": {
+   "industry": "Office Equipment/Supplies/Services",
+   "sector": "Industrials",
+   "desc": "Manifold Business Forms",
+   "basis": "meaning"
+  },
+  "2780": {
+   "industry": "Office Equipment/Supplies/Services",
+   "sector": "Industrials",
+   "desc": "Blankbooks, Looseleaf Binders & Bookbindg & Relatd Work",
+   "basis": "meaning"
+  },
+  "2800": {
+   "industry": "Major Chemicals",
+   "sector": "Basic Materials",
+   "desc": "Chemicals & Allied Products",
+   "basis": "meaning"
+  },
+  "2810": {
+   "industry": "Major Chemicals",
+   "sector": "Basic Materials",
+   "desc": "Industrial Inorganic Chemicals",
+   "basis": "observed"
+  },
+  "2820": {
+   "industry": "Major Chemicals",
+   "sector": "Basic Materials",
+   "desc": "Plastic Material, Synth Resin/Rubber, Cellulos (No Glass)",
+   "basis": "meaning",
+   "review": true
+  },
+  "2821": {
+   "industry": "Major Chemicals",
+   "sector": "Basic Materials",
+   "desc": "Plastic Materials, Synth Resins & Nonvulcan Elastomers",
+   "basis": "meaning",
+   "review": true
+  },
+  "2833": {
+   "industry": "Medicinal Chemicals and Botanical Products",
+   "sector": "Health Care",
+   "desc": "Medicinal Chemicals & Botanical Products",
+   "basis": "meaning"
+  },
+  "2834": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care",
+   "desc": "Pharmaceutical Preparations",
+   "basis": "observed"
+  },
+  "2835": {
+   "industry": "Biotechnology: In Vitro & In Vivo Diagnostic Substances",
+   "sector": "Health Care",
+   "desc": "In Vitro & In Vivo Diagnostic Substances",
+   "basis": "meaning"
+  },
+  "2836": {
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "sector": "Health Care",
+   "desc": "Biological Products, (No Diagnostic Substances)",
+   "basis": "observed"
+  },
+  "2840": {
+   "industry": "Package Goods/Cosmetics",
+   "sector": "Consumer Discretionary",
+   "desc": "Soap, Detergents, Cleang Preparations, Perfumes, Cosmetics",
+   "basis": "observed"
+  },
+  "2842": {
+   "industry": "Package Goods/Cosmetics",
+   "sector": "Consumer Discretionary",
+   "desc": "Specialty Cleaning, Polishing and Sanitation Preparations",
+   "basis": "meaning"
+  },
+  "2844": {
+   "industry": "Package Goods/Cosmetics",
+   "sector": "Consumer Discretionary",
+   "desc": "Perfumes, Cosmetics & Other Toilet Preparations",
+   "basis": "meaning"
+  },
+  "2851": {
+   "industry": "Paints/Coatings",
+   "sector": "Basic Materials",
+   "desc": "Paints, Varnishes, Lacquers, Enamels & Allied Prods",
+   "basis": "meaning"
+  },
+  "2860": {
+   "industry": "Major Chemicals",
+   "sector": "Basic Materials",
+   "desc": "Industrial Organic Chemicals",
+   "basis": "meaning"
+  },
+  "2870": {
+   "industry": "Agricultural Chemicals",
+   "sector": "Basic Materials",
+   "desc": "Agricultural Chemicals",
+   "basis": "meaning"
+  },
+  "2890": {
+   "industry": "Specialty Chemicals",
+   "sector": "Basic Materials",
+   "desc": "Miscellaneous Chemical Products",
+   "basis": "meaning"
+  },
+  "2891": {
+   "industry": "Specialty Chemicals",
+   "sector": "Basic Materials",
+   "desc": "Adhesives & Sealants",
+   "basis": "meaning"
+  },
+  "2911": {
+   "industry": "Integrated oil Companies",
+   "sector": "Energy",
+   "desc": "Petroleum Refining",
+   "basis": "observed"
+  },
+  "2990": {
+   "industry": "Oil Refining/Marketing",
+   "sector": "Energy",
+   "desc": "Miscellaneous Products of  Petroleum & Coal",
+   "basis": "meaning"
+  },
+  "3011": {
+   "industry": "Auto Parts:O.E.M.",
+   "sector": "Industrials",
+   "desc": "Tires & Inner Tubes",
+   "basis": "meaning"
+  },
+  "3021": {
+   "industry": "Shoe Manufacturing",
+   "sector": "Consumer Discretionary",
+   "desc": "Rubber & Plastics Footwear",
+   "basis": "observed"
+  },
+  "3050": {
+   "industry": "Industrial Specialties",
+   "sector": "Industrials",
+   "desc": "Gaskets, Packg & Sealg Devices & Rubber & Plastics Hose",
+   "basis": "meaning",
+   "review": true
+  },
+  "3060": {
+   "industry": "Industrial Specialties",
+   "sector": "Industrials",
+   "desc": "Fabricated Rubber Products, NEC",
+   "basis": "meaning",
+   "review": true
+  },
+  "3080": {
+   "industry": "Plastic Products",
+   "sector": "Basic Materials",
+   "desc": "Miscellaneous Plastics Products",
+   "basis": "meaning",
+   "review": true
+  },
+  "3086": {
+   "industry": "Plastic Products",
+   "sector": "Basic Materials",
+   "desc": "Plastics Foam Products",
+   "basis": "meaning",
+   "review": true
+  },
+  "3089": {
+   "industry": "Plastic Products",
+   "sector": "Basic Materials",
+   "desc": "Plastics Products, NEC",
+   "basis": "meaning",
+   "review": true
+  },
+  "3100": {
+   "industry": "Apparel",
+   "sector": "Consumer Discretionary",
+   "desc": "Leather & Leather Products",
+   "basis": "meaning",
+   "review": true
+  },
+  "3140": {
+   "industry": "Shoe Manufacturing",
+   "sector": "Consumer Discretionary",
+   "desc": "Footwear, (No Rubber)",
+   "basis": "meaning"
+  },
+  "3211": {
+   "industry": "Building Materials",
+   "sector": "Industrials",
+   "desc": "Flat Glass",
+   "basis": "meaning"
+  },
+  "3221": {
+   "industry": "Containers/Packaging",
+   "sector": "Consumer Discretionary",
+   "desc": "Glass Containers",
+   "basis": "meaning"
+  },
+  "3231": {
+   "industry": "Building Materials",
+   "sector": "Industrials",
+   "desc": "Glass Products, Made of  Purchased Glass",
+   "basis": "meaning",
+   "review": true
+  },
+  "3241": {
+   "industry": "Building Materials",
+   "sector": "Industrials",
+   "desc": "Cement, Hydraulic",
+   "basis": "meaning"
+  },
+  "3260": {
+   "industry": "Building Materials",
+   "sector": "Industrials",
+   "desc": "Pottery & Related Products",
+   "basis": "meaning",
+   "review": true
+  },
+  "3272": {
+   "industry": "Building Materials",
+   "sector": "Industrials",
+   "desc": "Concrete Products, Except Block & Brick",
+   "basis": "observed"
+  },
+  "3281": {
+   "industry": "Building Materials",
+   "sector": "Industrials",
+   "desc": "Cut Stone & Stone Products",
+   "basis": "meaning"
+  },
+  "3290": {
+   "industry": "Industrial Specialties",
+   "sector": "Industrials",
+   "desc": "Abrasive, Asbestos & Misc Nonmetallic Mineral Prods",
+   "basis": "meaning",
+   "review": true
+  },
+  "3310": {
+   "industry": "Steel/Iron Ore",
+   "sector": "Basic Materials",
+   "desc": "Steel Works, Blast Furnaces & Rolling & Finishing Mills",
+   "basis": "meaning"
+  },
+  "3312": {
+   "industry": "Steel/Iron Ore",
+   "sector": "Basic Materials",
+   "desc": "Steel Works, Blast Furnaces & Rolling Mills (Coke Ovens)",
+   "basis": "meaning"
+  },
+  "3317": {
+   "industry": "Steel/Iron Ore",
+   "sector": "Basic Materials",
+   "desc": "Steel Pipe & Tubes",
+   "basis": "meaning"
+  },
+  "3330": {
+   "industry": "Other Metals and Minerals",
+   "sector": "Basic Materials",
+   "desc": "Primary Smelting & Refining of  Nonferrous Metals",
+   "basis": "meaning"
+  },
+  "3334": {
+   "industry": "Aluminum",
+   "sector": "Basic Materials",
+   "desc": "Primary Production of  Aluminum",
+   "basis": "meaning"
+  },
+  "3341": {
+   "industry": "Other Metals and Minerals",
+   "sector": "Basic Materials",
+   "desc": "Secondary Smelting & Refining of  Nonferrous Metals",
+   "basis": "meaning"
+  },
+  "3350": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials",
+   "desc": "Rolling Drawing & Extruding of  Nonferrous Metals",
+   "basis": "observed"
+  },
+  "3357": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Industrials",
+   "desc": "Drawing & Insulating of  Nonferrous Wire",
+   "basis": "observed"
+  },
+  "3360": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials",
+   "desc": "Nonferrous Foundries (Castings)",
+   "basis": "meaning"
+  },
+  "3390": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials",
+   "desc": "Miscellaneous Primary Metal Products",
+   "basis": "meaning"
+  },
+  "3411": {
+   "industry": "Containers/Packaging",
+   "sector": "Consumer Discretionary",
+   "desc": "Metal Cans",
+   "basis": "meaning"
+  },
+  "3412": {
+   "industry": "Containers/Packaging",
+   "sector": "Consumer Discretionary",
+   "desc": "Metal Shipping Barrels, Drums, Kegs & Pails",
+   "basis": "meaning"
+  },
+  "3420": {
+   "industry": "Tools/Hardware",
+   "sector": "Industrials",
+   "desc": "Cutlery, Handtools & General Hardware",
+   "basis": "meaning"
+  },
+  "3430": {
+   "industry": "Building Products",
+   "sector": "Industrials",
+   "desc": "Heating Equip, Except Elec & Warm Air; & Plumbing Fixtures",
+   "basis": "meaning"
+  },
+  "3433": {
+   "industry": "Building Products",
+   "sector": "Industrials",
+   "desc": "Heating Equipment, Except Electric & Warm Air Furnaces",
+   "basis": "meaning"
+  },
+  "3440": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials",
+   "desc": "Fabricated Structural Metal Products",
+   "basis": "meaning"
+  },
+  "3442": {
+   "industry": "Building Products",
+   "sector": "Industrials",
+   "desc": "Metal Doors, Sash, Frames, Moldings & Trim",
+   "basis": "meaning"
+  },
+  "3443": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials",
+   "desc": "Fabricated Plate Work (Boiler Shops)",
+   "basis": "meaning"
+  },
+  "3452": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials",
+   "desc": "Bolts, Nuts, Screws, Rivets & Washers",
+   "basis": "meaning"
+  },
+  "3460": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials",
+   "desc": "Metal Forgings & Stampings",
+   "basis": "meaning"
+  },
+  "3470": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials",
+   "desc": "Coating, Engraving & Allied Services",
+   "basis": "meaning"
+  },
+  "3480": {
+   "industry": "Ordnance And Accessories",
+   "sector": "Industrials",
+   "desc": "Ordnance & Accessories, (No Vehicles/Guided Missiles)",
+   "basis": "observed"
+  },
+  "3490": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials",
+   "desc": "Miscellaneous Fabricated Metal Products",
+   "basis": "observed"
+  },
+  "3510": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Engines & Turbines",
+   "basis": "observed"
+  },
+  "3523": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Farm Machinery & Equipment",
+   "basis": "observed"
+  },
+  "3524": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Lawn & Garden Tractors & Home Lawn & Gardens Equip",
+   "basis": "meaning",
+   "review": true
+  },
+  "3530": {
+   "industry": "Construction/Ag Equipment/Trucks",
+   "sector": "Industrials",
+   "desc": "Construction, Mining & Materials Handling Machinery & Equip",
+   "basis": "meaning"
+  },
+  "3531": {
+   "industry": "Construction/Ag Equipment/Trucks",
+   "sector": "Industrials",
+   "desc": "Construction Machinery & Equip",
+   "basis": "observed"
+  },
+  "3533": {
+   "industry": "Oil and Gas Field Machinery",
+   "sector": "Energy",
+   "desc": "Oil & Gas Field Machinery & Equipment",
+   "basis": "meaning",
+   "review": true
+  },
+  "3537": {
+   "industry": "Construction/Ag Equipment/Trucks",
+   "sector": "Industrials",
+   "desc": "Industrial Trucks, Tractors, Trailors & Stackers",
+   "basis": "meaning"
+  },
+  "3540": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Metalworkg Machinery & Equipment",
+   "basis": "meaning"
+  },
+  "3541": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Machine Tools, Metal Cutting Types",
+   "basis": "meaning"
+  },
+  "3550": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Special Industry Machinery (No Metalworking Machinery)",
+   "basis": "meaning"
+  },
+  "3555": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Printing Trades Machinery & Equipment",
+   "basis": "meaning"
+  },
+  "3559": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Technology",
+   "desc": "Special Industry Machinery, NEC",
+   "basis": "observed"
+  },
+  "3560": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "General Industrial Machinery & Equipment",
+   "basis": "meaning"
+  },
+  "3561": {
+   "industry": "Fluid Controls",
+   "sector": "Industrials",
+   "desc": "Pumps & Pumping Equipment",
+   "basis": "meaning"
+  },
+  "3562": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Ball & Roller Bearings",
+   "basis": "meaning"
+  },
+  "3564": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Industrial & Commercial Fans & Blowers & Air Purifing Equip",
+   "basis": "meaning"
+  },
+  "3569": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "General Industrial Machinery & Equipment, NEC",
+   "basis": "meaning"
+  },
+  "3570": {
+   "industry": "Computer Manufacturing",
+   "sector": "Technology",
+   "desc": "Computer & office Equipment",
+   "basis": "observed",
+   "review": true
+  },
+  "3571": {
+   "industry": "Computer Manufacturing",
+   "sector": "Technology",
+   "desc": "Electronic Computers",
+   "basis": "observed"
+  },
+  "3572": {
+   "industry": "Electronic Components",
+   "sector": "Technology",
+   "desc": "Computer Storage Devices",
+   "basis": "observed"
+  },
+  "3576": {
+   "industry": "Computer Communications Equipment",
+   "sector": "Telecommunications",
+   "desc": "Computer Communications Equipment",
+   "basis": "observed"
+  },
+  "3577": {
+   "industry": "Computer peripheral equipment",
+   "sector": "Technology",
+   "desc": "Computer Peripheral Equipment, NEC",
+   "basis": "observed"
+  },
+  "3578": {
+   "industry": "Computer peripheral equipment",
+   "sector": "Technology",
+   "desc": "Calculating & Accounting Machines (No Electronic Computers)",
+   "basis": "meaning",
+   "review": true
+  },
+  "3579": {
+   "industry": "Office Equipment/Supplies/Services",
+   "sector": "Industrials",
+   "desc": "Office Machines, NEC",
+   "basis": "meaning"
+  },
+  "3580": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Refrigeration & Service Industry Machinery",
+   "basis": "meaning"
+  },
+  "3585": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Air-Cond & Warm Air Heatg Equip & Comm & Indl Refrig Equip",
+   "basis": "observed",
+   "review": true
+  },
+  "3590": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Technology",
+   "desc": "Misc Industrial & Commercial Machinery & Equipment",
+   "basis": "observed"
+  },
+  "3600": {
+   "industry": "Consumer Electronics/Appliances",
+   "sector": "Technology",
+   "desc": "Electronic & Other Electrical Equipment (No Computer Equip)",
+   "basis": "observed"
+  },
+  "3613": {
+   "industry": "Electrical Products",
+   "sector": "Industrials",
+   "desc": "Switchgear & Switchboard Apparatus",
+   "basis": "meaning",
+   "review": true
+  },
+  "3620": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Energy",
+   "desc": "Electrical Industrial Apparatus",
+   "basis": "observed"
+  },
+  "3621": {
+   "industry": "Electrical Products",
+   "sector": "Industrials",
+   "desc": "Motors & Generators",
+   "basis": "meaning"
+  },
+  "3630": {
+   "industry": "Consumer Electronics/Appliances",
+   "sector": "Consumer Discretionary",
+   "desc": "Household Appliances",
+   "basis": "observed"
+  },
+  "3634": {
+   "industry": "Consumer Electronics/Appliances",
+   "sector": "Technology",
+   "desc": "Electric Housewares & Fans",
+   "basis": "meaning"
+  },
+  "3640": {
+   "industry": "Electrical Products",
+   "sector": "Industrials",
+   "desc": "Electric Lighting & Wiring Equipment",
+   "basis": "meaning"
+  },
+  "3651": {
+   "industry": "Consumer Electronics/Appliances",
+   "sector": "Technology",
+   "desc": "Household Audio & Video Equipment",
+   "basis": "meaning"
+  },
+  "3661": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Utilities",
+   "desc": "Telephone & Telegraph Apparatus",
+   "basis": "observed"
+  },
+  "3663": {
+   "industry": "Radio And Television Broadcasting And Communications Equipment",
+   "sector": "Technology",
+   "desc": "Radio & Tv Broadcasting & Communications Equipment",
+   "basis": "observed"
+  },
+  "3669": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Telecommunications",
+   "desc": "Communications Equipment, NEC",
+   "basis": "observed"
+  },
+  "3670": {
+   "industry": "Electronic Components",
+   "sector": "Technology",
+   "desc": "Electronic Components & Accessories",
+   "basis": "meaning"
+  },
+  "3672": {
+   "industry": "Electrical Products",
+   "sector": "Technology",
+   "desc": "Printed Circuit Boards",
+   "basis": "observed"
+  },
+  "3674": {
+   "industry": "Semiconductors",
+   "sector": "Technology",
+   "desc": "Semiconductors & Related Devices",
+   "basis": "observed"
+  },
+  "3677": {
+   "industry": "Electronic Components",
+   "sector": "Technology",
+   "desc": "Electronic Coils, Transformers & Other Inductors",
+   "basis": "meaning"
+  },
+  "3678": {
+   "industry": "Electrical Products",
+   "sector": "Technology",
+   "desc": "Electronic Connectors",
+   "basis": "observed"
+  },
+  "3679": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Technology",
+   "desc": "Electronic Components, NEC",
+   "basis": "observed"
+  },
+  "3690": {
+   "industry": "Electrical Products",
+   "sector": "Industrials",
+   "desc": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "basis": "meaning",
+   "review": true
+  },
+  "3711": {
+   "industry": "Auto Manufacturing",
+   "sector": "Industrials",
+   "desc": "Motor Vehicles & Passenger Car Bodies",
+   "basis": "observed"
+  },
+  "3713": {
+   "industry": "Construction/Ag Equipment/Trucks",
+   "sector": "Industrials",
+   "desc": "Truck & Bus Bodies",
+   "basis": "meaning"
+  },
+  "3714": {
+   "industry": "Auto Parts:O.E.M.",
+   "sector": "Industrials",
+   "desc": "Motor Vehicle Parts & Accessories",
+   "basis": "meaning"
+  },
+  "3715": {
+   "industry": "Construction/Ag Equipment/Trucks",
+   "sector": "Industrials",
+   "desc": "Truck Trailers",
+   "basis": "meaning"
+  },
+  "3716": {
+   "industry": "Recreational Products/Toys",
+   "sector": "Consumer Discretionary",
+   "desc": "Motor Homes",
+   "basis": "meaning",
+   "review": true
+  },
+  "3720": {
+   "industry": "Aerospace",
+   "sector": "Industrials",
+   "desc": "Aircraft & Parts",
+   "basis": "meaning"
+  },
+  "3721": {
+   "industry": "Aerospace",
+   "sector": "Industrials",
+   "desc": "Aircraft",
+   "basis": "observed"
+  },
+  "3724": {
+   "industry": "Aerospace",
+   "sector": "Industrials",
+   "desc": "Aircraft Engines & Engine Parts",
+   "basis": "observed"
+  },
+  "3728": {
+   "industry": "Military/Government/Technical",
+   "sector": "Industrials",
+   "desc": "Aircraft Parts & Auxiliary Equipment, NEC",
+   "basis": "observed"
+  },
+  "3730": {
+   "industry": "Military/Government/Technical",
+   "sector": "Industrials",
+   "desc": "Ship & Boat Building & Repairing",
+   "basis": "meaning",
+   "review": true
+  },
+  "3743": {
+   "industry": "Railroads",
+   "sector": "Industrials",
+   "desc": "Railroad Equipment",
+   "basis": "meaning"
+  },
+  "3751": {
+   "industry": "Motor Vehicles",
+   "sector": "Consumer Discretionary",
+   "desc": "Motorcycles, Bicycles & Parts",
+   "basis": "meaning"
+  },
+  "3760": {
+   "industry": "Military/Government/Technical",
+   "sector": "Industrials",
+   "desc": "Guided Missiles & Space Vehicles & Parts",
+   "basis": "observed"
+  },
+  "3790": {
+   "industry": "Recreational Products/Toys",
+   "sector": "Consumer Discretionary",
+   "desc": "Miscellaneous Transportation Equipment",
+   "basis": "meaning",
+   "review": true
+  },
+  "3812": {
+   "industry": "Military/Government/Technical",
+   "sector": "Industrials",
+   "desc": "Search, Detection, Navigation, Guidance, Aeronautical Sys",
+   "basis": "meaning"
+  },
+  "3821": {
+   "industry": "Biotechnology: Laboratory Analytical Instruments",
+   "sector": "Health Care",
+   "desc": "Laboratory Apparatus & Furniture",
+   "basis": "meaning"
+  },
+  "3822": {
+   "industry": "Auto Parts:O.E.M.",
+   "sector": "Industrials",
+   "desc": "Auto Controls For Regulating Residential & Comml Environments",
+   "basis": "observed"
+  },
+  "3823": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Industrial Instruments For Measurement, Display, and Control",
+   "basis": "observed"
+  },
+  "3824": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Totalizing Fluid Meters & Counting Devices",
+   "basis": "meaning"
+  },
+  "3825": {
+   "industry": "Electrical Products",
+   "sector": "Industrials",
+   "desc": "Instruments For Meas & Testing of  Electricity & Elec Signals",
+   "basis": "observed"
+  },
+  "3826": {
+   "industry": "Medical Specialities",
+   "sector": "Health Care",
+   "desc": "Laboratory Analytical Instruments",
+   "basis": "observed"
+  },
+  "3827": {
+   "industry": "Electronic Components",
+   "sector": "Technology",
+   "desc": "Optical Instruments & Lenses",
+   "basis": "observed"
+  },
+  "3829": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials",
+   "desc": "Measuring & Controlling Devices, NEC",
+   "basis": "observed"
+  },
+  "3841": {
+   "industry": "Medical/Dental Instruments",
+   "sector": "Health Care",
+   "desc": "Surgical & Medical Instruments & Apparatus",
+   "basis": "observed"
+  },
+  "3842": {
+   "industry": "Industrial Specialties",
+   "sector": "Health Care",
+   "desc": "Orthopedic, Prosthetic & Surgical Appliances & Supplies",
+   "basis": "observed"
+  },
+  "3843": {
+   "industry": "Medical/Dental Instruments",
+   "sector": "Health Care",
+   "desc": "Dental Equipment & Supplies",
+   "basis": "meaning"
+  },
+  "3844": {
+   "industry": "Medical Electronics",
+   "sector": "Health Care",
+   "desc": "X-Ray Apparatus & Tubes & Related Irradiation Apparatus",
+   "basis": "meaning"
+  },
+  "3845": {
+   "industry": "Biotechnology: Electromedical & Electrotherapeutic Apparatus",
+   "sector": "Health Care",
+   "desc": "Electromedical & Electrotherapeutic Apparatus",
+   "basis": "observed"
+  },
+  "3851": {
+   "industry": "Ophthalmic Goods",
+   "sector": "Health Care",
+   "desc": "Ophthalmic Goods",
+   "basis": "meaning"
+  },
+  "3861": {
+   "industry": "Electronic Components",
+   "sector": "Technology",
+   "desc": "Photographic Equipment & Supplies",
+   "basis": "meaning",
+   "review": true
+  },
+  "3873": {
+   "industry": "Consumer Specialties",
+   "sector": "Consumer Discretionary",
+   "desc": "Watches, Clocks, Clockwork Operated Devices/Parts",
+   "basis": "meaning"
+  },
+  "3910": {
+   "industry": "Consumer Specialties",
+   "sector": "Consumer Discretionary",
+   "desc": "Jewelry, Silverware & Plated Ware",
+   "basis": "meaning"
+  },
+  "3942": {
+   "industry": "Recreational Games/Products/Toys",
+   "sector": "Consumer Discretionary",
+   "desc": "Dolls & Stuffed Toys",
+   "basis": "meaning"
+  },
+  "3944": {
+   "industry": "Recreational Games/Products/Toys",
+   "sector": "Consumer Discretionary",
+   "desc": "Games, Toys & Children's Vehicles (No Dolls & Bicycles)",
+   "basis": "meaning"
+  },
+  "3949": {
+   "industry": "Recreational Products/Toys",
+   "sector": "Consumer Discretionary",
+   "desc": "Sporting & Athletic Goods, NEC",
+   "basis": "meaning"
+  },
+  "3990": {
+   "industry": "Miscellaneous manufacturing industries",
+   "sector": "Industrials",
+   "desc": "Miscellaneous Manufacturing Industries",
+   "basis": "meaning"
+  },
+  "4011": {
+   "industry": "Railroads",
+   "sector": "Industrials",
+   "desc": "Railroads, Line-Haul Operating",
+   "basis": "observed"
+  },
+  "4100": {
+   "industry": "Transportation Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Local & Suburban Transit & Interurban Hwy Passenger Trans",
+   "basis": "meaning"
+  },
+  "4210": {
+   "industry": "Trucking Freight/Courier Services",
+   "sector": "Industrials",
+   "desc": "Trucking & Courier Services (No Air)",
+   "basis": "meaning"
+  },
+  "4213": {
+   "industry": "Trucking Freight/Courier Services",
+   "sector": "Industrials",
+   "desc": "Trucking (No Local)",
+   "basis": "meaning"
+  },
+  "4220": {
+   "industry": "Integrated Freight & Logistics",
+   "sector": "Industrials",
+   "desc": "Public Warehousing & Storage",
+   "basis": "meaning"
+  },
+  "4400": {
+   "industry": "Marine Transportation",
+   "sector": "Consumer Discretionary",
+   "desc": "Water Transportation",
+   "basis": "observed"
+  },
+  "4412": {
+   "industry": "Marine Transportation",
+   "sector": "Consumer Discretionary",
+   "desc": "Deep Sea Foreign Transportation of  Freight",
+   "basis": "meaning",
+   "review": true
+  },
+  "4512": {
+   "industry": "Air Freight/Delivery Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Air Transportation, Scheduled",
+   "basis": "observed"
+  },
+  "4513": {
+   "industry": "Air Freight/Delivery Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Air Courier Services",
+   "basis": "meaning",
+   "review": true
+  },
+  "4522": {
+   "industry": "Air Freight/Delivery Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Air Transportation, Nonscheduled",
+   "basis": "meaning"
+  },
+  "4581": {
+   "industry": "Transportation Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Airports, Flying Fields & Airport Terminal Services",
+   "basis": "meaning"
+  },
+  "4610": {
+   "industry": "Oil/Gas Transmission",
+   "sector": "Utilities",
+   "desc": "Pipe Lines (No Natural Gas)",
+   "basis": "meaning",
+   "review": true
+  },
+  "4700": {
+   "industry": "Transportation Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Transportation Services",
+   "basis": "observed"
+  },
+  "4731": {
+   "industry": "Integrated Freight & Logistics",
+   "sector": "Industrials",
+   "desc": "Arrangement of  Transportation of  Freight & Cargo",
+   "basis": "meaning"
+  },
+  "4812": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Telecommunications",
+   "desc": "Radiotelephone Communications",
+   "basis": "observed"
+  },
+  "4813": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Telecommunications",
+   "desc": "Telephone Communications (No Radiotelephone)",
+   "basis": "observed"
+  },
+  "4822": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Telecommunications",
+   "desc": "Telegraph & Other Message Communications",
+   "basis": "meaning"
+  },
+  "4832": {
+   "industry": "Broadcasting",
+   "sector": "Consumer Discretionary",
+   "desc": "Radio Broadcasting Stations",
+   "basis": "observed"
+  },
+  "4833": {
+   "industry": "Broadcasting",
+   "sector": "Industrials",
+   "desc": "Television Broadcasting Stations",
+   "basis": "observed"
+  },
+  "4841": {
+   "industry": "Cable & Other Pay Television Services",
+   "sector": "Telecommunications",
+   "desc": "Cable & Other Pay Television Services",
+   "basis": "observed"
+  },
+  "4899": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Consumer Discretionary",
+   "desc": "Communications Services, NEC",
+   "basis": "observed"
+  },
+  "4900": {
+   "industry": "Electric Utilities: Central",
+   "sector": "Utilities",
+   "desc": "Electric, Gas & Sanitary Services",
+   "basis": "meaning"
+  },
+  "4911": {
+   "industry": "Electric Utilities: Central",
+   "sector": "Utilities",
+   "desc": "Electric Services",
+   "basis": "observed"
+  },
+  "4922": {
+   "industry": "Oil/Gas Transmission",
+   "sector": "Utilities",
+   "desc": "Natural Gas Transmission",
+   "basis": "meaning"
+  },
+  "4923": {
+   "industry": "Oil/Gas Transmission",
+   "sector": "Utilities",
+   "desc": "Natural Gas Transmisison & Distribution",
+   "basis": "meaning"
+  },
+  "4924": {
+   "industry": "Oil/Gas Transmission",
+   "sector": "Utilities",
+   "desc": "Natural Gas Distribution",
+   "basis": "observed"
+  },
+  "4931": {
+   "industry": "Power Generation",
+   "sector": "Utilities",
+   "desc": "Electric & Other Services Combined",
+   "basis": "observed"
+  },
+  "4932": {
+   "industry": "Natural Gas Distribution",
+   "sector": "Utilities",
+   "desc": "Gas & Other Services Combined",
+   "basis": "meaning"
+  },
+  "4941": {
+   "industry": "Water Supply",
+   "sector": "Utilities",
+   "desc": "Water Supply",
+   "basis": "meaning"
+  },
+  "4950": {
+   "industry": "Environmental Services",
+   "sector": "Utilities",
+   "desc": "Sanitary Services",
+   "basis": "meaning",
+   "review": true
+  },
+  "4953": {
+   "industry": "Environmental Services",
+   "sector": "Utilities",
+   "desc": "Refuse Systems",
+   "basis": "meaning",
+   "review": true
+  },
+  "4955": {
+   "industry": "Environmental Services",
+   "sector": "Utilities",
+   "desc": "Hazardous Waste Management",
+   "basis": "meaning",
+   "review": true
+  },
+  "5000": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Durable Goods",
+   "basis": "meaning"
+  },
+  "5010": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Motor Vehicles & Motor Vehicle Parts & Supplies",
+   "basis": "meaning"
+  },
+  "5013": {
+   "industry": "Automotive Aftermarket",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Motor Vehicle Supplies & New Parts",
+   "basis": "meaning",
+   "review": true
+  },
+  "5030": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Lumber & Other Construction Materials",
+   "basis": "meaning"
+  },
+  "5031": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Lumber, Plywood, Millwork & Wood Panels",
+   "basis": "meaning"
+  },
+  "5040": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Professional & Commercial Equipment & Supplies",
+   "basis": "meaning"
+  },
+  "5045": {
+   "industry": "Retail: Computer Software & Peripheral Equipment",
+   "sector": "Technology",
+   "desc": "Wholesale-Computers & Peripheral Equipment & Software",
+   "basis": "meaning",
+   "review": true
+  },
+  "5047": {
+   "industry": "Medical Specialities",
+   "sector": "Health Care",
+   "desc": "Wholesale-Medical, Dental & Hospital Equipment & Supplies",
+   "basis": "meaning"
+  },
+  "5050": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Metals & Minerals (No Petroleum)",
+   "basis": "meaning"
+  },
+  "5051": {
+   "industry": "Steel/Iron Ore",
+   "sector": "Basic Materials",
+   "desc": "Wholesale-Metals Service Centers & of fices",
+   "basis": "meaning",
+   "review": true
+  },
+  "5063": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Electrical Apparatus & Equipment, Wiring Supplies ",
+   "basis": "meaning"
+  },
+  "5064": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Electrical Appliances, Tv & Radio Sets",
+   "basis": "meaning"
+  },
+  "5065": {
+   "industry": "Electronics Distribution",
+   "sector": "Technology",
+   "desc": "Wholesale-Electronic Parts & Equipment, NEC",
+   "basis": "meaning"
+  },
+  "5070": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Hardware & Plumbing & Heating Equipment & Supplies",
+   "basis": "meaning"
+  },
+  "5072": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Hardware",
+   "basis": "meaning"
+  },
+  "5080": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Machinery, Equipment & Supplies",
+   "basis": "meaning"
+  },
+  "5084": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Industrial Machinery & Equipment",
+   "basis": "meaning"
+  },
+  "5090": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Misc Durable Goods",
+   "basis": "meaning"
+  },
+  "5094": {
+   "industry": "Consumer Specialties",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Jewelry, Watches, Precious Stones & Metals",
+   "basis": "meaning",
+   "review": true
+  },
+  "5099": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Durable Goods, NEC",
+   "basis": "meaning"
+  },
+  "5122": {
+   "industry": "Other Pharmaceuticals",
+   "sector": "Health Care",
+   "desc": "Wholesale-Drugs, Proprietaries & Druggists' Sundries",
+   "basis": "observed"
+  },
+  "5130": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Apparel, Piece Goods & Notions",
+   "basis": "meaning"
+  },
+  "5140": {
+   "industry": "Food Distributors",
+   "sector": "Consumer Staples",
+   "desc": "Wholesale-Groceries & Related Products",
+   "basis": "meaning"
+  },
+  "5141": {
+   "industry": "Food Distributors",
+   "sector": "Consumer Staples",
+   "desc": "Wholesale-Groceries, General Line",
+   "basis": "meaning"
+  },
+  "5150": {
+   "industry": "Farming/Seeds/Milling",
+   "sector": "Consumer Staples",
+   "desc": "Wholesale-Farm Product Raw Materials",
+   "basis": "meaning"
+  },
+  "5160": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Chemicals & Allied Products",
+   "basis": "meaning"
+  },
+  "5171": {
+   "industry": "Oil Refining/Marketing",
+   "sector": "Energy",
+   "desc": "Wholesale-Petroleum Bulk Stations & Terminals",
+   "basis": "meaning"
+  },
+  "5172": {
+   "industry": "Oil Refining/Marketing",
+   "sector": "Energy",
+   "desc": "Wholesale-Petroleum & Petroleum Products (No Bulk Stations)",
+   "basis": "meaning"
+  },
+  "5180": {
+   "industry": "Beverages (Production/Distribution)",
+   "sector": "Consumer Staples",
+   "desc": "Wholesale-Beer, Wine & Distilled Alcoholic Beverages",
+   "basis": "meaning"
+  },
+  "5190": {
+   "industry": "Wholesale Distributors",
+   "sector": "Consumer Discretionary",
+   "desc": "Wholesale-Miscellaneous Nondurable Goods",
+   "basis": "meaning"
+  },
+  "5200": {
+   "industry": "RETAIL: Building Materials",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Building Materials, Hardware, Garden Supply",
+   "basis": "observed"
+  },
+  "5211": {
+   "industry": "RETAIL: Building Materials",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Lumber & Other Building Materials Dealers",
+   "basis": "observed"
+  },
+  "5311": {
+   "industry": "Department/Specialty Retail Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Department Stores",
+   "basis": "meaning"
+  },
+  "5331": {
+   "industry": "Department/Specialty Retail Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Variety Stores",
+   "basis": "observed"
+  },
+  "5400": {
+   "industry": "Food Chains",
+   "sector": "Consumer Staples",
+   "desc": "Retail-Food Stores",
+   "basis": "meaning"
+  },
+  "5411": {
+   "industry": "Food Chains",
+   "sector": "Consumer Staples",
+   "desc": "Retail-Grocery Stores",
+   "basis": "meaning"
+  },
+  "5412": {
+   "industry": "Food Chains",
+   "sector": "Consumer Staples",
+   "desc": "Retail-Convenience Stores",
+   "basis": "meaning"
+  },
+  "5500": {
+   "industry": "Retail-Auto Dealers and Gas Stations",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Auto Dealers & Gasoline Stations",
+   "basis": "observed"
+  },
+  "5531": {
+   "industry": "Auto & Home Supply Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Auto & Home Supply Stores",
+   "basis": "observed"
+  },
+  "5600": {
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Apparel & Accessory Stores",
+   "basis": "meaning"
+  },
+  "5621": {
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Women's Clothing Stores",
+   "basis": "meaning"
+  },
+  "5651": {
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Family Clothing Stores",
+   "basis": "observed"
+  },
+  "5661": {
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Shoe Stores",
+   "basis": "meaning"
+  },
+  "5700": {
+   "industry": "Other Specialty Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Home Furniture, Furnishings & Equipment Stores",
+   "basis": "meaning"
+  },
+  "5712": {
+   "industry": "Other Specialty Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Furniture Stores",
+   "basis": "meaning"
+  },
+  "5731": {
+   "industry": "Consumer Electronics/Video Chains",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Radio, Tv & Consumer Electronics Stores",
+   "basis": "meaning"
+  },
+  "5734": {
+   "industry": "Retail: Computer Software & Peripheral Equipment",
+   "sector": "Technology",
+   "desc": "Retail-Computer & Computer Software Stores",
+   "basis": "meaning"
+  },
+  "5810": {
+   "industry": "Restaurants",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Eating & Drinking Places",
+   "basis": "observed"
+  },
+  "5812": {
+   "industry": "Restaurants",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Eating  Places",
+   "basis": "observed"
+  },
+  "5900": {
+   "industry": "Other Specialty Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Miscellaneous Retail",
+   "basis": "meaning"
+  },
+  "5912": {
+   "industry": "Retail-Drug Stores and Proprietary Stores",
+   "sector": "Consumer Staples",
+   "desc": "Retail-Drug Stores and Proprietary Stores",
+   "basis": "observed"
+  },
+  "5940": {
+   "industry": "Other Specialty Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Miscellaneous Shopping Goods Stores",
+   "basis": "meaning"
+  },
+  "5944": {
+   "industry": "Other Specialty Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Jewelry Stores",
+   "basis": "meaning"
+  },
+  "5945": {
+   "industry": "Other Specialty Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Hobby, Toy & Game Shops",
+   "basis": "meaning"
+  },
+  "5960": {
+   "industry": "Catalog/Specialty Distribution",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Nonstore Retailers",
+   "basis": "meaning"
+  },
+  "5961": {
+   "industry": "Catalog/Specialty Distribution",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Catalog & Mail-Order Houses",
+   "basis": "observed"
+  },
+  "5990": {
+   "industry": "Other Specialty Stores",
+   "sector": "Consumer Discretionary",
+   "desc": "Retail-Retail Stores, NEC",
+   "basis": "meaning"
+  },
+  "6021": {
+   "industry": "Major Banks",
+   "sector": "Finance",
+   "desc": "National Commercial Banks",
+   "basis": "observed"
+  },
+  "6022": {
+   "industry": "Major Banks",
+   "sector": "Finance",
+   "desc": "State Commercial Banks",
+   "basis": "observed"
+  },
+  "6029": {
+   "industry": "Major Banks",
+   "sector": "Finance",
+   "desc": "Commercial Banks, NEC",
+   "basis": "meaning"
+  },
+  "6035": {
+   "industry": "Savings Institutions",
+   "sector": "Finance",
+   "desc": "Savings Institution, Federally Chartered",
+   "basis": "meaning"
+  },
+  "6036": {
+   "industry": "Savings Institutions",
+   "sector": "Finance",
+   "desc": "Savings Institutions, Not Federally Chartered",
+   "basis": "meaning"
+  },
+  "6099": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance",
+   "desc": "Functions Related To Depository Banking, NEC",
+   "basis": "meaning",
+   "review": true
+  },
+  "6111": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance",
+   "desc": "Federal & Federally-Sponsored Credit Agencies",
+   "basis": "meaning"
+  },
+  "6141": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance",
+   "desc": "Personal Credit Institutions",
+   "basis": "meaning"
+  },
+  "6153": {
+   "industry": "Finance Companies",
+   "sector": "Finance",
+   "desc": "Short-Term Business Credit Institutions",
+   "basis": "meaning"
+  },
+  "6159": {
+   "industry": "Finance Companies",
+   "sector": "Finance",
+   "desc": "Miscellaneous Business Credit Institution",
+   "basis": "meaning"
+  },
+  "6162": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance",
+   "desc": "Mortgage Bankers & Loan Correspondents",
+   "basis": "observed"
+  },
+  "6163": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance",
+   "desc": "Loan Brokers",
+   "basis": "meaning"
+  },
+  "6189": {
+   "industry": "Finance Companies",
+   "sector": "Finance",
+   "desc": "Asset-Backed Securities",
+   "basis": "meaning"
+  },
+  "6199": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance",
+   "desc": "Finance Services",
+   "basis": "observed",
+   "review": true
+  },
+  "6200": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance",
+   "desc": "Security & Commodity Brokers, Dealers, Exchanges & Services",
+   "basis": "observed"
+  },
+  "6211": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance",
+   "desc": "Security Brokers, Dealers & Flotation Companies",
+   "basis": "observed"
+  },
+  "6221": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance",
+   "desc": "Commodity Contracts Brokers & Dealers",
+   "basis": "meaning"
+  },
+  "6282": {
+   "industry": "Investment Managers",
+   "sector": "Finance",
+   "desc": "Investment Advice",
+   "basis": "observed"
+  },
+  "6311": {
+   "industry": "Life Insurance",
+   "sector": "Finance",
+   "desc": "Life Insurance",
+   "basis": "meaning"
+  },
+  "6321": {
+   "industry": "Accident &Health Insurance",
+   "sector": "Finance",
+   "desc": "Accident & Health Insurance",
+   "basis": "meaning"
+  },
+  "6324": {
+   "industry": "Medical Specialities",
+   "sector": "Health Care",
+   "desc": "Hospital & Medical Service Plans",
+   "basis": "observed"
+  },
+  "6331": {
+   "industry": "Property-Casualty Insurers",
+   "sector": "Finance",
+   "desc": "Fire, Marine & Casualty Insurance",
+   "basis": "observed",
+   "review": true
+  },
+  "6351": {
+   "industry": "Specialty Insurers",
+   "sector": "Finance",
+   "desc": "Surety Insurance",
+   "basis": "meaning"
+  },
+  "6361": {
+   "industry": "Specialty Insurers",
+   "sector": "Finance",
+   "desc": "Title Insurance",
+   "basis": "meaning"
+  },
+  "6399": {
+   "industry": "Specialty Insurers",
+   "sector": "Finance",
+   "desc": "Insurance Carriers, NEC",
+   "basis": "meaning",
+   "review": true
+  },
+  "6411": {
+   "industry": "Specialty Insurers",
+   "sector": "Finance",
+   "desc": "Insurance Agents, Brokers & Service",
+   "basis": "observed"
+  },
+  "6500": {
+   "industry": "Real Estate",
+   "sector": "Real Estate",
+   "desc": "Real Estate",
+   "basis": "meaning"
+  },
+  "6510": {
+   "industry": "Real Estate",
+   "sector": "Real Estate",
+   "desc": "Real Estate Operators (No Developers) & Lessors",
+   "basis": "meaning"
+  },
+  "6512": {
+   "industry": "Building operators",
+   "sector": "Real Estate",
+   "desc": "Opeators of  Nonresidential Buildings",
+   "basis": "meaning"
+  },
+  "6513": {
+   "industry": "Real Estate",
+   "sector": "Real Estate",
+   "desc": "Operators of  Apartment Buildings",
+   "basis": "meaning"
+  },
+  "6519": {
+   "industry": "Real Estate",
+   "sector": "Real Estate",
+   "desc": "Lessors of  Real Property, NEC",
+   "basis": "meaning"
+  },
+  "6531": {
+   "industry": "Real Estate",
+   "sector": "Real Estate",
+   "desc": "Real Estate Agents & Managers (For Others)",
+   "basis": "meaning"
+  },
+  "6552": {
+   "industry": "Real Estate",
+   "sector": "Real Estate",
+   "desc": "Land Subdividers & Developers (No Cemeteries)",
+   "basis": "meaning"
+  },
+  "6770": {
+   "industry": "Blank Checks",
+   "sector": "Finance",
+   "desc": "Blank Checks",
+   "basis": "meaning"
+  },
+  "6792": {
+   "industry": "Oil & Gas Production",
+   "sector": "Energy",
+   "desc": "Oil Royalty Traders",
+   "basis": "meaning"
+  },
+  "6794": {
+   "industry": "Multi-Sector Companies",
+   "sector": "Miscellaneous",
+   "desc": "Patent Owners & Lessors",
+   "basis": "meaning",
+   "review": true
+  },
+  "6795": {
+   "industry": "Other Metals and Minerals",
+   "sector": "Basic Materials",
+   "desc": "Mineral Royalty Traders",
+   "basis": "meaning",
+   "review": true
+  },
+  "6798": {
+   "industry": "Real Estate Investment Trusts",
+   "sector": "Real Estate",
+   "desc": "Real Estate Investment Trusts",
+   "basis": "observed"
+  },
+  "6799": {
+   "industry": "Finance/Investors Services",
+   "sector": "Finance",
+   "desc": "Investors, NEC",
+   "basis": "meaning"
+  },
+  "7000": {
+   "industry": "Hotels/Resorts",
+   "sector": "Consumer Discretionary",
+   "desc": "Hotels, Rooming Houses, Camps & Other Lodging Places",
+   "basis": "meaning"
+  },
+  "7011": {
+   "industry": "Hotels/Resorts",
+   "sector": "Consumer Discretionary",
+   "desc": "Hotels & Motels",
+   "basis": "observed"
+  },
+  "7200": {
+   "industry": "Other Consumer Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Personal Services",
+   "basis": "meaning"
+  },
+  "7310": {
+   "industry": "Advertising",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Advertising",
+   "basis": "meaning"
+  },
+  "7311": {
+   "industry": "Advertising",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Advertising Agencies",
+   "basis": "meaning"
+  },
+  "7320": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance",
+   "desc": "Services-Consumer Credit Reporting, Collection Agencies",
+   "basis": "observed"
+  },
+  "7330": {
+   "industry": "Advertising",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Mailing, Reproduction, Commercial Art & Photography",
+   "basis": "meaning"
+  },
+  "7331": {
+   "industry": "Advertising",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Direct Mail Advertising Services",
+   "basis": "meaning"
+  },
+  "7340": {
+   "industry": "Diversified Commercial Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-To Dwellings & Other Buildings",
+   "basis": "observed"
+  },
+  "7350": {
+   "industry": "Rental/Leasing Companies",
+   "sector": "Industrials",
+   "desc": "Services-Miscellaneous Equipment Rental & Leasing",
+   "basis": "meaning",
+   "review": true
+  },
+  "7359": {
+   "industry": "Rental/Leasing Companies",
+   "sector": "Industrials",
+   "desc": "Services-Equipment Rental & Leasing, NEC",
+   "basis": "meaning",
+   "review": true
+  },
+  "7361": {
+   "industry": "Professional Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Employment Agencies",
+   "basis": "meaning"
+  },
+  "7363": {
+   "industry": "Professional Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Help Supply Services",
+   "basis": "meaning"
+  },
+  "7370": {
+   "industry": "Computer Software: Programming Data Processing",
+   "sector": "Technology",
+   "desc": "Services-Computer Programming, Data Processing, Etc.",
+   "basis": "observed"
+  },
+  "7371": {
+   "industry": "EDP Services",
+   "sector": "Technology",
+   "desc": "Services-Computer Programming Services",
+   "basis": "observed"
+  },
+  "7372": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology",
+   "desc": "Services-Prepackaged Software",
+   "basis": "observed"
+  },
+  "7373": {
+   "industry": "EDP Services",
+   "sector": "Technology",
+   "desc": "Services-Computer Integrated Systems Design",
+   "basis": "observed"
+  },
+  "7374": {
+   "industry": "EDP Services",
+   "sector": "Technology",
+   "desc": "Services-Computer Processing & Data Preparation",
+   "basis": "observed"
+  },
+  "7377": {
+   "industry": "Rental/Leasing Companies",
+   "sector": "Industrials",
+   "desc": "Services-Computer Rental & Leasing",
+   "basis": "meaning",
+   "review": true
+  },
+  "7380": {
+   "industry": "Other Consumer Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Miscellaneous Business Services",
+   "basis": "observed"
+  },
+  "7381": {
+   "industry": "Diversified Commercial Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Detective, Guard & Armored Car Services",
+   "basis": "meaning"
+  },
+  "7389": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Business Services, NEC",
+   "basis": "observed",
+   "review": true
+  },
+  "7500": {
+   "industry": "Automotive Aftermarket",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Automotive Repair, Services & Parking",
+   "basis": "meaning"
+  },
+  "7510": {
+   "industry": "Rental/Leasing Companies",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Auto Rental & Leasing (No Drivers)",
+   "basis": "meaning"
+  },
+  "7600": {
+   "industry": "Other Consumer Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Miscellaneous Repair Services",
+   "basis": "meaning"
+  },
+  "7812": {
+   "industry": "Movies/Entertainment",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Motion Picture & Video Tape Production",
+   "basis": "meaning"
+  },
+  "7819": {
+   "industry": "Movies/Entertainment",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Allied To Motion Picture Production",
+   "basis": "meaning"
+  },
+  "7830": {
+   "industry": "Movies/Entertainment",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Motion Picture Theaters",
+   "basis": "meaning"
+  },
+  "7841": {
+   "industry": "Consumer Electronics/Video Chains",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Video Tape Rental",
+   "basis": "observed"
+  },
+  "7900": {
+   "industry": "Services-Misc. Amusement & Recreation",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Amusement & Recreation Services",
+   "basis": "meaning"
+  },
+  "7948": {
+   "industry": "Services-Misc. Amusement & Recreation",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Racing, Including Track Operation",
+   "basis": "meaning"
+  },
+  "7990": {
+   "industry": "Services-Misc. Amusement & Recreation",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Miscellaneous Amusement & Recreation",
+   "basis": "observed"
+  },
+  "7997": {
+   "industry": "Services-Misc. Amusement & Recreation",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Membership Sports & Recreation Clubs",
+   "basis": "meaning"
+  },
+  "8000": {
+   "industry": "Medical/Nursing Services",
+   "sector": "Health Care",
+   "desc": "Services-Health Services",
+   "basis": "meaning"
+  },
+  "8011": {
+   "industry": "Medical/Nursing Services",
+   "sector": "Health Care",
+   "desc": "Services-Offices & Clinics of  Doctors of  Medicine",
+   "basis": "meaning"
+  },
+  "8050": {
+   "industry": "Hospital/Nursing Management",
+   "sector": "Health Care",
+   "desc": "Services-Nursing & Personal Care Facilities",
+   "basis": "meaning"
+  },
+  "8051": {
+   "industry": "Hospital/Nursing Management",
+   "sector": "Health Care",
+   "desc": "Services-Skilled Nursing Care Facilities",
+   "basis": "meaning"
+  },
+  "8060": {
+   "industry": "Hospital/Nursing Management",
+   "sector": "Health Care",
+   "desc": "Services-Hospitals",
+   "basis": "meaning"
+  },
+  "8062": {
+   "industry": "Hospital/Nursing Management",
+   "sector": "Health Care",
+   "desc": "Services-General Medical & Surgical Hospitals, NEC",
+   "basis": "observed"
+  },
+  "8071": {
+   "industry": "Medical Specialities",
+   "sector": "Health Care",
+   "desc": "Services-Medical Laboratories",
+   "basis": "observed"
+  },
+  "8082": {
+   "industry": "Medical/Nursing Services",
+   "sector": "Health Care",
+   "desc": "Services-Home Health Care Services",
+   "basis": "meaning"
+  },
+  "8090": {
+   "industry": "Misc Health and Biotechnology Services",
+   "sector": "Health Care",
+   "desc": "Services-Misc Health & Allied Services, NEC",
+   "basis": "meaning"
+  },
+  "8093": {
+   "industry": "Misc Health and Biotechnology Services",
+   "sector": "Health Care",
+   "desc": "Services-Specialty Outpatient Facilities, NEC",
+   "basis": "meaning"
+  },
+  "8111": {
+   "industry": "Professional Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Legal Services",
+   "basis": "meaning"
+  },
+  "8200": {
+   "industry": "Other Consumer Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Educational Services",
+   "basis": "meaning"
+  },
+  "8351": {
+   "industry": "Other Consumer Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Child Day Care Services",
+   "basis": "meaning"
+  },
+  "8700": {
+   "industry": "Professional Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Engineering, Accounting, Research, Management",
+   "basis": "meaning"
+  },
+  "8711": {
+   "industry": "Military/Government/Technical",
+   "sector": "Industrials",
+   "desc": "Services-Engineering Services",
+   "basis": "meaning",
+   "review": true
+  },
+  "8731": {
+   "industry": "Biotechnology: Commercial Physical & Biological Resarch",
+   "sector": "Health Care",
+   "desc": "Services-Commercial Physical & Biological Research",
+   "basis": "meaning"
+  },
+  "8734": {
+   "industry": "Professional Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Testing Laboratories",
+   "basis": "meaning",
+   "review": true
+  },
+  "8741": {
+   "industry": "Professional Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Management Services",
+   "basis": "meaning"
+  },
+  "8742": {
+   "industry": "Professional Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Management Consulting Services",
+   "basis": "meaning"
+  },
+  "8744": {
+   "industry": "Diversified Commercial Services",
+   "sector": "Consumer Discretionary",
+   "desc": "Services-Facilities Support Management Services",
+   "basis": "meaning"
+  }
+ },
+ "_note_tickers": "過去の上位150に出た銘柄は、Nasdaq が最後に付けていた業種・セクターに固定（切り替えで表示が変わらないように）。SIC より優先",
+ "tickers": {
+  "AAL": {
+   "industry": "Air Freight/Delivery Services",
+   "sector": "Consumer Discretionary"
+  },
+  "AAOI": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "AAPL": {
+   "industry": "Computer Manufacturing",
+   "sector": "Technology"
+  },
+  "ABBV": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "ABNB": {
+   "industry": "Diversified Commercial Services",
+   "sector": "Consumer Discretionary"
+  },
+  "ABT": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "ACN": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "ADBE": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "ADI": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "ADP": {
+   "industry": "EDP Services",
+   "sector": "Technology"
+  },
+  "AKAM": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "ALAB": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "ALNY": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "AMAT": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "AMD": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "AMGN": {
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "sector": "Health Care"
+  },
+  "AMT": {
+   "industry": "Real Estate Investment Trusts",
+   "sector": "Real Estate"
+  },
+  "AMZN": {
+   "industry": "Catalog/Specialty Distribution",
+   "sector": "Consumer Discretionary"
+  },
+  "ANET": {
+   "industry": "Computer Communications Equipment",
+   "sector": "Telecommunications"
+  },
+  "ANT": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "AON": {
+   "industry": "Specialty Insurers",
+   "sector": "Finance"
+  },
+  "APH": {
+   "industry": "Electrical Products",
+   "sector": "Technology"
+  },
+  "APLD": {
+   "industry": "EDP Services",
+   "sector": "Technology"
+  },
+  "APP": {
+   "industry": "Computer Software: Programming Data Processing",
+   "sector": "Technology"
+  },
+  "ARM": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "ASML": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Technology"
+  },
+  "ASTS": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Consumer Discretionary"
+  },
+  "AVGO": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "AXON": {
+   "industry": "Ordnance And Accessories",
+   "sector": "Industrials"
+  },
+  "AXP": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "AZO": {
+   "industry": "Auto & Home Supply Stores",
+   "sector": "Consumer Discretionary"
+  },
+  "BA": {
+   "industry": "Aerospace",
+   "sector": "Industrials"
+  },
+  "BABA": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "BAC": {
+   "industry": "Major Banks",
+   "sector": "Finance"
+  },
+  "BE": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Energy"
+  },
+  "BIIB": {
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "sector": "Health Care"
+  },
+  "BILL": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "BKNG": {
+   "industry": "Transportation Services",
+   "sector": "Consumer Discretionary"
+  },
+  "BLK": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance"
+  },
+  "BMNR": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "BMY": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "BNY": {
+   "industry": "Major Banks",
+   "sector": "Finance"
+  },
+  "BRZE": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "BSX": {
+   "industry": "Medical/Dental Instruments",
+   "sector": "Health Care"
+  },
+  "BX": {
+   "industry": "Investment Managers",
+   "sector": "Finance"
+  },
+  "C": {
+   "industry": "Major Banks",
+   "sector": "Finance"
+  },
+  "CART": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "CAT": {
+   "industry": "Construction/Ag Equipment/Trucks",
+   "sector": "Industrials"
+  },
+  "CB": {
+   "industry": "Property-Casualty Insurers",
+   "sector": "Finance"
+  },
+  "CBRS": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "CCC": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "CCL": {
+   "industry": "Marine Transportation",
+   "sector": "Consumer Discretionary"
+  },
+  "CDE": {
+   "industry": "Precious Metals",
+   "sector": "Basic Materials"
+  },
+  "CDNS": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "CEG": {
+   "industry": "Electric Utilities: Central",
+   "sector": "Utilities"
+  },
+  "CHTR": {
+   "industry": "Cable & Other Pay Television Services",
+   "sector": "Telecommunications"
+  },
+  "CI": {
+   "industry": "Medical Specialities",
+   "sector": "Health Care"
+  },
+  "CIEN": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Utilities"
+  },
+  "CIFR": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "CLS": {
+   "industry": "Electrical Products",
+   "sector": "Technology"
+  },
+  "CMCSA": {
+   "industry": "Cable & Other Pay Television Services",
+   "sector": "Telecommunications"
+  },
+  "CME": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance"
+  },
+  "CMG": {
+   "industry": "Restaurants",
+   "sector": "Consumer Discretionary"
+  },
+  "CMI": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials"
+  },
+  "COF": {
+   "industry": "Major Banks",
+   "sector": "Finance"
+  },
+  "COHR": {
+   "industry": "Electronic Components",
+   "sector": "Technology"
+  },
+  "COIN": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "COP": {
+   "industry": "Integrated oil Companies",
+   "sector": "Energy"
+  },
+  "COST": {
+   "industry": "Department/Specialty Retail Stores",
+   "sector": "Consumer Discretionary"
+  },
+  "CRCL": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "CRDO": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "CRM": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "CRWD": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "CRWV": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "CSCO": {
+   "industry": "Computer Communications Equipment",
+   "sector": "Telecommunications"
+  },
+  "CSX": {
+   "industry": "Railroads",
+   "sector": "Industrials"
+  },
+  "CTVA": {
+   "industry": "Farming/Seeds/Milling",
+   "sector": "Consumer Staples"
+  },
+  "CVNA": {
+   "industry": "Retail-Auto Dealers and Gas Stations",
+   "sector": "Consumer Discretionary"
+  },
+  "CVS": {
+   "industry": "Retail-Drug Stores and Proprietary Stores",
+   "sector": "Consumer Staples"
+  },
+  "CVX": {
+   "industry": "Integrated oil Companies",
+   "sector": "Energy"
+  },
+  "DAL": {
+   "industry": "Air Freight/Delivery Services",
+   "sector": "Consumer Discretionary"
+  },
+  "DASH": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "DDOG": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "DE": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials"
+  },
+  "DELL": {
+   "industry": "Computer Manufacturing",
+   "sector": "Technology"
+  },
+  "DHR": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials"
+  },
+  "DIS": {
+   "industry": "Services-Misc. Amusement & Recreation",
+   "sector": "Consumer Discretionary"
+  },
+  "DUK": {
+   "industry": "Power Generation",
+   "sector": "Utilities"
+  },
+  "DVN": {
+   "industry": "Oil & Gas Production",
+   "sector": "Energy"
+  },
+  "EBAY": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "ELV": {
+   "industry": "Medical Specialities",
+   "sector": "Health Care"
+  },
+  "EQIX": {
+   "industry": "Real Estate Investment Trusts",
+   "sector": "Real Estate"
+  },
+  "EQT": {
+   "industry": "Oil & Gas Production",
+   "sector": "Energy"
+  },
+  "ETN": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Technology"
+  },
+  "EXPE": {
+   "industry": "Transportation Services",
+   "sector": "Consumer Discretionary"
+  },
+  "F": {
+   "industry": "Auto Manufacturing",
+   "sector": "Industrials"
+  },
+  "FANG": {
+   "industry": "Oil & Gas Production",
+   "sector": "Energy"
+  },
+  "FCX": {
+   "industry": "Metal Mining",
+   "sector": "Basic Materials"
+  },
+  "FFIV": {
+   "industry": "Computer Communications Equipment",
+   "sector": "Telecommunications"
+  },
+  "FICO": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "FIX": {
+   "industry": "Engineering & Construction",
+   "sector": "Industrials"
+  },
+  "FOXA": {
+   "industry": "Broadcasting",
+   "sector": "Industrials"
+  },
+  "FSLR": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "FTNT": {
+   "industry": "Computer peripheral equipment",
+   "sector": "Technology"
+  },
+  "GE": {
+   "industry": "Consumer Electronics/Appliances",
+   "sector": "Technology"
+  },
+  "GEV": {
+   "industry": "Consumer Electronics/Appliances",
+   "sector": "Technology"
+  },
+  "GILD": {
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "sector": "Health Care"
+  },
+  "GKOS": {
+   "industry": "Medical/Dental Instruments",
+   "sector": "Health Care"
+  },
+  "GLW": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Industrials"
+  },
+  "GM": {
+   "industry": "Auto Manufacturing",
+   "sector": "Industrials"
+  },
+  "GOOG": {
+   "industry": "Computer Software: Programming Data Processing",
+   "sector": "Technology"
+  },
+  "GOOGL": {
+   "industry": "Computer Software: Programming Data Processing",
+   "sector": "Technology"
+  },
+  "GRML": {
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "sector": "Health Care"
+  },
+  "GS": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance"
+  },
+  "HCA": {
+   "industry": "Hospital/Nursing Management",
+   "sector": "Health Care"
+  },
+  "HD": {
+   "industry": "RETAIL: Building Materials",
+   "sector": "Consumer Discretionary"
+  },
+  "HL": {
+   "industry": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
+   "sector": "Industrials"
+  },
+  "HLT": {
+   "industry": "Hotels/Resorts",
+   "sector": "Consumer Discretionary"
+  },
+  "HON": {
+   "industry": "Aerospace",
+   "sector": "Industrials"
+  },
+  "HONA": {
+   "industry": "Aerospace",
+   "sector": "Industrials"
+  },
+  "HOOD": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance"
+  },
+  "HPE": {
+   "industry": "Retail: Computer Software & Peripheral Equipment",
+   "sector": "Technology"
+  },
+  "HUM": {
+   "industry": "Medical Specialities",
+   "sector": "Health Care"
+  },
+  "HWM": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials"
+  },
+  "IBM": {
+   "industry": "Computer Manufacturing",
+   "sector": "Technology"
+  },
+  "ICE": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance"
+  },
+  "ILMN": {
+   "industry": "Medical Specialities",
+   "sector": "Health Care"
+  },
+  "INSM": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "INTC": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "INTU": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "IONQ": {
+   "industry": "EDP Services",
+   "sector": "Technology"
+  },
+  "IREN": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "ISRG": {
+   "industry": "Industrial Specialties",
+   "sector": "Health Care"
+  },
+  "JBL": {
+   "industry": "Electrical Products",
+   "sector": "Technology"
+  },
+  "JCI": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials"
+  },
+  "JHX": {
+   "industry": "Building Materials",
+   "sector": "Industrials"
+  },
+  "JNJ": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "JPM": {
+   "industry": "Major Banks",
+   "sector": "Finance"
+  },
+  "KDP": {
+   "industry": "Beverages (Production/Distribution)",
+   "sector": "Consumer Staples"
+  },
+  "KHC": {
+   "industry": "Packaged Foods",
+   "sector": "Consumer Staples"
+  },
+  "KLAC": {
+   "industry": "Electronic Components",
+   "sector": "Technology"
+  },
+  "KMB": {
+   "industry": "Containers/Packaging",
+   "sector": "Consumer Discretionary"
+  },
+  "KO": {
+   "industry": "Beverages (Production/Distribution)",
+   "sector": "Consumer Staples"
+  },
+  "KOD": {
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "sector": "Health Care"
+  },
+  "KVUE": {
+   "industry": "Package Goods/Cosmetics",
+   "sector": "Consumer Discretionary"
+  },
+  "KYMR": {
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "sector": "Health Care"
+  },
+  "LIN": {
+   "industry": "Major Chemicals",
+   "sector": "Basic Materials"
+  },
+  "LITE": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Telecommunications"
+  },
+  "LLY": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "LMT": {
+   "industry": "Military/Government/Technical",
+   "sector": "Industrials"
+  },
+  "LNG": {
+   "industry": "Oil/Gas Transmission",
+   "sector": "Utilities"
+  },
+  "LOW": {
+   "industry": "RETAIL: Building Materials",
+   "sector": "Consumer Discretionary"
+  },
+  "LRCX": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Technology"
+  },
+  "LSCC": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "MA": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "MAR": {
+   "industry": "Hotels/Resorts",
+   "sector": "Consumer Discretionary"
+  },
+  "MCD": {
+   "industry": "Restaurants",
+   "sector": "Consumer Discretionary"
+  },
+  "MCHP": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "MCK": {
+   "industry": "Other Pharmaceuticals",
+   "sector": "Health Care"
+  },
+  "MDB": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "MDT": {
+   "industry": "Biotechnology: Electromedical & Electrotherapeutic Apparatus",
+   "sector": "Health Care"
+  },
+  "MELI": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "META": {
+   "industry": "Computer Software: Programming Data Processing",
+   "sector": "Technology"
+  },
+  "MMM": {
+   "industry": "Medical/Dental Instruments",
+   "sector": "Health Care"
+  },
+  "MO": {
+   "industry": "Medicinal Chemicals and Botanical Products",
+   "sector": "Health Care"
+  },
+  "MOD": {
+   "industry": "Auto Parts:O.E.M.",
+   "sector": "Consumer Discretionary"
+  },
+  "MPC": {
+   "industry": "Integrated oil Companies",
+   "sector": "Energy"
+  },
+  "MPWR": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "MRK": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "MRNA": {
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "sector": "Health Care"
+  },
+  "MRVL": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "MS": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance"
+  },
+  "MSFT": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "MSI": {
+   "industry": "Radio And Television Broadcasting And Communications Equipment",
+   "sector": "Technology"
+  },
+  "MSTR": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "MU": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "NBIS": {
+   "industry": "Computer Software: Programming Data Processing",
+   "sector": "Technology"
+  },
+  "NEE": {
+   "industry": "Electric Utilities: Central",
+   "sector": "Utilities"
+  },
+  "NEM": {
+   "industry": "Precious Metals",
+   "sector": "Basic Materials"
+  },
+  "NET": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "NFLX": {
+   "industry": "Consumer Electronics/Video Chains",
+   "sector": "Consumer Discretionary"
+  },
+  "NKE": {
+   "industry": "Shoe Manufacturing",
+   "sector": "Consumer Discretionary"
+  },
+  "NOK": {
+   "industry": "Radio And Television Broadcasting And Communications Equipment",
+   "sector": "Technology"
+  },
+  "NOW": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "NTAP": {
+   "industry": "Electronic Components",
+   "sector": "Technology"
+  },
+  "NTRA": {
+   "industry": "Medical Specialities",
+   "sector": "Health Care"
+  },
+  "NU": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "NVDA": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "NVO": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "NXPI": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "OKTA": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "ON": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "ORCL": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "OXY": {
+   "industry": "Oil & Gas Production",
+   "sector": "Energy"
+  },
+  "P": {
+   "industry": "Electronic Components",
+   "sector": "Technology"
+  },
+  "PANW": {
+   "industry": "Computer peripheral equipment",
+   "sector": "Technology"
+  },
+  "PATH": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "PBR": {
+   "industry": "Oil & Gas Production",
+   "sector": "Energy"
+  },
+  "PDD": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "PENG": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "PEP": {
+   "industry": "Beverages (Production/Distribution)",
+   "sector": "Consumer Staples"
+  },
+  "PFE": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "PG": {
+   "industry": "Package Goods/Cosmetics",
+   "sector": "Consumer Discretionary"
+  },
+  "PGR": {
+   "industry": "Property-Casualty Insurers",
+   "sector": "Finance"
+  },
+  "PH": {
+   "industry": "Metal Fabrications",
+   "sector": "Industrials"
+  },
+  "PLTR": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "PM": {
+   "industry": "Medicinal Chemicals and Botanical Products",
+   "sector": "Health Care"
+  },
+  "PSX": {
+   "industry": "Integrated oil Companies",
+   "sector": "Energy"
+  },
+  "PTC": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "PWR": {
+   "industry": "Engineering & Construction",
+   "sector": "Industrials"
+  },
+  "PYPL": {
+   "industry": "Diversified Commercial Services",
+   "sector": "Industrials"
+  },
+  "QCOM": {
+   "industry": "Radio And Television Broadcasting And Communications Equipment",
+   "sector": "Technology"
+  },
+  "RBLX": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "RBRK": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "RCL": {
+   "industry": "Marine Transportation",
+   "sector": "Consumer Discretionary"
+  },
+  "RDDT": {
+   "industry": "EDP Services",
+   "sector": "Technology"
+  },
+  "REGN": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "RKLB": {
+   "industry": "Military/Government/Technical",
+   "sector": "Industrials"
+  },
+  "RKT": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "ROST": {
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "sector": "Consumer Discretionary"
+  },
+  "RTX": {
+   "industry": "Aerospace",
+   "sector": "Industrials"
+  },
+  "RYTM": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "S": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "SAP": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "SBUX": {
+   "industry": "Restaurants",
+   "sector": "Consumer Discretionary"
+  },
+  "SCHW": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance"
+  },
+  "SE": {
+   "industry": "Other Consumer Services",
+   "sector": "Consumer Discretionary"
+  },
+  "SHEL": {
+   "industry": "Oil & Gas Production",
+   "sector": "Energy"
+  },
+  "SHOP": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "SHW": {
+   "industry": "RETAIL: Building Materials",
+   "sector": "Consumer Discretionary"
+  },
+  "SKHY": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "SLB": {
+   "industry": "Oilfield Services/Equipment",
+   "sector": "Energy"
+  },
+  "SMCI": {
+   "industry": "Computer Manufacturing",
+   "sector": "Technology"
+  },
+  "SMTC": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "SN": {
+   "industry": "Consumer Electronics/Appliances",
+   "sector": "Consumer Discretionary"
+  },
+  "SNDK": {
+   "industry": "Electronic Components",
+   "sector": "Technology"
+  },
+  "SNOW": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "SNPS": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "SO": {
+   "industry": "Electric Utilities: Central",
+   "sector": "Utilities"
+  },
+  "SOFI": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "SPCX": {
+   "industry": "Computer Software: Programming Data Processing",
+   "sector": "Technology"
+  },
+  "SPGI": {
+   "industry": "Finance: Consumer Services",
+   "sector": "Finance"
+  },
+  "SPOT": {
+   "industry": "Broadcasting",
+   "sector": "Consumer Discretionary"
+  },
+  "STX": {
+   "industry": "Electronic Components",
+   "sector": "Technology"
+  },
+  "SWKS": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "SYK": {
+   "industry": "Medical/Dental Instruments",
+   "sector": "Health Care"
+  },
+  "T": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Telecommunications"
+  },
+  "TDG": {
+   "industry": "Military/Government/Technical",
+   "sector": "Industrials"
+  },
+  "TER": {
+   "industry": "Electrical Products",
+   "sector": "Industrials"
+  },
+  "TEVA": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "TGT": {
+   "industry": "Department/Specialty Retail Stores",
+   "sector": "Consumer Discretionary"
+  },
+  "TJX": {
+   "industry": "Clothing/Shoe/Accessory Stores",
+   "sector": "Consumer Discretionary"
+  },
+  "TMO": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Industrials"
+  },
+  "TMUS": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Telecommunications"
+  },
+  "TRV": {
+   "industry": "Property-Casualty Insurers",
+   "sector": "Finance"
+  },
+  "TSCO": {
+   "industry": "RETAIL: Building Materials",
+   "sector": "Consumer Discretionary"
+  },
+  "TSLA": {
+   "industry": "Auto Manufacturing",
+   "sector": "Industrials"
+  },
+  "TSM": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "TT": {
+   "industry": "Auto Parts:O.E.M.",
+   "sector": "Industrials"
+  },
+  "TTWO": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "TWLO": {
+   "industry": "Computer Software: Prepackaged Software",
+   "sector": "Technology"
+  },
+  "TWST": {
+   "industry": "Biotechnology: Biological Products (No Diagnostic Substances)",
+   "sector": "Health Care"
+  },
+  "TXN": {
+   "industry": "Semiconductors",
+   "sector": "Technology"
+  },
+  "UBER": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "UNP": {
+   "industry": "Railroads",
+   "sector": "Industrials"
+  },
+  "V": {
+   "industry": "Business Services",
+   "sector": "Consumer Discretionary"
+  },
+  "VALE": {
+   "industry": "Metal Mining",
+   "sector": "Basic Materials"
+  },
+  "VIK": {
+   "industry": "Marine Transportation",
+   "sector": "Consumer Discretionary"
+  },
+  "VKTX": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "VLO": {
+   "industry": "Integrated oil Companies",
+   "sector": "Energy"
+  },
+  "VRT": {
+   "industry": "Industrial Machinery/Components",
+   "sector": "Technology"
+  },
+  "VRTX": {
+   "industry": "Biotechnology: Pharmaceutical Preparations",
+   "sector": "Health Care"
+  },
+  "VST": {
+   "industry": "Electric Utilities: Central",
+   "sector": "Utilities"
+  },
+  "VYLR": {
+   "industry": "Farming/Seeds/Milling",
+   "sector": "Consumer Staples"
+  },
+  "VZ": {
+   "industry": "Telecommunications Equipment",
+   "sector": "Telecommunications"
+  },
+  "WBD": {
+   "industry": "Cable & Other Pay Television Services",
+   "sector": "Telecommunications"
+  },
+  "WDC": {
+   "industry": "Electronic Components",
+   "sector": "Technology"
+  },
+  "WELL": {
+   "industry": "Real Estate Investment Trusts",
+   "sector": "Real Estate"
+  },
+  "WFC": {
+   "industry": "Major Banks",
+   "sector": "Finance"
+  },
+  "WMT": {
+   "industry": "Department/Specialty Retail Stores",
+   "sector": "Consumer Discretionary"
+  },
+  "XEL": {
+   "industry": "Power Generation",
+   "sector": "Utilities"
+  },
+  "XOM": {
+   "industry": "Integrated oil Companies",
+   "sector": "Energy"
+  },
+  "XP": {
+   "industry": "Investment Bankers/Brokers/Service",
+   "sector": "Finance"
+  },
+  "ZS": {
+   "industry": "EDP Services",
+   "sector": "Technology"
+  }
+ }
+}

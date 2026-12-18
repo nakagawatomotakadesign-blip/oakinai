@@ -1,0 +1,5 @@
+{
+ "_note": "SEC 版の時価総額の手直し。adr_ratio: ADR 1株が何株分の普通株か（SEC の株式数は普通株の数なのでこの比で割る）。use_polygon: SEC の株式数を使わず Polygon の market_cap を使う銘柄と理由",
+ "adr_ratio": {"TSM": 5, "PDD": 4, "SHEL": 2},
+ "use_polygon": {"KMB": "Kenvue 買収で 2026-11 以降に株数が増えたが、SEC の表紙の株式数は 10-29 時点のまま（次の 10-K まで）"}
+}

@@ -2,18 +2,21 @@
 大商いスクリーナー データ生成スクリプト
 
 流れ:
-  1. Nasdaq screener から全米上場「普通株」の一覧（時価総額・セクター・業種）を取得
+  1. SEC の上場銘柄一覧と Polygon の型から、全米上場の普通株・ADR の一覧を作る
+     （業種は SEC の SIC を scripts/sic_map.json で変換、時価総額は SEC の株式数 × 終値。控えは cache/sec_ref.json）
   2. Polygon grouped daily で日足（終値・出来高）を取得し、cache/daily/ に日付ごとに追記（取得記録は cache/fetch_log.json）
      株式分割は Polygon の分割一覧（cache/splits.json）を使い、計算の直前にメモリ上で調整する（ファイルは書き換えない）
   3. 売買代金5日平均・規模区分・騰落・RelVol・RS Rating・業種RS を計算
-     （Nasdaq 一覧にまだ載っていない上場直後の大商い銘柄は、Polygon の銘柄情報で普通株と確かめて補う）
+     （一覧にまだ載っていない上場直後の大商い銘柄は、Polygon の銘柄情報で普通株と確かめて補う）
   4. docs/data/YYYY-MM-DD.json と docs/data/index.json を書き出す
 
 環境変数:
   POLYGON_API_KEY   必須
+  SEC_USER_AGENT    必須（GitHub Secrets）。SEC へのアクセスに使う連絡先入りの User-Agent
   BACKFILL_DAYS     初回のみ。過去N営業日をまとめて取得（RS計算には約270日必要）
                     無料枠は5リクエスト/分なので270日で約55分かかる
   DRY_RUN           "true" なら日足を取得せず、分割一覧・調整内容・調整前後の値をログに出すだけ（何も書き換えない）
+  DRY_ASOF          dry_run 用。この日までの日足で計算し、公開済みのその日の JSON と上位150を突き合わせる
 """
 from __future__ import annotations
 
@@ -35,7 +38,8 @@ CACHE_DIR = ROOT / "cache" / "daily"   # 日付ごとに1ファイル（追記�
 FETCH_LOG = ROOT / "cache" / "fetch_log.json"  # 日足ファイルごとの取得日時と adjusted（分割の二重調整を防ぐ）
 SPLITS_FILE = ROOT / "cache" / "splits.json"   # Polygon の分割一覧（キャッシュ期間内）
 SPLITS_IGNORE = ROOT / "cache" / "splits_ignore.json"  # 人が判断して無視させる分割（誤った記録など）
-UNIVERSE_FILE = ROOT / "cache" / "universe.parquet"    # 最後に取得できた Nasdaq 一覧（取得できない日の代用）
+UNIVERSE_FILE = ROOT / "cache" / "universe.parquet"    # 最後に作れた銘柄一覧（作れない日の代用）
+SEC_REF = ROOT / "cache" / "sec_ref.json"              # SEC の SIC・株式数、Polygon の型・時価総額の控え
 ET = ZoneInfo("America/New_York")
 OUT_DIR = ROOT / "docs" / "data"
 MAP_JA = json.loads((ROOT / "scripts" / "industry_ja.json").read_text(encoding="utf-8"))
@@ -53,7 +57,7 @@ MIN_DV = 1_000_000             # 売買代金がこれ未満の銘柄はキャ�
 NEW_DAYS = 5                   # 取引日がこれ未満なら「上場N日目」の印をつける
 RELVOL_MIN_DAYS = 20           # 取引日がこれ未満なら RelVol は出さない（平均出来高が当てにならない）
 MAX_LOOKUP = 5                 # 一覧にない新規上場の候補を銘柄情報 API で確かめる上限（無料枠 5req/分）
-NEW_LOOKBACK = 20              # 初出が直近この営業日数以内なら補完の候補（Nasdaq 一覧への登録遅れに備える）
+NEW_LOOKBACK = 20              # 初出が直近この営業日数以内なら補完の候補（銘柄一覧への登録遅れに備える）
 NEW_WARN_DAYS = 10             # 補完がこの営業日数を超えて続いたら（一覧に載らないままなら）警告
 RS_WEIGHTS = {63: 0.4, 126: 0.2, 189: 0.2, 252: 0.2}  # 3/6/9/12ヶ月リターンの重み
 # ティッカー変更（新: (旧, 変更日)）。計算の前にキャッシュ全体で、変更日より前の旧ティッカーの行を新ティッカーに
@@ -66,72 +70,292 @@ IND_RS_MIN_N = 3               # 業種RSを出す最低構成銘柄数
 ADD_TYPES = {"CS", "ADRC"}     # 補完で受け入れる Polygon の type（普通株・ADR の普通株）
 SPLIT_REFRESH_DAYS = 30        # 分割一覧は毎回、直近この日数分を取り直して足す
 SPLIT_DUP_DAYS = 5             # 同じ銘柄・同じ比率の分割がこの日数以内に重複していたら1件にまとめる
-NASDAQ_TIMEOUT, NASDAQ_TRIES = 30, 2
-UNIVERSE_MAX_AGE = 14          # 代用する Nasdaq 一覧の許容日数
+UNIVERSE_MAX_AGE = 14          # 代用する銘柄一覧の許容日数
+SEC_UA = os.environ.get("SEC_USER_AGENT", "").strip()  # GitHub Secrets。SEC は連絡先入りの User-Agent を求める
+SEC_INTERVAL = 0.11            # SEC は1秒10回まで
+SEC_EXCHANGES = {"Nasdaq", "NYSE", "CBOE", "TXSE"}
+TYPES_REFRESH_DAYS = 7         # Polygon の型一覧（CS・ADRC）を取り直す間隔
+SUB_REFRESH_DAYS = 28          # submissions（SIC）を全社一巡させる日数
+CF_REFRESH_DAYS = 7            # companyfacts（株式数）を全社一巡させる日数
+SHARES_MAX_AGE = 400           # 株式数は提出からこの日数以内のものだけ使う
+POLY_MCAP_PER_RUN = 20         # SEC から株式数が取れない銘柄を Polygon の market_cap で埋める1回あたりの件数
+POLY_MCAP_REFRESH_DAYS = 30    # Polygon で埋めた値を取り直す間隔
+DRY_ASOF = os.environ.get("DRY_ASOF", "").strip()      # dry_run 用: この日までの日足で計算し、その日の JSON と突き合わせる
 
 
-# ---------------------------------------------------------------- Nasdaq ----
-def fetch_universe() -> pd.DataFrame:
-    """Nasdaq 一覧を取得する（タイムアウト30秒で2回まで）。取得できたら cache/universe.parquet に保存し、
-    取得できなければ保存済みの一覧で代用する（14日より古い・存在しない場合は失敗させる）。"""
-    err = None
-    for attempt in range(NASDAQ_TRIES):
-        try:
-            df = _fetch_universe_nasdaq()
-            if not DRY_RUN:
-                df.assign(fetched_date=datetime.now(timezone.utc).date().isoformat()).to_parquet(
-                    UNIVERSE_FILE, index=False, compression="zstd")
-            return df
-        except (requests.RequestException, ValueError, KeyError) as e:
-            err = e
-            print(f"[nasdaq] 取得失敗（{attempt + 1}/{NASDAQ_TRIES}）: {type(e).__name__}: {str(e)[:150]}", flush=True)
+# ---------------------------------------------------------------- 銘柄一覧（SEC） ----
+# 母集団 = SEC の上場銘柄一覧（Nasdaq・NYSE・CBOE・TXSE）のうち、Polygon の型が普通株（CS）か ADR（ADRC）のもの。
+# 業種は SEC の SIC コードを scripts/sic_map.json で Nasdaq 式の業種名に変換する（過去の上位150の銘柄は固定）。
+# 時価総額 = 株式数 × 終値。株式数は SEC の XBRL（表紙の発行済株式数 dei を優先）。取れない銘柄は Polygon の
+# market_cap で埋め、ADR は scripts/sec_overrides.json の比率で直す。参照データは cache/sec_ref.json にためて少しずつ更新する
+def fetch_universe(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
+    """SEC 版の銘柄一覧を作る。取得できたら cache/universe.parquet に保存し、取得できなければ保存済みの一覧で代用する
+    （14日より古い・存在しない場合は失敗させる）。"""
+    try:
+        df = build_universe_sec(cache, splits)
+        if not DRY_RUN:
+            df.assign(fetched_date=datetime.now(timezone.utc).date().isoformat()).to_parquet(
+                UNIVERSE_FILE, index=False, compression="zstd")
+        return df
+    except (requests.RequestException, ValueError, KeyError, RuntimeError) as e:
+        err = e
+        print(f"[sec] 銘柄一覧を作れませんでした: {type(e).__name__}: {str(e)[:200]}", flush=True)
     if not UNIVERSE_FILE.exists():
-        raise RuntimeError(f"Nasdaq 一覧を取得できず、保存済みの一覧もありません: {err}")
+        raise RuntimeError(f"SEC の銘柄一覧を取得できず、保存済みの一覧もありません: {err}")
     saved = pd.read_parquet(UNIVERSE_FILE)
     fetched = date.fromisoformat(str(saved["fetched_date"].iloc[0]))
     age = (datetime.now(timezone.utc).date() - fetched).days
     if age > UNIVERSE_MAX_AGE:
-        raise RuntimeError(f"Nasdaq 一覧を取得できず、保存済みの一覧は {fetched}（{age}日前）で古すぎます: {err}")
-    print(f"::warning::Nasdaq 一覧を取得できず、{fetched} の一覧で代用", flush=True)
+        raise RuntimeError(f"SEC の銘柄一覧を取得できず、保存済みの一覧は {fetched}（{age}日前）で古すぎます: {err}")
+    print(f"::warning::SEC の銘柄一覧を取得できず、{fetched} の一覧で代用", flush=True)
     return saved.drop(columns=["fetched_date"])
 
 
-def _fetch_universe_nasdaq() -> pd.DataFrame:
-    """全米上場株（普通株のみ）: symbol, name, mcap, sector, industry"""
-    url = "https://api.nasdaq.com/api/screener/stocks"
-    params = {"tableonly": "false", "limit": "25000", "download": "true"}
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36",
-        "Accept": "application/json, text/plain, */*",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Referer": "https://www.nasdaq.com/market-activity/stocks/screener",
-    }
-    r = requests.get(url, params=params, headers=headers, timeout=NASDAQ_TIMEOUT)
-    r.raise_for_status()
-    rows = r.json()["data"]["rows"]
-    df = pd.DataFrame(rows)
-    df = df.rename(columns={"symbol": "symbol", "name": "name", "marketCap": "mcap",
-                            "sector": "sector", "industry": "industry"})
-    df["mcap"] = pd.to_numeric(df["mcap"].astype(str).str.replace(",", ""), errors="coerce")
-    df = df.dropna(subset=["mcap"])
-    df = df[df["mcap"] > 0]
+_sec_session: requests.Session | None = None
+_sec_last = 0.0
 
-    # 普通株以外（ワラント・ユニット・優先株・権利・社債・ETF など）を除外。
-    # ADR（American Depositary Shares）は普通株相当として残す。優先株の預託証券は "Preferred" などで落ちる
-    bad = r"(?i)\b(?:warrant|warrants|unit|units|preferred|pref\b|right|rights|notes|debenture|trust units|\bETF\b|fund\b)"
-    df = df[~df["name"].astype(str).str.contains(bad, regex=True)]
-    # 社名が "... Depositary Shares" だけの銘柄は優先株の預託証券（FCNCP・WAFDP など。"Preferred" を含まない）。
-    # ADR は "American Depositary Shares" / "Global Depositary Shares" と書かれるので残る
-    df = df[~df["name"].astype(str).str.contains(
-        r"(?i)(?<!american )(?<!global )\bdepositary shares?\b", regex=True)]
-    df = df[~df["symbol"].str.contains(r"[\^\+\=]", regex=True)]
-    df = df[~df["symbol"].str.contains(r"/W$|/U$|/R$|/P|\.W$|\.U$|\.R$", regex=True)]
-    df["symbol"] = df["symbol"].str.strip().str.replace("/", ".", regex=False)  # BRK/B -> BRK.B
-    df = df.drop_duplicates("symbol")
-    for c in ("sector", "industry"):
-        # Nasdaq の分類名は前後に空白が付くことがある（" Medicinal Chemicals..." など）
-        df[c] = df[c].fillna("").astype(str).str.strip().replace("", "Unclassified")
-    return df[["symbol", "name", "mcap", "sector", "industry"]].reset_index(drop=True)
+
+def sec_get(url: str) -> requests.Response:
+    """SEC へのアクセス。1秒10回の制限に収まるよう間隔を空け、429/503 は待って取り直す。
+    User-Agent は GitHub Secrets の SEC_USER_AGENT（連絡先入り。リポジトリには載せない）。"""
+    global _sec_session, _sec_last
+    if _sec_session is None:
+        if not SEC_UA:
+            raise RuntimeError("SEC_USER_AGENT が未設定です")
+        _sec_session = requests.Session()
+        _sec_session.headers.update({"User-Agent": SEC_UA, "Accept-Encoding": "gzip, deflate"})
+    for attempt in range(4):
+        wait = SEC_INTERVAL - (time.monotonic() - _sec_last)
+        if wait > 0:
+            time.sleep(wait)
+        _sec_last = time.monotonic()
+        r = _sec_session.get(url, timeout=30)
+        if r.status_code in (429, 503):
+            time.sleep(10 * (attempt + 1))
+            continue
+        return r
+    return r
+
+
+def load_sec_ref() -> dict:
+    ref = json.loads(SEC_REF.read_text(encoding="utf-8")) if SEC_REF.exists() else {}
+    for k in ("companies", "types", "polygon"):
+        ref.setdefault(k, {})
+    return ref
+
+
+def save_sec_ref(ref: dict) -> None:
+    """1件1行で書く（毎日の差分が更新した行だけになるように）。"""
+    parts = []
+    for k in ("meta", "companies", "types", "polygon"):
+        v = ref.get(k, {})
+        if k == "meta":
+            parts.append(f'"meta": {json.dumps(v, ensure_ascii=False)}')
+            continue
+        body = ",\n".join(f" {json.dumps(key)}: {json.dumps(v[key], ensure_ascii=False)}" for key in sorted(v))
+        parts.append(f'"{k}": {{\n{body}\n}}')
+    SEC_REF.write_text("{\n" + ",\n".join(parts) + "\n}\n", encoding="utf-8")
+
+
+def _days_since(s: str | None, today: date) -> float:
+    return (today - date.fromisoformat(s)).days if s else float("inf")
+
+
+def _refresh_polygon_types(ref: dict, today: date) -> None:
+    """Polygon の型一覧（CS・ADRC）を週1回取り直す。一覧にない銘柄は個別に確かめた結果も types に残る。"""
+    meta = ref.setdefault("meta", {})
+    if _days_since(meta.get("types_at"), today) < TYPES_REFRESH_DAYS:
+        return
+    got = {}
+    for typ in sorted(ADD_TYPES):
+        url = (f"https://api.polygon.io/v3/reference/tickers?market=stocks&active=true&type={typ}"
+               f"&limit=1000&apiKey={POLYGON_KEY}")
+        while url:
+            _throttle()
+            r = requests.get(url, timeout=60)
+            if r.status_code != 200:
+                raise RuntimeError(f"Polygon の型一覧 HTTP {r.status_code}")
+            j = r.json()
+            for x in j.get("results", []):
+                got[x["ticker"]] = {"type": typ, "name": x.get("name"), "at": today.isoformat()}
+            nu = j.get("next_url")
+            url = f"{nu}&apiKey={POLYGON_KEY}" if nu else None
+    if len(got) < 3000:
+        raise RuntimeError(f"Polygon の型一覧が少なすぎます（{len(got)}件）")
+    # 一覧から消えた銘柄は型を落とす（個別に確かめた CS/ADRC 以外の型の記録は残す）
+    ref["types"] = {**{t: v for t, v in ref["types"].items() if v.get("type") not in ADD_TYPES}, **got}
+    meta["types_at"] = today.isoformat()
+    print(f"[polygon] 型一覧 CS・ADRC {len(got)}件", flush=True)
+
+
+def _pick_shares(facts: dict, today: date) -> dict:
+    """companyfacts から株式数の候補を取り出す。提出から SHARES_MAX_AGE 日以内のものだけ。
+    dei = 表紙の発行済株式数（提出日時点）、common = 貸借対照表日の発行済株式数、wavg = 直近四半期の期中平均。"""
+    out = {}
+    for key, tax, tag in (("dei", "dei", "EntityCommonStockSharesOutstanding"),
+                          ("common", "us-gaap", "CommonStockSharesOutstanding"),
+                          ("wavg", "us-gaap", "WeightedAverageNumberOfSharesOutstandingBasic")):
+        u = [x for x in facts.get(tax, {}).get(tag, {}).get("units", {}).get("shares", [])
+             if _days_since(x.get("filed"), today) <= SHARES_MAX_AGE and x.get("val")]
+        if not u:
+            continue
+        if key == "wavg":
+            e = max(x["end"] for x in u)
+            cand = [x for x in u if x["end"] == e]
+            x = min(cand, key=lambda x: (date.fromisoformat(x["end"]) - date.fromisoformat(x.get("start", x["end"]))).days)
+        else:
+            x = max(u, key=lambda x: (x["end"], x["filed"]))
+        out[key] = [x["val"], x["end"], x["filed"]]
+    return out
+
+
+def _refresh_companies(ref: dict, ciks: list[int], today: date) -> None:
+    """submissions（SIC）と companyfacts（株式数）を、未取得の会社と古くなった会社から取る。
+    submissions は SUB_REFRESH_DAYS 日、companyfacts は CF_REFRESH_DAYS 日で一巡する。"""
+    comp = ref["companies"]
+    n_sub = n_cf = 0
+    t0 = time.monotonic()
+    sub_quota = len(ciks) // SUB_REFRESH_DAYS + 1
+    cf_quota = len(ciks) // CF_REFRESH_DAYS + 1
+    by_sub = sorted(ciks, key=lambda c: comp.get(str(c), {}).get("sub_at") or "")
+    by_cf = sorted(ciks, key=lambda c: comp.get(str(c), {}).get("cf_at") or "")
+    for c in by_sub:
+        e = comp.setdefault(str(c), {})
+        if e.get("sub_at") and (n_sub >= sub_quota or _days_since(e["sub_at"], today) < SUB_REFRESH_DAYS):
+            continue
+        r = sec_get(f"https://data.sec.gov/submissions/CIK{c:010d}.json")
+        if r.status_code == 200:
+            j = r.json()
+            e.update(sic=j.get("sic") or "", sec_name=j.get("name"), sub_at=today.isoformat())
+        n_sub += 1
+    for c in by_cf:
+        e = comp.setdefault(str(c), {})
+        if e.get("cf_at") and (n_cf >= cf_quota or _days_since(e["cf_at"], today) < CF_REFRESH_DAYS):
+            continue
+        r = sec_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json")
+        if r.status_code == 200:
+            e["shares"] = _pick_shares(r.json().get("facts", {}), today)
+        elif r.status_code == 404:  # XBRL の開示がまだない（上場直後・銀行など）
+            e["shares"] = {}
+        e["cf_at"] = today.isoformat()
+        n_cf += 1
+    print(f"[sec] submissions {n_sub}社・companyfacts {n_cf}社を更新（{time.monotonic() - t0:.0f}秒）", flush=True)
+
+
+def _refresh_frames(ref: dict, today: date) -> None:
+    """frames（表紙の発行済株式数を全社一括）で、直近2四半期に新しく出た値を毎日取り込む。"""
+    q = (today.month - 1) // 3 + 1
+    periods = [(today.year, q), (today.year - (q == 1), 4 if q == 1 else q - 1)]
+    n = 0
+    for y, qq in periods:
+        r = sec_get(f"https://data.sec.gov/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/CY{y}Q{qq}I.json")
+        if r.status_code != 200:
+            continue
+        for x in r.json().get("data", []):
+            e = ref["companies"].get(str(x["cik"]))
+            if e is None:
+                continue
+            cur = e.setdefault("shares", {}).get("dei")
+            if cur is None or x["end"] > cur[1]:
+                e["shares"]["dei"] = [x["val"], x["end"], None]
+                n += 1
+    print(f"[sec] frames で表紙の株式数を {n}社更新", flush=True)
+
+
+def _split_factor(ticker: str, since: str, asof: str, splits: list[dict]) -> float:
+    k = 1.0
+    for s in splits:
+        if s["ticker"] == ticker and since < s["execution_date"] <= asof:
+            k *= s["split_to"] / s["split_from"]
+    return k
+
+
+def build_universe_sec(cache: pd.DataFrame, splits: list[dict]) -> pd.DataFrame:
+    """symbol, name, mcap, sector, industry を返す（Nasdaq 版と同じ形）。"""
+    today = datetime.now(timezone.utc).date()
+    ref = load_sec_ref()
+    r = sec_get("https://www.sec.gov/files/company_tickers_exchange.json")
+    r.raise_for_status()
+    rows = [x for x in r.json()["data"] if x[3] in SEC_EXCHANGES]
+    if len(rows) < 5000:
+        raise RuntimeError(f"SEC の上場銘柄一覧が少なすぎます（{len(rows)}件）")
+    _refresh_polygon_types(ref, today)
+    types = ref["types"]
+    # 型一覧にない銘柄は、直近の売買代金が大きいものから個別に確かめる（型一覧は週1回なので、その間の新規上場など）
+    cache = cache.copy()
+    cache["date"] = pd.to_datetime(cache["date"])
+    asof = cache["date"].max()
+    dates = sorted(cache["date"].unique())
+    recent = cache[cache["date"].isin(dates[-5:])]
+    dv5 = (recent["close"] * recent["volume"]).groupby(recent["symbol"]).sum() / 5
+    close = cache[cache["date"] == asof].set_index("symbol")["close"]
+    sym = {x[2]: x[2].replace("-", ".") for x in rows}
+    unknown = sorted((s for s in sym.values() if s not in types and s in dv5.index), key=lambda s: -dv5[s])
+    for s in unknown[:MAX_LOOKUP]:
+        info = polygon_ticker(s)
+        if info is not None:
+            types[s] = {"type": info.get("type"), "name": info.get("name"), "at": today.isoformat()}
+            print(f"[polygon] 型を確認 {s}: {info.get('type')}", flush=True)
+    rows = [x for x in rows if types.get(sym[x[2]], {}).get("type") in ADD_TYPES]
+    ciks = sorted({x[0] for x in rows})
+    print(f"[sec] 上場銘柄 {len(rows)}（{len(ciks)}社）が普通株・ADR", flush=True)
+    _refresh_companies(ref, ciks, today)
+    _refresh_frames(ref, today)
+
+    sic_map = json.loads((ROOT / "scripts" / "sic_map.json").read_text(encoding="utf-8"))
+    ov = json.loads((ROOT / "scripts" / "sec_overrides.json").read_text(encoding="utf-8"))
+    adr_ratio, force_poly = ov.get("adr_ratio", {}), set(ov.get("use_polygon", {}))
+    asof_s = asof.date().isoformat()
+    out, need_poly = [], []
+    for cik, tk, exch in ((x[0], sym[x[2]], x[3]) for x in rows):
+        e = ref["companies"].get(str(cik), {})
+        pin = sic_map["tickers"].get(tk)
+        m = pin or sic_map["sic"].get(e.get("sic") or "", {})
+        sh, src = None, None
+        s = e.get("shares", {})
+        if tk not in force_poly:
+            for key in ("dei", "common"):
+                if s.get(key):
+                    sh, src = s[key][0] * _split_factor(tk, s[key][1], asof_s, splits), key
+                    break
+        if sh is not None and tk in adr_ratio:
+            sh /= adr_ratio[tk]
+        if sh is None:
+            p = ref["polygon"].get(tk)
+            if p and p.get("shares"):
+                sh, src = p["shares"] * _split_factor(tk, p["at"], asof_s, splits), "polygon"
+            elif s.get("wavg") and tk not in force_poly:
+                sh, src = s["wavg"][0] * _split_factor(tk, s["wavg"][1], asof_s, splits), "wavg"
+            if tk in dv5.index and (p is None or _days_since(p.get("at"), today) >= POLY_MCAP_REFRESH_DAYS):
+                need_poly.append(tk)
+        px = close.get(tk)
+        out.append({"symbol": tk, "name": types[tk].get("name") or e.get("sec_name") or tk,
+                    "mcap": sh * px if sh and pd.notna(px) else np.nan,
+                    "sector": m.get("sector", "Unclassified"), "industry": m.get("industry", "Unclassified"),
+                    "cik": cik, "shares_src": src})
+    # 株式数が SEC から取れない銘柄は Polygon の market_cap で埋める（売買代金の多い順に1日 POLY_MCAP_PER_RUN 件）。
+    # 価格で割って株式数相当にして残し、日々の終値を掛け直す
+    need_poly.sort(key=lambda t: -dv5.get(t, 0))
+    filled = []
+    for tk in need_poly[:POLY_MCAP_PER_RUN]:
+        info = polygon_ticker(tk)
+        mc, px = (info or {}).get("market_cap"), close.get(tk)
+        ref["polygon"][tk] = {"shares": mc / px if mc and pd.notna(px) and px > 0 else None,
+                              "market_cap": mc, "at": today.isoformat()}
+        filled.append(tk)
+        if mc and pd.notna(px):
+            for o in out:
+                if o["symbol"] == tk:
+                    o["mcap"], o["shares_src"] = mc, "polygon"
+    if filled:
+        print(f"[polygon] 時価総額で株式数を補完 {len(filled)}件（残り {max(0, len(need_poly) - len(filled))}件）: "
+              f"{', '.join(filled)}", flush=True)
+    if not DRY_RUN:
+        save_sec_ref(ref)
+    df = pd.DataFrame(out).drop_duplicates("symbol")
+    src = df["shares_src"].fillna("なし").value_counts().to_dict()
+    print(f"[sec] 母集団 {len(df)}銘柄。株式数の出どころ {src}", flush=True)
+    return df
 
 
 # ---------------------------------------------------------------- Polygon ---
@@ -401,6 +625,22 @@ def _dedupe_splits(splits, cache, info, rep) -> list[dict]:
     return sorted(out, key=lambda x: (x["execution_date"], x["ticker"]))
 
 
+def _clean_splits(splits: list[dict]) -> list[dict]:
+    """株式数の補正用: 手動で無視させた分割を除き、同じ銘柄・同じ比率で数日以内に重なった分割は遅いほうだけ残す。"""
+    manual = _load_ignore()
+    out = []
+    for x in sorted(splits, key=lambda x: (x["ticker"], x["execution_date"])):
+        if f"{x['ticker']}@{x['execution_date']}" in manual:
+            continue
+        if (out and out[-1]["ticker"] == x["ticker"] and out[-1]["split_from"] == x["split_from"]
+                and out[-1]["split_to"] == x["split_to"]
+                and (pd.Timestamp(x["execution_date"]) - pd.Timestamp(out[-1]["execution_date"])).days <= SPLIT_DUP_DAYS):
+            out[-1] = x
+            continue
+        out.append(x)
+    return out
+
+
 def _judge_boundary(cache, t, S, k, d0, status) -> tuple[str, dict]:
     """境目のファイル（実施日当日に adjusted=true で取得）が分割を反映済みかを値動きで判定する。
     境目の日の終値 c0 を「未反映（c0/k）」「反映済み（c0）」の2通りに読み、前の日の終値 cp と
@@ -549,7 +789,7 @@ def percentile_rank(s: pd.Series) -> pd.Series:
 
 def add_new_listings(universe: pd.DataFrame, first: pd.Series, dv5: pd.Series,
                      dates: list, day_n: pd.Series) -> pd.DataFrame:
-    """Nasdaq 一覧にまだ載っていない上場直後の銘柄を補う。
+    """銘柄一覧にまだ載っていない上場直後の銘柄を補う。
     キャッシュに直近 NEW_LOOKBACK 営業日以内に初めて出てきて、売買代金5日平均が上位150の境目以上のものを候補にし、
     Polygon の銘柄情報で普通株（type CS）か ADR（ADRC）と確かめられたものだけ加える。
     セクター・業種は未分類（必要なら theme_overrides で上書き）。時価総額が取れなければ NaN（規模は「新規」）。"""
@@ -572,12 +812,12 @@ def add_new_listings(universe: pd.DataFrame, first: pd.Series, dv5: pd.Series,
                       "mcap": float(mc) if mc else np.nan,
                       "sector": "Unclassified", "industry": "Unclassified", "added": True})
     if added:
-        print(f"[new] Nasdaq 一覧にない新規上場を追加: {', '.join(a['symbol'] for a in added)}", flush=True)
+        print(f"[new] 銘柄一覧にない新規上場を追加: {', '.join(a['symbol'] for a in added)}", flush=True)
         for a in added:
             n = day_n.get(a["symbol"])
             if pd.notna(n) and n > NEW_WARN_DAYS:
                 # ::warning:: は Actions の Annotations にも出る
-                print(f"::warning::{a['symbol']} は上場{int(n)}営業日目でも Nasdaq 一覧に載っていません"
+                print(f"::warning::{a['symbol']} は上場{int(n)}営業日目でも銘柄一覧に載っていません"
                       f"（補完は初出から{NEW_LOOKBACK}営業日まで。過ぎると圏外になります）", flush=True)
         universe = pd.concat([universe, pd.DataFrame(added)], ignore_index=True)
     return universe
@@ -691,7 +931,7 @@ def compute(universe: pd.DataFrame, cache: pd.DataFrame) -> dict:
     df["theme_sector_ja"] = df.apply(
         lambda r: THEME.get(r["symbol"], {}).get("sector", r["sector_ja"]), axis=1)
 
-    # 業種RS = 業種内の中央値RSを業種間でパーセンタイル化。Nasdaq 原分類（ind_rs）とテーマ反映（theme_ind_rs）の2通り。
+    # 業種RS = 業種内の中央値RSを業種間でパーセンタイル化。原分類（ind_rs、SIC から Nasdaq 式に変換）とテーマ反映（theme_ind_rs）の2通り。
     # 未分類は母集団から外し、RS のある構成銘柄が IND_RS_MIN_N 未満の業種は出さない
     unclassified = {"Unclassified", MAP_JA["industry"].get("Unclassified", "Unclassified")}
 
@@ -764,10 +1004,52 @@ def dry_run_report(universe, cache, adj, splits, rep, watch) -> None:
     print(f"[dry_run] 安全装置の警告 {len(rep['warnings'])}件。JSON・キャッシュ・取得記録・分割一覧は書き換えていません", flush=True)
 
 
+def compare_with_json(universe, adj) -> None:
+    """dry_run 用: 新しい銘柄一覧で計算した上位150を、同じ日の公開済み JSON（Nasdaq 版）と突き合わせる。"""
+    new = compute(universe, adj)
+    f = OUT_DIR / f"{new['date']}.json"
+    if not f.exists():
+        print(f"[cmp] {new['date']} の JSON がないので突き合わせは省略", flush=True)
+        return
+    old = {r["ticker"]: r for r in json.loads(f.read_text(encoding="utf-8"))["rows"]}
+    nw = {r["ticker"]: r for r in new["rows"]}
+    src = universe.set_index("symbol")["shares_src"]
+    print(f"[cmp] {new['date']} 上位150の突き合わせ（旧=公開済み JSON、新=SEC 版）", flush=True)
+    print(f"[cmp] 入れ替わり: 新だけ {sorted(set(nw) - set(old))}  旧だけ {sorted(set(old) - set(nw))}", flush=True)
+    both = sorted(set(nw) & set(old), key=lambda t: nw[t]["rank"])
+    buckets, lines = {}, []
+    for t in both:
+        o, n = old[t], nw[t]
+        if o.get("mcap") and n.get("mcap"):
+            q = n["mcap"] / o["mcap"]
+            b = "±5%" if abs(q - 1) < .05 else "±20%" if abs(q - 1) < .2 else "大きくずれ"
+        else:
+            q, b = None, "取れない"
+        buckets[b] = buckets.get(b, 0) + 1
+        diff = []
+        if b != "±5%":
+            diff.append(f"時価総額 {o.get('mcap', 0) / 1e9:.0f}B→{(n.get('mcap') or 0) / 1e9:.0f}B"
+                        f"（{q:.2f}倍、{src.get(t)}）" if q else f"時価総額 取れない（{src.get(t)}）")
+        if o["size"] != n["size"]:
+            diff.append(f"規模 {o['size']}→{n['size']}")
+        if (o["sector"], o["industry"]) != (n["sector"], n["industry"]):
+            diff.append(f"業種 {o['sector']}/{o['industry']}→{n['sector']}/{n['industry']}")
+        if (o.get("theme_sector"), o.get("theme_industry")) != (n.get("theme_sector"), n.get("theme_industry")):
+            diff.append(f"テーマ {o.get('theme_industry')}→{n.get('theme_industry')}")
+        if diff:
+            lines.append(f"  {t:6s} " + " / ".join(diff))
+    print(f"[cmp] 時価総額: {buckets}  規模が変わった {sum(old[t]['size'] != nw[t]['size'] for t in both)}件  "
+          f"業種が変わった {sum((old[t]['sector'], old[t]['industry']) != (nw[t]['sector'], nw[t]['industry']) for t in both)}件",
+          flush=True)
+    for x in lines:
+        print(x, flush=True)
+    print(f"[cmp] 母集団 旧 {json.loads(f.read_text(encoding='utf-8'))['universe_count']} → 新 {new['universe_count']}", flush=True)
+
+
 def main():
     if not POLYGON_KEY:
         sys.exit("POLYGON_API_KEY が未設定です")
-    # 日足の取得・保存は Nasdaq 一覧より先に行う。Nasdaq が止まっていても日足だけは毎日キャッシュに残す
+    # 日足の取得・保存は銘柄一覧より先に行う。一覧が作れない日も日足だけは毎日キャッシュに残す
     log = load_fetch_log()
     # dry_run では日足を取りに行かない（キャッシュも取得記録も書き換えない）
     cache = load_cache() if DRY_RUN else update_cache(load_cache(), log)
@@ -775,12 +1057,15 @@ def main():
         save_fetch_log(log)  # 新しく保存した日足の取得記録を、一覧の取得より前に残す
     cache["date"] = pd.to_datetime(cache["date"])
     print(f"[cache] {cache['date'].nunique()} trading days cached", flush=True)
+    if DRY_RUN and DRY_ASOF:
+        cache = cache[cache["date"] <= pd.Timestamp(DRY_ASOF)]
+        print(f"[dry_run] {DRY_ASOF} までの日足で計算します", flush=True)
     asof = cache["date"].max()
     splits = load_splits(cache["date"].min().date(), persist=not DRY_RUN)
 
-    print("[nasdaq] fetching universe", flush=True)
+    print("[sec] 銘柄一覧を作ります", flush=True)
     try:
-        universe = fetch_universe()
+        universe = fetch_universe(cache, _clean_splits(splits))
     except RuntimeError as e:
         # 一覧も代用の一覧もない: 日足は保存済みなのでキャッシュだけコミットさせ、JSON の生成と公開はしない
         print(f"::error::{e}  日足のキャッシュだけ保存して終了します（JSON の生成と公開はしません）", flush=True)
@@ -788,7 +1073,7 @@ def main():
             with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                 f.write("cache_only=true\n")
         sys.exit(1)
-    print(f"[nasdaq] {len(universe)} common stocks", flush=True)
+    print(f"[sec] {len(universe)} common stocks", flush=True)
     watch = set(universe["symbol"]) | {old for old, _ in TICKER_CHANGES.values()}
     adj, rep = adjust_splits(cache, splits, log, asof, watch)
     in_univ = [a for a in rep["applied"] if a["ticker"] in watch]
@@ -805,6 +1090,7 @@ def main():
 
     if DRY_RUN:
         dry_run_report(universe, cache, adj, splits, rep, watch)
+        compare_with_json(universe, adj)
         return
     save_fetch_log(log)  # 新しく取ったファイルの記録と、境目の判定結果を残す
     result = compute(universe, adj)

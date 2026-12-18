@@ -22,6 +22,9 @@ on:
         description: "確認用: 分割一覧・調整対象・調整前後の値をログに出すだけで、JSON・キャッシュは書き換えない"
         type: boolean
         default: false
+      asof:
+        description: "dry_run 用: この日（YYYY-MM-DD）までの日足で計算し、公開済みのその日の JSON と上位150を突き合わせる"
+        default: ""
 
 permissions:
   contents: write
@@ -47,11 +50,13 @@ jobs:
         id: screen
         env:
           POLYGON_API_KEY: ${{ secrets.POLYGON_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           BACKFILL_DAYS: ${{ github.event.inputs.backfill_days || '0' }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+          DRY_ASOF: ${{ github.event.inputs.asof || '' }}
         run: python scripts/screen.py
       # dry_run のときは以降（コミット・公開）を飛ばす。schedule では inputs が空なので通常どおり動く。
-      # Nasdaq 一覧が取れず screen が失敗した回（cache_only=true）は、保存した日足のキャッシュだけコミットする。
+      # 銘柄一覧が作れず screen が失敗した回（cache_only=true）は、保存した日足のキャッシュだけコミットする。
       # 公開の各ステップは失敗時には動かない
       - name: Commit results
         if: ${{ github.event.inputs.dry_run != 'true' && (success() || (failure() && steps.screen.outputs.cache_only == 'true')) }}
@@ -63,7 +68,7 @@ jobs:
           if [ "$CACHE_ONLY" = "true" ]; then
             git add cache
             LAST=$(ls cache/daily/????-??-??.parquet | tail -1 | xargs basename | cut -c1-10)
-            MSG="screen: cache only ${LAST}（Nasdaq 一覧なし）"
+            MSG="screen: cache only ${LAST}（銘柄一覧なし）"
           else
             git add docs/data cache
             # コミット名は実行日ではなく生成データの最新営業日（index.json の先頭）。読めなければ実行日
