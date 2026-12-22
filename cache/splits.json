@@ -2277,6 +2277,7 @@
  {"ticker": "OBSJF", "execution_date": "2026-12-22", "split_from": 10, "split_to": 1},
  {"ticker": "ZBAO", "execution_date": "2026-12-22", "split_from": 30, "split_to": 1},
  {"ticker": "FLD", "execution_date": "2026-12-23", "split_from": 25, "split_to": 1},
+ {"ticker": "XXII", "execution_date": "2026-12-23", "split_from": 10, "split_to": 1},
  {"ticker": "JZ", "execution_date": "2026-12-24", "split_from": 15, "split_to": 1},
  {"ticker": "YOUL", "execution_date": "2026-12-28", "split_from": 20, "split_to": 1},
  {"ticker": "FFAI", "execution_date": "2026-12-29", "split_from": 80, "split_to": 1},
@@ -2284,6 +2285,8 @@
  {"ticker": "HRIBF", "execution_date": "2026-12-29", "split_from": 1, "split_to": 5},
  {"ticker": "HSHIF", "execution_date": "2026-12-29", "split_from": 1, "split_to": 2},
  {"ticker": "HTCMF", "execution_date": "2026-12-29", "split_from": 1, "split_to": 3},
+ {"ticker": "KPGH", "execution_date": "2026-12-29", "split_from": 3, "split_to": 1},
+ {"ticker": "KPGHF", "execution_date": "2026-12-29", "split_from": 3, "split_to": 1},
  {"ticker": "MECGF", "execution_date": "2026-12-29", "split_from": 1, "split_to": 3},
  {"ticker": "MSLOF", "execution_date": "2026-12-29", "split_from": 1, "split_to": 3},
  {"ticker": "NLLRF", "execution_date": "2026-12-29", "split_from": 1, "split_to": 3},
@@ -2295,9 +2298,11 @@
  {"ticker": "HTCMY", "execution_date": "2027-01-05", "split_from": 1, "split_to": 3},
  {"ticker": "MSLOY", "execution_date": "2027-01-05", "split_from": 1, "split_to": 1.5},
  {"ticker": "BDRX", "execution_date": "2027-01-06", "split_from": 40, "split_to": 1},
+ {"ticker": "MSTW", "execution_date": "2027-01-07", "split_from": 25, "split_to": 1},
  {"ticker": "IBDSF", "execution_date": "2027-01-13", "split_from": 1, "split_to": 2},
  {"ticker": "TSUKY", "execution_date": "2027-01-13", "split_from": 1, "split_to": 5},
  {"ticker": "MNY", "execution_date": "2027-01-15", "split_from": 10, "split_to": 1},
  {"ticker": "IQ", "execution_date": "2027-01-20", "split_from": 20, "split_to": 1},
+ {"ticker": "LRLCY", "execution_date": "2027-01-27", "split_from": 1, "split_to": 5},
  {"ticker": "FFLX", "execution_date": "2027-02-08", "split_from": 2, "split_to": 1}
 ]}
