@@ -2274,6 +2274,7 @@
  {"ticker": "DCGO", "execution_date": "2027-01-04", "split_from": 10, "split_to": 1},
  {"ticker": "HCAI", "execution_date": "2027-01-04", "split_from": 250, "split_to": 1},
  {"ticker": "MZTFF", "execution_date": "2027-01-04", "split_from": 1, "split_to": 5},
+ {"ticker": "OBAI", "execution_date": "2027-01-04", "split_from": 14, "split_to": 1},
  {"ticker": "POLA", "execution_date": "2027-01-04", "split_from": 15, "split_to": 1},
  {"ticker": "RWT", "execution_date": "2027-01-04", "split_from": 5, "split_to": 1},
  {"ticker": "SRFM", "execution_date": "2027-01-04", "split_from": 6, "split_to": 1},
